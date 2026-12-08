@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "_readme": "Drop .mp3/.wav files named below into assets/audio/. Missing files fall back to the built-in synth automatically. Edit volume/weight/cooldownMs/caption freely, add clips to a pool, or add NEW event keys with a \"triggers\" array (bus event names) and a \"synth\" preset. Press T in-game -> Reload manifest to hot-reload.",
+  "basePath": "assets/audio/",
+  "defaults": {
+    "volume": 1,
+    "cooldownMs": 220
+  },
+  "events": {
+    "GAME_START": {
+      "cooldownMs": 1500,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "start_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "VANAKKAM NANBARGALE! AATTAM START!"
+        },
+        {
+          "file": "start_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "VANAKKAM NANBARGALE! AATTAM START!"
+        }
+      ]
+    },
+    "JUMP": {
+      "cooldownMs": 120,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "jump_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "AYYO!"
+        },
+        {
+          "file": "jump_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ENNA PA!"
+        },
+        {
+          "file": "jump_3.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "HOP!"
+        }
+      ]
+    },
+    "DOUBLE_JUMP_JETPACK": {
+      "cooldownMs": 1200,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "jetpack_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "KOOMAPATTI EXPRESS!"
+        },
+        {
+          "file": "jetpack_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "VERA LEVEL VAAZHKAI!"
+        }
+      ]
+    },
+    "PICKUP_MACAROON": {
+      "cooldownMs": 150,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "macaroon_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "+100 THOOTHUKUDI MACAROON!"
+        },
+        {
+          "file": "macaroon_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "SUPER! +100 MACAROON!"
+        }
+      ]
+    },
+    "PICKUP_PAROTTA": {
+      "cooldownMs": 400,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "parotta_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "YEANGAA... PORICHA PAROTTA!"
+        },
+        {
+          "file": "parotta_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "AALVAR KADAI SALNA!"
+        }
+      ]
+    },
+    "PICKUP_PEARL": {
+      "cooldownMs": 300,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "pearl_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "+500 MUYAL THEEVU MUTTHU!"
+        }
+      ]
+    },
+    "PICKUP_COFFEE": {
+      "cooldownMs": 300,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "coffee_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "FILTER KAAPI + KARUPATTI!"
+        }
+      ]
+    },
+    "POWERUP_SINGAM": {
+      "cooldownMs": 1500,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "singam_power_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "OANGI ADICHA ONDRA TON WEIGHTU DA!"
+        }
+      ]
+    },
+    "POWERUP_JETPACK": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "tvs50_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "TVS 50 TURBO READY! (SHIFT)"
+        }
+      ]
+    },
+    "POWERUP_GUN": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "goli_ready_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "GOLI SODA LOADED! (Z)"
+        }
+      ]
+    },
+    "POWERUP_CHILL": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "chill_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "KOOMAPATTI CHILL MODE!"
+        }
+      ]
+    },
+    "PUNCH_SMASH": {
+      "cooldownMs": 120,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "punch_hit_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ONDRA TON IMPACT!"
+        },
+        {
+          "file": "punch_hit_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "PODA!"
+        }
+      ]
+    },
+    "SHOOT_SODA": {
+      "cooldownMs": 90,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "soda_pop_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "GOLI SODA ATTACK!"
+        },
+        {
+          "file": "soda_pop_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "INNAA PUDICHIKKO!"
+        }
+      ]
+    },
+    "ENEMY_DEFEAT": {
+      "cooldownMs": 250,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "enemy_die_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "AAHAAN!"
+        },
+        {
+          "file": "enemy_die_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "PODA DAI!"
+        },
+        {
+          "file": "enemy_die_3.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ENNA KODUMA SARAVANAN IDHU!"
+        }
+      ]
+    },
+    "NEAR_MISS": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "nearmiss_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "YEANGAA... THAPPICHITTEN!"
+        },
+        {
+          "file": "nearmiss_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "MAYIRULA THAPPICHITTEN!"
+        }
+      ]
+    },
+    "TROPHY_COLLECT": {
+      "cooldownMs": 1000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "trophy_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "TROPHY COLLECTED! DOOR OPEN!"
+        },
+        {
+          "file": "trophy_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "THOOTHUKUDI MASS DA!"
+        }
+      ]
+    },
+    "PLAYER_DEATH": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "death_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "SETTHU POITEN! NAAN SETHUTEN!"
+        },
+        {
+          "file": "death_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ENNA PA IPDI PANNITEENGA!"
+        },
+        {
+          "file": "death_3.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "AAHAAN! MUDIYALA!"
+        },
+        {
+          "file": "death_4.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "VENAAM... VALIKKUDHU... AZHUDHURUVEN!"
+        },
+        {
+          "file": "death_5.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ARASIYALLA IDHELLAM SAADHARANAMAPPA!"
+        },
+        {
+          "file": "death_6.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "AYYAYO POCHU!"
+        }
+      ]
+    },
+    "LEVEL_CLEAR": {
+      "cooldownMs": 1500,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "clear_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "LEVEL CLEAR! THOOTHUKUDI MASS!"
+        },
+        {
+          "file": "clear_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "LEVEL CLEAR! KOOMAPATTI CELEBRATION!"
+        }
+      ]
+    },
+    "GAME_OVER": {
+      "cooldownMs": 2000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "gameover_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ENNA VAZHKAI DA IDHU... GAME OVER"
+        },
+        {
+          "file": "gameover_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ENNA VAZHKAI DA IDHU... GAME OVER"
+        }
+      ]
+    },
+    "COMBO_STREAK": {
+      "cooldownMs": 600,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "combo_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "VERA LEVEL COMBO!"
+        }
+      ]
+    },
+    "EXTRA_LIFE": {
+      "cooldownMs": 1000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "extralife_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "INNORU UYIR! EXTRA LIFE!"
+        }
+      ]
+    },
+    "ACHIEVEMENT": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "achievement_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ACHIEVEMENT UNLOCKED!"
+        }
+      ]
+    },
+    "DOOR_ENTER": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "door_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "PO! PO!"
+        }
+      ]
+    },
+    "BGM_LOOP": {
+      "cooldownMs": 220,
+      "volume": 1,
+      "type": "music",
+      "clips": [
+        {
+          "file": "bgm_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "Now Playing: Thoothukudi 8-Bit Gaana",
+          "track": "gaana_salt"
+        },
+        {
+          "file": "bgm_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "Now Playing: Kadai Night Kuthu",
+          "track": "night_kadai"
+        }
+      ]
+    }
+  }
+}
