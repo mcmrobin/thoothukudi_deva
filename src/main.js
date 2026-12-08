@@ -44,7 +44,7 @@ registerState('title', {
     g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'player_run1' : 'player_run2', V.W / 2 - 8, 84 + bob);
     ['macaroon', 'parotta', 'oyster', 'coffee'].forEach((s, i) => g.atlas.draw(ctx, s, V.W / 2 - 70 + i * 40 + (i > 1 ? 24 : 0), 104));
     if (Math.floor(g.titleT * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER TO START', V.W / 2, 130, '#ffff55', { align: 'center', shadow: '#000' });
-    drawText(ctx, 'ARROWS/AD MOVE  SPACE/W JUMP  Z SODA  X PUNCH  SHIFT JET', V.W / 2, 148, '#aaaaff', { align: 'center' });
+    drawText(ctx, 'ARROWS MOVE  SPACE JUMP  Z SODA  X PUNCH  SHIFT JET', V.W / 2, 148, '#aaaaff', { align: 'center' });
     drawText(ctx, 'T SOUNDBOARD  L LEVELS  H HITBOX  M B C  P PAUSE', V.W / 2, 158, '#aaaaff', { align: 'center' });
     drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 174, '#55ffff', { align: 'center' });
     drawText(ctx, 'A THOOTHUKUDI FAN TRIBUTE · NO CLIPS INCLUDED', V.W / 2, 188, '#777799', { align: 'center' });
