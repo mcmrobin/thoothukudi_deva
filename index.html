@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thoothukudi Dave</title>
+  <meta name="description" content="Retro DOS-style 2D arcade platformer set in Thoothukudi (Tuticorin), Tamil Nadu.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="bezel">
+    <div class="bezel-top">
+      <span class="led"></span>
+      <span class="brand">THOOTHUKUDI DAVE</span>
+      <span class="model">TN-69 · 640K OK</span>
+    </div>
+    <div id="screen">
+      <canvas id="game" width="320" height="200" tabindex="0" aria-label="Thoothukudi Dave game screen"></canvas>
+      <div id="crt" aria-hidden="true"></div>
+      <div id="modal-root"></div>
+    </div>
+    <div class="bezel-bottom">
+      <span><kbd>←</kbd><kbd>→</kbd> move</span>
+      <span><kbd>Space</kbd> jump</span>
+      <span><kbd>Z</kbd> soda</span>
+      <span><kbd>X</kbd> punch</span>
+      <span><kbd>Shift</kbd> jetpack</span>
+      <span><kbd>P</kbd> pause</span>
+      <span class="sep">|</span>
+      <span><kbd>T</kbd> soundboard</span>
+      <span><kbd>L</kbd> levels</span>
+      <span><kbd>H</kbd> hitbox</span>
+      <span><kbd>M</kbd>/<kbd>B</kbd>/<kbd>C</kbd> sfx/music/crt</span>
+    </div>
+  </main>
+  <noscript>Thoothukudi Dave needs JavaScript (ES modules). Serve this folder with <code>python3 -m http.server</code>.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

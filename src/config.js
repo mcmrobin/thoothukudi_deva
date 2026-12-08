@@ -25,8 +25,8 @@ export const CONFIG = {
     jumpCut: 0.45,           // release jump early → vy *= jumpCut (variable height)
     coyoteTime: 0.10,
     jumpBuffer: 0.12,
-    water: { gravityScale: 0.35, maxFall: 70, jumpVel: 190, speedScale: 0.7 },
-    windForce: 380,
+    water: { gravityScale: 0.35, maxFall: 70, jumpVel: 230, speedScale: 0.7 },
+    windForce: 650,
   },
 
   PLAYER: {
