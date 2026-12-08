@@ -114,7 +114,7 @@ registerState('clear', {
   render(g, ctx) {
     g.renderWorld(ctx);
     const i = g.clearInfo;
-    ctx.fillStyle = 'rgba(0,0,40,0.75)'; ctx.fillRect(20, 40, V.W - 40, 110);
+    ctx.fillStyle = 'rgba(0,0,40,0.94)'; ctx.fillRect(20, 40, V.W - 40, 110);
     ctx.strokeStyle = '#ffd23b'; ctx.strokeRect(20.5, 40.5, V.W - 41, 109);
     drawText(ctx, 'LEVEL CLEAR!', V.W / 2, 50, '#ffd23b', { align: 'center', scale: 2 });
     drawText(ctx, 'THOOTHUKUDI MASS!', V.W / 2, 70, '#ff8fb0', { align: 'center' });
