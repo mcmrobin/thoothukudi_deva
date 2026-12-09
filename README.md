@@ -1,5 +1,8 @@
 # Thoothukudi Deva · தூத்துக்குடி தேவா 🧂🥙🏝️
 
+### ▶ [Play now: mcmrobin.github.io/thoothukudi_deva](https://mcmrobin.github.io/thoothukudi_deva/)
+Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen).
+
 A retro 16-bit / DOS-style 2D arcade platformer inspired by the classic *Dangerous Dave* loop
 (**grab the trophy → the door opens → go through the door**), rooted in **Thoothukudi (Tuticorin), Tamil Nadu**:
 salt pans, the Old Bus Stand parotta kadais, WGC Road bakeries, SPIC Nagar, Muyal Theevu, Roche Park,
@@ -9,7 +12,7 @@ You play **Deva (தேவா)**: folded checkered lungi, crisp white shirt, coo
 mustache and a thundu on the shoulder.
 
 * Pure **HTML5 Canvas + vanilla JavaScript ES modules + CSS**. No build step, no dependencies.
-* Every sprite, tile, background and sound is **procedurally generated**, so it is fully playable out of the box.
+* Every sprite, tile, background and the music are **procedurally generated**. Sound effects (Kenney, CC0) and Tamil voice lines (espeak-ng) ship in `assets/audio/`.
 * All Tamil words and phrases are shown in **Tamil script** (bundled Noto Sans Tamil, rendered as crisp pixels).
 * A **meme audio engine** lets you drop in dozens of your own `.mp3`/`.wav` clips later without touching code.
 
@@ -175,9 +178,10 @@ To rebuild the pack, or change which sound or line goes into each file, edit `PL
 Biome track ids: `gaana_salt`, `night_kadai`, `island_breeze`, `harbour_mass`, `title`.
 Until you add `bgm_*.mp3` files, the built-in raga sequencer plays (Mayamalavagowla, Kiravani, Mohanam, Kalyani).
 
-> **No audio ships with this repo.** The catalog only lists filenames and what each clip is meant to be.
-> Use clips you have the rights to use (your own recordings, licensed packs, or short clips for private,
-> non-commercial fun), and keep them out of public commits if you are unsure.
+> **What ships here:** only free audio: Kenney CC0 sound effects and voice lines generated with espeak-ng (see `assets/audio/CREDITS.md`).
+> The "Reference / vibe" column describes the *feel* each slot was designed around; none of those recordings are included.
+> If you swap in your own clips, use only audio you have the rights to share. **Do not commit film, TV or social-media clips to this public repo.**
+> Keep personal meme clips local: they load from `assets/audio/` on your machine and never need to be committed.
 
 ### Trim clips with ffmpeg
 
@@ -388,3 +392,18 @@ Convention used in the game: Tamil words and phrases are written in Tamil script
 * **My clip shows MISSING:** the filename must match the manifest exactly (case-sensitive), and live in
   `assets/audio/`. Press **T → Reload manifest + rescan**.
 * **Clip shows BAD FILE:** the browser couldn't decode it. Re-encode with the ffmpeg commands above.
+
+## 10. Licence, credits and disclaimer
+
+* **Code** (everything outside `assets/`): MIT, see [`LICENSE`](LICENSE).
+* **Sound effects:** Kenney (kenney.nl), CC0 1.0 public domain. **Voice lines:** generated with espeak-ng (the program is GPL-3.0 and is not included; its speech output is not covered by that licence). See [`assets/audio/CREDITS.md`](assets/audio/CREDITS.md).
+* **Font:** Noto Sans Tamil, SIL Open Font License 1.1, see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
+* **Art and music:** drawn and composed in code in this repo (MIT).
+
+**Disclaimer.** Thoothukudi Deva is an unofficial, non-commercial fan project and a love letter to Thoothukudi.
+It is not affiliated with, endorsed by or sponsored by any person, business, film, studio or brand that is named or
+referenced in it (including the original *Dangerous Dave*, local shops and bakeries, TVS, or any actor or film).
+Place, shop and product names are used only for local flavour. Short catch-phrases appear as text captions and
+synthesized voice lines only; no film, TV or social-media audio or video is included. All trademarks belong to their owners.
+If you own something referenced here and want it changed or removed, please open an issue.
+
