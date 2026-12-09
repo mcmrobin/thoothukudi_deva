@@ -10,7 +10,9 @@ export const LAYER_W = 640;
 const H = 160;
 const px = (c, col, x, y, w = 1, h = 1) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
 
+let signsOn = true; // the title screen paints its background without signboards
 function sign(c, text, x, y, { bg = '#141414', fg = '#ffd23b', border = '#ffffff', pad = 3, glow = null } = {}) {
+  if (!signsOn) return;
   const tamil = hasTamil(text);
   const w = measureText(text) + pad * 2, h = (tamil ? 13 : 7) + pad * 2;
   if (glow) { c.fillStyle = glow; c.fillRect(x - 2, y - 2, w + 4, h + 4); }
@@ -272,12 +274,14 @@ const PAINTERS = {
 
 /** Renders a biome's sky + parallax layers. */
 export class Background {
-  constructor(biomeId, biome) {
+  constructor(biomeId, biome, { signs = true } = {}) {
     this.biomeId = PAINTERS[biomeId] ? biomeId : 'uppalam';
     this.biome = biome;
     const p = PAINTERS[this.biomeId];
+    signsOn = signs;
     this.far = layer((c) => p.far && p.far(c));
     this.mid = layer((c) => p.mid && p.mid(c));
+    signsOn = true;
     this.animate = p.animate || null;
     this.sky = document.createElement('canvas');
     this.sky.width = 1; this.sky.height = H;

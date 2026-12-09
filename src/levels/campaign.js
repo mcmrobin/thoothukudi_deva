@@ -42,8 +42,8 @@ export const CAMPAIGN = [
     bgm: "night_kadai",
     trophyName: "பொரிச்ச பரோட்டா & சால்னா Crown",
     trophySprite: "trophy_crown",
-    goal: "Win the சால்னா Crown. Do NOT fall in the boiling சால்னா (F)!",
-    tip: "கோலி சோடா Launcher ahead: Z or Ctrl to fire.",
+    goal: "Win the சால்னா Crown. Do NOT fall in the boiling சால்னா!",
+    tip: "கோலி சோடா Launcher ahead. Fire away!",
     map: [
       '#..................................................................................#',
       '#..................................................................................#',
@@ -68,7 +68,7 @@ export const CAMPAIGN = [
     trophyName: "Royal Macaroon Tin",
     trophySprite: "trophy_tin",
     goal: "Collect the Royal Gnanam & Ganesh Macaroon Tin",
-    tip: "சிங்கம் power on the oven: press X for ஒன்ற டன் Punch!",
+    tip: "சிங்கம் power on the oven: ஒன்ற டன் Punch!",
     map: [
       '#..................................................................................#',
       '#..................................................................................#',
@@ -174,7 +174,7 @@ export const CAMPAIGN = [
     trophyName: "Swadeshi Ship Wheel",
     trophySprite: "trophy_wheel",
     goal: "Fly the TVS 50 Jetpack up the containers for the Swadeshi Ship Wheel",
-    tip: "Shift or J toggles the jetpack. Watch the fuel bar!",
+    tip: "Jetpack ahead. Watch the fuel bar!",
     map: [
       '#......................................................................................#',
       '#......................................................................................#',

@@ -29,7 +29,7 @@ export const STATES = {};
 export function registerState(name, impl) { STATES[name] = impl; }
 
 registerState('title', {
-  enter(g) { g.world = null; g.titleBg = g.titleBg || new Background('uppalam', BIOMES.uppalam); g.audio.playMusic('title'); },
+  enter(g) { g.world = null; g.titleBg = g.titleBg || new Background('uppalam', BIOMES.uppalam, { signs: false }); g.audio.playMusic('title'); },
   update(g, dt) { g.titleT += dt; },
   key(g, code) { if (g.input.matches('confirm', code)) g.newGame(); },
   render(g, ctx) {
@@ -39,15 +39,11 @@ registerState('title', {
     drawText(ctx, 'தூத்துக்குடி', V.W / 2, 10, '#ffd23b', { align: 'center', scale: 3 });
     drawText(ctx, 'தேவா', V.W / 2 + 2, 52, '#7a0000', { align: 'center', scale: 3 });
     drawText(ctx, 'தேவா', V.W / 2, 50, '#ff5555', { align: 'center', scale: 3 });
-    drawText(ctx, 'THOOTHUKUDI DEVA', V.W / 2, 90, '#ffffff', { align: 'center' });
     const bob = Math.round(Math.sin(g.titleT * 4) * 2);
-    g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'player_run1' : 'player_run2', V.W / 2 - 8, 102 + bob);
-    ['macaroon', 'parotta', 'oyster', 'coffee'].forEach((s, i) => g.atlas.draw(ctx, s, V.W / 2 - 70 + i * 40 + (i > 1 ? 24 : 0), 104));
-    if (Math.floor(g.titleT * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER TO START', V.W / 2, 128, '#ffff55', { align: 'center', shadow: '#000' });
-    drawText(ctx, 'ARROWS MOVE  SPACE JUMP  Z SODA  X PUNCH  SHIFT JET', V.W / 2, 148, '#aaaaff', { align: 'center' });
-    drawText(ctx, 'T SOUNDBOARD  L LEVELS  H HITBOX  M B C  P PAUSE', V.W / 2, 158, '#aaaaff', { align: 'center' });
-    drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 174, '#55ffff', { align: 'center' });
-    drawText(ctx, 'A தூத்துக்குடி FAN TRIBUTE · FREE CC0 AUDIO', V.W / 2, 186, '#777799', { align: 'center' });
+    g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'player_run1' : 'player_run2', V.W / 2 - 8, 98 + bob);
+    ['macaroon', 'parotta', 'oyster', 'coffee'].forEach((s, i) => g.atlas.draw(ctx, s, V.W / 2 - 70 + i * 40 + (i > 1 ? 24 : 0), 100));
+    if (Math.floor(g.titleT * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER TO START', V.W / 2, 136, '#ffff55', { align: 'center', shadow: '#000' });
+    drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 166, '#55ffff', { align: 'center' });
   },
 });
 
@@ -103,7 +99,6 @@ registerState('paused', {
     ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
     drawText(ctx, 'PAUSED', V.W / 2, 70, '#ffff55', { align: 'center', scale: 2 });
     drawText(ctx, 'என்ன ஆச்சு? டீ பிரேக்கா?', V.W / 2, 96, '#ffffff', { align: 'center' });
-    drawText(ctx, 'P / ESC TO RESUME', V.W / 2, 112, '#aaaaff', { align: 'center' });
   },
 });
 
@@ -131,7 +126,7 @@ registerState('gameover', {
   update(g, dt) { g.overT += dt; g.hud.update(dt); g.particles.update(dt); },
   render(g, ctx) {
     g.renderWorld(ctx);
-    ctx.fillStyle = 'rgba(40,0,0,0.75)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
+    ctx.fillStyle = 'rgba(40,0,0,0.92)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
     drawText(ctx, 'GAME OVER', V.W / 2, 60, '#ff5555', { align: 'center', scale: 2 });
     drawText(ctx, 'என்ன வாழ்க்கை டா இது...', V.W / 2, 86, '#ffffff', { align: 'center' });
     drawText(ctx, `FINAL SCORE ${g.session.score}`, V.W / 2, 104, '#ffd23b', { align: 'center' });
@@ -149,7 +144,7 @@ registerState('victory', {
   render(g, ctx) {
     g.renderWorld(ctx);
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
-    drawText(ctx, 'வெற்றி! YOU WIN!', V.W / 2, 40, '#ffd23b', { align: 'center', scale: 2 });
+    drawText(ctx, 'வெற்றி!', V.W / 2, 40, '#ffd23b', { align: 'center', scale: 2 });
     ['THE SALT BARON IS DEFEATED.', 'தூத்துக்குடி IS FREE. பரோட்டா FOR EVERYONE!', '', `FINAL SCORE ${g.session.score}`, `BEST COMBO X${g.session.bestCombo}`]
       .forEach((l, i) => drawText(ctx, l, V.W / 2, 70 + i * 14, i === 3 ? '#55ffff' : '#ffffff', { align: 'center' }));
     if (g.vicT > 2) drawText(ctx, 'PRESS ENTER', V.W / 2, 140, '#ffff55', { align: 'center' });

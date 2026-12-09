@@ -152,21 +152,21 @@ To rebuild the pack, or change which sound or line goes into each file, edit `PL
 | `GAME_START` | `start_1.mp3`, `start_2.mp3` | GP Muthu "வணக்கம் நண்பர்களே!" / mass intro BGM sting | வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்! |
 | `JUMP` | `jump_1.mp3` … `jump_3.mp3` | "அய்யோ!" / "என்ன பா!" / Vadivelu boing | அய்யோ! / HOP! |
 | `DOUBLE_JUMP_JETPACK` | `jetpack_1.mp3`, `jetpack_2.mp3` | "வாங்க கூமாப்பட்டி போலாம்!" / TVS 50 rev | கூமாப்பட்டி எக்ஸ்பிரஸ்! |
-| `PICKUP_MACAROON` | `macaroon_1.mp3`, `macaroon_2.mp3` | chime + "ஞானம் பேக்கரி மக்ரூன் வேற லெவல்!" | +100 தூத்துக்குடி MACAROON! |
+| `PICKUP_MACAROON` | `macaroon_1.mp3`, `macaroon_2.mp3` | chime + "ஞானம் பேக்கரி மக்ரூன் வேற லெவல்!" | தூத்துக்குடி MACAROON! |
 | `PICKUP_PAROTTA` | `parotta_1.mp3`, `parotta_2.mp3` | "ஏங்கா…" / Soori parotta comedy | ஏங்கா... பொரிச்ச பரோட்டா! |
-| `PICKUP_PEARL` / `PICKUP_COFFEE` | `pearl_1.mp3` / `coffee_1.mp3` | shimmer / kaapi pour | +500 முயல் தீவு முத்து! / ஃபில்டர் காபி! |
+| `PICKUP_PEARL` / `PICKUP_COFFEE` | `pearl_1.mp3` / `coffee_1.mp3` | shimmer / kaapi pour | முயல் தீவு முத்து! / ஃபில்டர் காபி! |
 | `POWERUP_SINGAM` | `singam_power_1.mp3` | Singam roar + "ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா!" | ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா! |
 | `POWERUP_JETPACK` / `_GUN` / `_CHILL` | `tvs50_1.mp3` / `goli_ready_1.mp3` / `chill_1.mp3` | power-up stings | |
 | `PUNCH_SMASH` | `punch_hit_1.mp3`, `punch_hit_2.mp3` | bass thud + "ஒன்ற டன்!" / "போடா!" | ஒன்ற டன் IMPACT! |
 | `SHOOT_SODA` | `soda_pop_1.mp3`, `soda_pop_2.mp3` | goli marble pop + "இந்தா புடிச்சுக்கோ!" | கோலி சோடா ATTACK! |
 | `ENEMY_DEFEAT` | `enemy_die_1.mp3` … `_3.mp3` | "ஆஹான்!" / "போடா டேய்!" / "என்ன கொடுமை சரவணன் இது!" | என்ன கொடுமை சரவணன் இது! |
 | `NEAR_MISS` | `nearmiss_1.mp3`, `nearmiss_2.mp3` | "ஏங்கா…" gasp / "மயிருல தப்பிச்சிட்டேன்!" | ஏங்கா... தப்பிச்சிட்டேன்! |
-| `TROPHY_COLLECT` | `trophy_1.mp3`, `trophy_2.mp3` | brass/parai elevation + "தூத்துக்குடி மாஸ் டா!" | TROPHY COLLECTED! DOOR OPEN! |
+| `TROPHY_COLLECT` | `trophy_1.mp3`, `trophy_2.mp3` | brass/parai elevation + "தூத்துக்குடி மாஸ் டா!" | TROPHY கிடைச்சுது! |
 | `PLAYER_DEATH` | `death_1.mp3` … `death_6.mp3` | the six classics (see `memeCatalog.js`) | செத்து போயிட்டேன்! / அரசியல்ல இதெல்லாம் சாதாரணமப்பா! |
-| `LEVEL_CLEAR` | `clear_1.mp3`, `clear_2.mp3` | dappankuthu / parai victory beat | LEVEL CLEAR! தூத்துக்குடி மாஸ்! |
-| `GAME_OVER` | `gameover_1.mp3`, `gameover_2.mp3` | sad nadhaswaram / "என்ன வாழ்க்கை டா இது!" | என்ன வாழ்க்கை டா இது... GAME OVER |
+| `LEVEL_CLEAR` | `clear_1.mp3`, `clear_2.mp3` | dappankuthu / parai victory beat | (shown on the clear screen) |
+| `GAME_OVER` | `gameover_1.mp3`, `gameover_2.mp3` | sad nadhaswaram / "என்ன வாழ்க்கை டா இது!" | (shown on the game-over screen) |
 | `COMBO_STREAK`, `EXTRA_LIFE`, `ACHIEVEMENT`, `DOOR_ENTER` | `combo_1.mp3`, `extralife_1.mp3`, `achievement_1.mp3`, `door_1.mp3` | extras | |
-| `BGM_LOOP` | `bgm_1.mp3`, `bgm_2.mp3` | loopable 8-bit Carnatic/Gaana tracks; `"track"` maps a file to a biome track id | Now Playing: … |
+| `BGM_LOOP` | `bgm_1.mp3`, `bgm_2.mp3` | loopable 8-bit Carnatic/Gaana tracks; `"track"` maps a file to a biome track id | track name |
 
 Biome track ids: `gaana_salt`, `night_kadai`, `island_breeze`, `harbour_mass`, `title`.
 Until you add `bgm_*.mp3` files, the built-in raga sequencer plays (Mayamalavagowla, Kiravani, Mohanam, Kalyani).

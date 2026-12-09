@@ -8,7 +8,7 @@
 //    frames: ['sprite_a','sprite_b'], animSpeed,
 //    hitbox: {x,y,w,h},         // inside the 16x16 tile (default full tile)
 //    score, sound,              // sound = memeCatalog key played via PICKUP payload
-//    float: 'TEXT',             // floating Tanglish popup
+//                // floating Tanglish popup
 //    particles: 'presetName',
 //    respawn: seconds,          // optional re-appear timer
 //    onCollect({world, player, item, session}) // optional custom effect
@@ -36,31 +36,31 @@ const P = CONFIG.POWERUPS;
 
 // ── Thoothukudi signature pickups ───────────────────────────────────────────
 registerItem({ id: 'macaroon', char: 'M', name: 'Gnanam / Ganesh Bakery Macaroon Box', frames: ['macaroon'], score: 100,
-  sound: 'PICKUP_MACAROON', float: '+100 MACAROON!', particles: 'sparkle' });
+  sound: 'PICKUP_MACAROON', particles: 'sparkle' });
 registerItem({ id: 'parotta', char: 'P', name: 'Poricha Parotta & Salna', frames: ['parotta'], score: 250,
-  sound: 'PICKUP_PAROTTA', float: '+250 பரோட்டா!', particles: 'parottaCrumbs' });
+  sound: 'PICKUP_PAROTTA', particles: 'parottaCrumbs' });
 registerItem({ id: 'oyster', char: 'O', name: 'Muyal Theevu Mutthu (Pearl Oyster)', frames: ['oyster'], score: 500,
-  sound: 'PICKUP_PEARL', float: '+500 முத்து!', particles: 'pearlShine' });
+  sound: 'PICKUP_PEARL', particles: 'pearlShine' });
 registerItem({ id: 'coffee', char: 'C', name: 'Brass Filter Coffee & Karupatti Mittai', frames: ['coffee'], score: 150,
-  sound: 'PICKUP_COFFEE', float: '+150 ஃபில்டர் காபி!', particles: 'sparkle' });
+  sound: 'PICKUP_COFFEE', particles: 'sparkle' });
 
 // ── Power-ups ───────────────────────────────────────────────────────────────
 registerItem({ id: 'singam', char: 'W', kind: 'powerup', name: 'Ondra Ton Punch / Singam Power', frames: ['singam'], score: 200,
-  sound: 'POWERUP_SINGAM', float: 'சிங்கம் MODE! [X]', particles: 'sparkle', respawn: P.powerupRespawn,
+  sound: 'POWERUP_SINGAM', particles: 'sparkle', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.grantSingam(P.singamDuration) });
 registerItem({ id: 'jetpack', char: 'J', kind: 'powerup', name: 'Modified TVS 50 Turbo Jetpack', frames: ['jetpack'], score: 200,
-  sound: 'POWERUP_JETPACK', float: 'TVS 50 JETPACK! [SHIFT]', particles: 'sparkle', respawn: P.powerupRespawn,
+  sound: 'POWERUP_JETPACK', particles: 'sparkle', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.refuel(P.jetpackFuelMax) });
 registerItem({ id: 'goli', char: 'G', kind: 'powerup', name: 'Goli Soda Launcher', frames: ['goli'], score: 200,
-  sound: 'POWERUP_GUN', float: 'கோலி சோடா! [Z]', particles: 'sodaFizz', respawn: P.powerupRespawn,
+  sound: 'POWERUP_GUN', particles: 'sodaFizz', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.giveGun() });
 registerItem({ id: 'chill', char: 'K', kind: 'powerup', name: 'Koomapatti Chill Mode', frames: ['chill'], score: 200,
-  sound: 'POWERUP_CHILL', float: 'கூமாப்பட்டி CHILL!', particles: 'confetti', respawn: P.powerupRespawn,
+  sound: 'POWERUP_CHILL', particles: 'confetti', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.startChill(P.chillDuration) });
 
 // ── Trophy & door (the classic Dave loop) ───────────────────────────────────
 registerItem({ id: 'trophy', char: 'T', kind: 'trophy', name: 'Level Trophy', frames: ['trophy_salt'], score: 1000,
-  hitbox: { x: 1, y: 1, w: 14, h: 14 }, particles: 'confetti', float: 'TROPHY! DOOR OPEN!' });
+  hitbox: { x: 1, y: 1, w: 14, h: 14 }, particles: 'confetti' });
 registerItem({ id: 'door', char: 'D', kind: 'door', name: 'Exit Door', frames: ['door_closed'], hitbox: { x: 4, y: 2, w: 8, h: 14 } });
 
 // ── Hazards (instant death unless Chill Mode) ───────────────────────────────

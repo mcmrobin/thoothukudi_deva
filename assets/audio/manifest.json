@@ -75,13 +75,13 @@
           "file": "macaroon_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "+100 தூத்துக்குடி MACAROON!"
+          "caption": "தூத்துக்குடி MACAROON!"
         },
         {
           "file": "macaroon_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "சூப்பர்! +100 MACAROON!"
+          "caption": "சூப்பர்! MACAROON!"
         }
       ]
     },
@@ -111,7 +111,7 @@
           "file": "pearl_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "+500 முயல் தீவு முத்து!"
+          "caption": "முயல் தீவு முத்து!"
         }
       ]
     },
@@ -147,7 +147,7 @@
           "file": "tvs50_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "TVS 50 TURBO READY! (SHIFT)"
+          "caption": "TVS 50 TURBO READY!"
         }
       ]
     },
@@ -159,7 +159,7 @@
           "file": "goli_ready_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "கோலி சோடா LOADED! (Z)"
+          "caption": "கோலி சோடா LOADED!"
         }
       ]
     },
@@ -261,7 +261,7 @@
           "file": "trophy_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "TROPHY COLLECTED! DOOR OPEN!"
+          "caption": "TROPHY கிடைச்சுது!"
         },
         {
           "file": "trophy_2.mp3",
@@ -369,7 +369,7 @@
           "file": "extralife_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "இன்னொரு உயிர்! EXTRA LIFE!"
+          "caption": "இன்னொரு உயிர்!"
         }
       ]
     },
@@ -406,14 +406,14 @@
           "file": "bgm_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "Now Playing: தூத்துக்குடி 8-Bit கானா",
+          "caption": "தூத்துக்குடி 8-Bit கானா",
           "track": "gaana_salt"
         },
         {
           "file": "bgm_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "Now Playing: கடை Night குத்து",
+          "caption": "கடை Night குத்து",
           "track": "night_kadai"
         }
       ]

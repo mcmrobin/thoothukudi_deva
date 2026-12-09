@@ -15,14 +15,12 @@ export class HUD {
     this.session = session; this.atlas = atlas;
     this.caption = null;       // meme subtitle toast
     this.toasts = [];          // small system toasts
-    this.nowPlaying = null;
     this.achievement = null;
     this.doorOpen = false;
     this.t = 0;
 
     bus.on(Events.MEME_CAPTION, (p) => { this.caption = { text: p.text, source: p.source, life: 2.4, max: 2.4, key: p.eventKey }; });
     bus.on(Events.TOAST, (p) => { this.toasts.push({ text: p.text, color: p.color || '#ffffff', life: p.time || 1.8 }); if (this.toasts.length > 3) this.toasts.shift(); });
-    bus.on(Events.BGM_CHANGE, (p) => { this.nowPlaying = { text: p.title, life: 3.5, source: p.source }; });
     bus.on(Events.ACHIEVEMENT, (p) => { this.achievement = { title: p.title, desc: p.desc, life: 3.2 }; });
     bus.on(Events.DOOR_OPEN, () => { this.doorOpen = true; });
     bus.on(Events.LEVEL_START, () => { this.doorOpen = false; this.caption = null; });
@@ -33,7 +31,6 @@ export class HUD {
     if (this.caption && (this.caption.life -= dt) <= 0) this.caption = null;
     for (const t of this.toasts) t.life -= dt;
     this.toasts = this.toasts.filter((t) => t.life > 0);
-    if (this.nowPlaying && (this.nowPlaying.life -= dt) <= 0) this.nowPlaying = null;
     if (this.achievement && (this.achievement.life -= dt) <= 0) this.achievement = null;
   }
 
@@ -91,7 +88,7 @@ export class HUD {
     // banner line
     const by = y0 + 15;
     if (world.trophyCollected) {
-      if (Math.floor(this.t * 3) % 2 === 0) drawText(ctx, 'DOOR OPEN ஆயிடுச்சு! போ! (GO THRU THE DOOR!)', V.W / 2, by, '#ffff55', { align: 'center' });
+      if (Math.floor(this.t * 3) % 2 === 0) drawText(ctx, 'DOOR OPEN ஆயிடுச்சு! போ!', V.W / 2, by, '#ffff55', { align: 'center' });
     } else {
       const goal = `GOAL: ${world.meta.goal || 'GET THE TROPHY!'}`.toUpperCase();
       const maxW = V.W - 8;
@@ -118,12 +115,10 @@ export class HUD {
       ctx.fillStyle = '#ffef5a'; ctx.fillRect(x, y, Math.round(w * pop), Math.round(h * pop));
       ctx.strokeStyle = '#141414'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, Math.round(w * pop) - 1, Math.round(h * pop) - 1);
       if (pop >= 1) {
-        // speech-bubble tail + source tag
+        // speech-bubble tail
         ctx.fillStyle = '#ffef5a'; ctx.fillRect(x + 10, y + h, 6, 2); ctx.fillRect(x + 10, y + h + 2, 3, 2);
         let ly = y + 4;
         lines.forEach((l, i) => { drawText(ctx, l, V.W / 2, ly + (lh[i] > 9 ? 3 : 1), '#141414', { align: 'center' }); ly += lh[i]; });
-        const tag = c.source === 'mp3' ? '♪MP3' : '♪8BIT';
-        drawText(ctx, tag, x + w - measureText(tag) - 2, y + h + 2, c.source === 'mp3' ? '#3bd46b' : '#ffffff', { shadow: '#000' });
       }
       ctx.globalAlpha = 1;
     }
@@ -147,13 +142,5 @@ export class HUD {
     });
     ctx.globalAlpha = 1;
 
-    // now playing
-    if (this.nowPlaying) {
-      ctx.globalAlpha = Math.min(1, this.nowPlaying.life * 2);
-      const txt = `♪ ${this.nowPlaying.text}`.slice(0, 50);
-      ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(2, PLAY_Y + PLAY_H - 15, measureText(txt) + 6, 14);
-      drawText(ctx, txt, 5, PLAY_Y + PLAY_H - 12, '#55ffff');
-      ctx.globalAlpha = 1;
-    }
   }
 }

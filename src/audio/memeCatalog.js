@@ -40,8 +40,8 @@ export const MEME_CATALOG = {
   PICKUP_MACAROON: {
     category: 'Pickups', triggers: [], synth: 'chime', cooldownMs: 150, priority: 2,
     clips: [
-      { file: 'macaroon_1.mp3', caption: '+100 தூத்துக்குடி MACAROON!', ref: 'Crisp chime + "ஞானம் பேக்கரி மக்ரூன் வேற லெவல்!"' },
-      { file: 'macaroon_2.mp3', caption: 'சூப்பர்! +100 MACAROON!', ref: 'Crisp chime + "சூப்பர்!"' },
+      { file: 'macaroon_1.mp3', caption: 'தூத்துக்குடி MACAROON!', ref: 'Crisp chime + "ஞானம் பேக்கரி மக்ரூன் வேற லெவல்!"' },
+      { file: 'macaroon_2.mp3', caption: 'சூப்பர்! MACAROON!', ref: 'Crisp chime + "சூப்பர்!"' },
     ],
   },
   PICKUP_PAROTTA: {
@@ -53,7 +53,7 @@ export const MEME_CATALOG = {
   },
   PICKUP_PEARL: {
     category: 'Pickups', triggers: [], synth: 'pearl', cooldownMs: 300, priority: 3,
-    clips: [{ file: 'pearl_1.mp3', caption: '+500 முயல் தீவு முத்து!', ref: 'Shimmering harp sting / "முத்து டா!"' }],
+    clips: [{ file: 'pearl_1.mp3', caption: 'முயல் தீவு முத்து!', ref: 'Shimmering harp sting / "முத்து டா!"' }],
   },
   PICKUP_COFFEE: {
     category: 'Pickups', triggers: [], synth: 'coffee', cooldownMs: 300, priority: 2,
@@ -65,11 +65,11 @@ export const MEME_CATALOG = {
   },
   POWERUP_JETPACK: {
     category: 'Power-ups', triggers: [], synth: 'powerup:1', cooldownMs: 800, priority: 4,
-    clips: [{ file: 'tvs50_1.mp3', caption: 'TVS 50 TURBO READY! (SHIFT)', ref: 'TVS 50 kick-start + rev' }],
+    clips: [{ file: 'tvs50_1.mp3', caption: 'TVS 50 TURBO READY!', ref: 'TVS 50 kick-start + rev' }],
   },
   POWERUP_GUN: {
     category: 'Power-ups', triggers: [], synth: 'powerup:2', cooldownMs: 800, priority: 4,
-    clips: [{ file: 'goli_ready_1.mp3', caption: 'கோலி சோடா LOADED! (Z)', ref: 'Marble pop + "இந்தா புடிச்சுக்கோ!"' }],
+    clips: [{ file: 'goli_ready_1.mp3', caption: 'கோலி சோடா LOADED!', ref: 'Marble pop + "இந்தா புடிச்சுக்கோ!"' }],
   },
   POWERUP_CHILL: {
     category: 'Power-ups', triggers: [], synth: 'powerup:3', cooldownMs: 800, priority: 4,
@@ -107,7 +107,7 @@ export const MEME_CATALOG = {
   TROPHY_COLLECT: {
     category: 'Flow', triggers: ['TROPHY_COLLECTED'], synth: 'trophy', cooldownMs: 1000, priority: 8,
     clips: [
-      { file: 'trophy_1.mp3', caption: 'TROPHY COLLECTED! DOOR OPEN!', ref: 'Mass Tamil cinema brass/parai elevation BGM' },
+      { file: 'trophy_1.mp3', caption: 'TROPHY கிடைச்சுது!', ref: 'Mass Tamil cinema brass/parai elevation BGM' },
       { file: 'trophy_2.mp3', caption: 'தூத்துக்குடி மாஸ் டா!', ref: '"தூத்துக்குடி மாஸ் டா!"' },
     ],
   },
@@ -123,14 +123,14 @@ export const MEME_CATALOG = {
     ],
   },
   LEVEL_CLEAR: {
-    category: 'Flow', triggers: ['LEVEL_CLEAR'], synth: 'clear', cooldownMs: 1500, priority: 9,
+    category: 'Flow', triggers: ['LEVEL_CLEAR'], synth: 'clear', cooldownMs: 1500, priority: 9, captionChance: 0, // the clear screen shows its own text
     clips: [
       { file: 'clear_1.mp3', caption: 'LEVEL CLEAR! தூத்துக்குடி மாஸ்!', ref: 'Thoothukudi dappankuthu / parai victory beat' },
       { file: 'clear_2.mp3', caption: 'LEVEL CLEAR! கூமாப்பட்டி கொண்டாட்டம்!', ref: 'Koomapatti celebration vibe' },
     ],
   },
   GAME_OVER: {
-    category: 'Flow', triggers: ['GAME_OVER'], synth: 'gameover', cooldownMs: 2000, priority: 10,
+    category: 'Flow', triggers: ['GAME_OVER'], synth: 'gameover', cooldownMs: 2000, priority: 10, captionChance: 0, // the game-over screen shows its own text
     clips: [
       { file: 'gameover_1.mp3', caption: 'என்ன வாழ்க்கை டா இது... GAME OVER', ref: 'Sad Nadhaswaram sting + GP Muthu "என்ன வாழ்க்கை டா இது!"' },
       { file: 'gameover_2.mp3', caption: 'என்ன வாழ்க்கை டா இது... GAME OVER', ref: 'Vadivelu crying wail' },
@@ -142,7 +142,7 @@ export const MEME_CATALOG = {
   },
   EXTRA_LIFE: {
     category: 'Meta', triggers: ['EXTRA_LIFE'], synth: 'powerup:0', cooldownMs: 1000, priority: 6,
-    clips: [{ file: 'extralife_1.mp3', caption: 'இன்னொரு உயிர்! EXTRA LIFE!', ref: '"நான் திரும்பி வந்துட்டேன்!"' }],
+    clips: [{ file: 'extralife_1.mp3', caption: 'இன்னொரு உயிர்!', ref: '"நான் திரும்பி வந்துட்டேன்!"' }],
   },
   ACHIEVEMENT: {
     category: 'Meta', triggers: ['ACHIEVEMENT'], synth: 'achievement', cooldownMs: 800, priority: 5, captionChance: 0, // HUD shows its own achievement banner
@@ -155,8 +155,8 @@ export const MEME_CATALOG = {
   BGM_LOOP: {
     category: 'Music', type: 'music', triggers: [], synth: 'music', volume: 1,
     clips: [
-      { file: 'bgm_1.mp3', caption: 'Now Playing: தூத்துக்குடி 8-Bit கானா', ref: 'Loopable 8-bit Carnatic/Gaana folk chiptune', track: 'gaana_salt' },
-      { file: 'bgm_2.mp3', caption: 'Now Playing: கடை Night குத்து', ref: 'Loopable night-market kuthu chiptune', track: 'night_kadai' },
+      { file: 'bgm_1.mp3', caption: 'தூத்துக்குடி 8-Bit கானா', ref: 'Loopable 8-bit Carnatic/Gaana folk chiptune', track: 'gaana_salt' },
+      { file: 'bgm_2.mp3', caption: 'கடை Night குத்து', ref: 'Loopable night-market kuthu chiptune', track: 'night_kadai' },
     ],
   },
 };

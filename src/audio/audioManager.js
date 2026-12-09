@@ -233,9 +233,9 @@ export class AudioManager {
       const src = this.ctx.createBufferSource(), g = this.ctx.createGain();
       g.gain.value = (entry.volume ?? 1) * (clip.volume ?? 1);
       src.buffer = buf; src.loop = true; src.connect(g).connect(this.musicGain); src.start();
-      this.bgmSource = src; title = clip.caption || `Now Playing: ${clip.file}`; source = 'mp3';
+      this.bgmSource = src; title = clip.caption || clip.file; source = 'mp3';
     } else {
-      title = `Now Playing: ${this.sequencer.start(trackId)}`; source = 'synth';
+      title = this.sequencer.start(trackId); source = 'synth';
     }
     bus.emit(Events.BGM_CHANGE, { title, source, track: trackId });
   }
