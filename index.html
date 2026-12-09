@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Thoothukudi Deva</title>
+  <meta name="claude:search" content="A retro DOS-style 2D arcade platformer in the spirit of classic trophy-and-door platformers, set in Thoothukudi, Tamil Nadu. Run, jump, fly a jetpack and punch through eight pixel-art levels of salt pans, bakeries, beaches and a harbour. Includes a meme soundboard and an ASCII level editor.">
+  <meta name="description" content="Retro DOS-style 2D arcade platformer set in Thoothukudi (Tuticorin), Tamil Nadu.">
+  <link rel="preload" href="assets/fonts/NotoSansTamil-tamil.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="bezel">
+    <div class="bezel-top">
+      <span class="led"></span>
+      <span class="brand">தூத்துக்குடி தேவா</span>
+      <span class="model">TN-69 · 640K OK</span>
+    </div>
+    <div id="screen">
+      <canvas id="game" width="320" height="200" tabindex="0" aria-label="Thoothukudi Deva game screen"></canvas>
+      <div id="crt" aria-hidden="true"></div>
+      <div id="modal-root"></div>
+    </div>
+    <div class="bezel-bottom">
+      <span><kbd>←</kbd><kbd>→</kbd> move</span>
+      <span><kbd>Space</kbd> jump</span>
+      <span><kbd>Z</kbd> soda</span>
+      <span><kbd>X</kbd> punch</span>
+      <span><kbd>Shift</kbd> jetpack</span>
+      <span><kbd>P</kbd> pause</span>
+      <span class="sep">|</span>
+      <span><kbd>T</kbd> soundboard</span>
+      <span><kbd>L</kbd> levels</span>
+      <span><kbd>H</kbd> hitbox</span>
+      <span><kbd>M</kbd>/<kbd>B</kbd>/<kbd>C</kbd> sfx/music/crt</span>
+      <span><kbd>F</kbd> fullscreen</span>
+    </div>
+  </main>
+  <div id="rotate" role="alert">
+    <div class="phone" aria-hidden="true"></div>
+    <p>ROTATE TO LANDSCAPE</p>
+    <p class="ta">போனை சாய்ச்சு பிடிங்க!</p>
+  </div>
+  <noscript>Thoothukudi Deva needs JavaScript (ES modules). Serve this folder with <code>python3 -m http.server</code>.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

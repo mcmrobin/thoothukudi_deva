@@ -1,0 +1,190 @@
+/* Retro DOS bezel, CRT overlay, modding modals. Only font: bundled Noto Sans Tamil (OFL). */
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("assets/fonts/NotoSansTamil-tamil.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC;
+}
+:root {
+  --dos-blue: #0000aa;
+  --dos-cyan: #55ffff;
+  --dos-yellow: #ffff55;
+  --bezel: #2b2b33;
+  --mono: "Courier New", ui-monospace, "Lucida Console", "Noto Sans Tamil", monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(ellipse at center, #1a1a28 0%, #07070b 75%);
+  color: #ddd;
+  font-family: var(--mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#bezel {
+  background: linear-gradient(180deg, #3a3a44, var(--bezel) 40%, #1e1e24);
+  border-radius: 18px;
+  padding: 10px 18px 12px;
+  box-shadow: 0 0 0 2px #111, 0 20px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 #555;
+}
+.bezel-top, .bezel-bottom {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; color: #9a9ab0; letter-spacing: 1px;
+}
+.bezel-top { padding: 2px 4px 8px; }
+.bezel-top .brand { color: var(--dos-yellow); font-weight: bold; text-shadow: 0 0 6px rgba(255, 255, 85, 0.4); }
+.bezel-top .model { margin-left: auto; }
+.led { width: 8px; height: 8px; border-radius: 50%; background: #3f3; box-shadow: 0 0 8px #3f3; }
+.bezel-bottom { padding: 8px 4px 0; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 11px; }
+.bezel-bottom .sep { color: #555; }
+kbd {
+  background: #111; color: var(--dos-cyan); border: 1px solid #444; border-bottom-width: 2px;
+  border-radius: 3px; padding: 0 4px; font-family: var(--mono); font-size: 11px;
+}
+
+#screen {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: inset 0 0 30px #000, 0 0 0 3px #111;
+}
+#game {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  outline: none;
+}
+
+/* CRT: scanlines + vignette + subtle flicker */
+#crt {
+  pointer-events: none;
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0px, rgba(0, 0, 0, 0.28) 1px, transparent 1px, transparent 3px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+  mix-blend-mode: multiply;
+  animation: flicker 0.12s infinite alternate;
+}
+#crt::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.03));
+}
+body.crt-off #crt { display: none; }
+@keyframes flicker { from { opacity: 0.92; } to { opacity: 1; } }
+
+/* ── modals (soundboard / level loader) ───────────────────────────────── */
+#modal-root { position: absolute; inset: 0; display: none; }
+#modal-root.show { display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 30, 0.55); }
+.modal {
+  width: min(94%, 860px); max-height: 92%;
+  display: flex; flex-direction: column;
+  background: var(--dos-blue); color: #fff;
+  border: 3px double #fff; box-shadow: 8px 8px 0 #000;
+  font-size: 13px;
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #aaaaaa; color: #000; padding: 3px 8px; font-weight: bold;
+}
+.modal-body { overflow-y: auto; padding: 8px 12px 14px; }
+.modal h3 { color: var(--dos-yellow); margin: 14px 0 6px; font-size: 13px; border-bottom: 1px dashed #55f; }
+.btn {
+  background: #00aaaa; color: #000; border: 0; border-right: 2px solid #004; border-bottom: 2px solid #004;
+  font-family: var(--mono); font-size: 12px; padding: 3px 8px; cursor: pointer; margin: 2px;
+}
+.btn:hover { background: var(--dos-cyan); }
+.btn:active { transform: translate(1px, 1px); border-width: 0; }
+.btn.small { font-size: 11px; padding: 1px 6px; }
+.btn.close { background: #aa0000; color: #fff; }
+.btn.synth { background: #aa55aa; color: #fff; }
+.row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 4px 0; }
+.dim { color: #9fb0ff; font-size: 11px; }
+.pill { display: inline-block; padding: 0 5px; font-size: 10px; font-weight: bold; border-radius: 2px; }
+.pill.ok { background: #00aa00; color: #fff; }
+.pill.warn { background: #aa5500; color: #fff; }
+.pill.miss { background: #aa0000; color: #fff; }
+.cap { color: var(--dos-yellow); font-size: 11px; }
+.ref { margin-left: 4px; }
+.sb { width: 100%; border-collapse: collapse; }
+.sb td { border-bottom: 1px solid #22c; padding: 4px; vertical-align: top; }
+.sb td.key { width: 30%; }
+.clip { margin: 2px 0; }
+.last { margin-top: 4px; color: var(--dos-cyan); }
+textarea, select {
+  width: 100%; background: #000; color: #5f5; border: 1px solid #55f;
+  font-family: var(--mono); font-size: 12px; line-height: 1.15; padding: 6px; white-space: pre; overflow-x: auto;
+}
+select { width: auto; }
+.levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px; }
+.btn.lvl { text-align: left; display: flex; flex-direction: column; padding: 6px 8px; }
+.btn.lvl .dim { color: #003; }
+.report { background: #000; padding: 6px; margin: 6px 0; white-space: pre-wrap; }
+.report.good { color: #5f5; }
+.report.bad { color: #f55; }
+.legend { columns: 2; font-size: 11px; color: #ccc; }
+
+/* ── fullscreen and phones: just the screen, edge to edge ─────────────── */
+html, body { height: 100dvh; }
+body { min-height: 100dvh; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body.full { background: #000; }
+body.full #bezel { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+body.full .bezel-top, body.full .bezel-bottom { display: none; }
+body.full #screen { border-radius: 0; box-shadow: none; }
+body.touch .bezel-bottom { display: none; }
+#game { touch-action: none; }
+#modal-root textarea { -webkit-user-select: text; user-select: text; }
+
+/* ── touch controls (phones and tablets only) ─────────────────────────── */
+#touch { display: none; }
+body.touch #touch { display: block; position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+#touch > div { position: absolute; pointer-events: none; }
+.tc {
+  pointer-events: auto; touch-action: none; -webkit-user-select: none; user-select: none;
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px; border-radius: 50%; padding: 0;
+  font: bold 13px var(--mono); letter-spacing: 1px; color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 60, 0.38); border: 2px solid rgba(85, 255, 255, 0.55);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.tc.on { background: rgba(85, 255, 255, 0.45); color: #000; }
+/* d-pad, bottom left */
+.tc-pad { left: max(10px, env(safe-area-inset-left)); bottom: 10px; width: 174px; height: 174px; }
+.tc-pad .tc { width: 56px; height: 56px; border-radius: 12px; font-size: 20px; }
+.tc-up { left: 59px; top: 0; } .tc-left { left: 0; top: 59px; } .tc-right { left: 118px; top: 59px; } .tc-down { left: 59px; top: 118px; }
+/* actions, bottom right: JUMP big in the corner, the rest around it */
+.tc-act { right: max(10px, env(safe-area-inset-right)); bottom: 10px; width: 190px; height: 170px; }
+.tc-jump { right: 0; bottom: 0; width: 78px; height: 78px; border-color: rgba(255, 255, 85, 0.75); }
+.tc-punch { right: 88px; bottom: 6px; }
+.tc-soda { right: 10px; bottom: 90px; }
+.tc-jet { right: 82px; bottom: 76px; font-size: 12px; }
+/* pause, top right */
+.tc-top { right: max(10px, env(safe-area-inset-right)); top: 10px; width: 44px; height: 44px; }
+.tc-pause { width: 40px; height: 40px; border-radius: 8px; font-size: 14px; }
+@media (max-height: 380px) { #touch .tc-pad, #touch .tc-act { transform: scale(0.82); transform-origin: bottom left; } #touch .tc-act { transform-origin: bottom right; } }
+
+/* ── portrait phone: ask to rotate ─────────────────────────────────────── */
+#rotate {
+  display: none; position: fixed; inset: 0; z-index: 10;
+  flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: #000080; color: var(--dos-yellow); font-weight: bold; letter-spacing: 1px; text-align: center;
+}
+#rotate p { margin: 0; font-size: 18px; }
+#rotate .ta { color: #fff; font-size: 16px; font-family: "Noto Sans Tamil", var(--mono); }
+#rotate .phone {
+  width: 44px; height: 72px; border: 4px solid var(--dos-cyan); border-radius: 8px; margin-bottom: 14px;
+  animation: tilt 1.6s ease-in-out infinite;
+}
+@keyframes tilt { 0%, 25% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) {
+  #rotate { display: flex; }
+  #bezel, #touch { visibility: hidden; }
+}

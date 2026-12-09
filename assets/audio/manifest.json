@@ -1,0 +1,422 @@
+{
+  "version": 1,
+  "_readme": "Drop .mp3/.wav files named below into assets/audio/. Missing files fall back to the built-in synth automatically. Edit volume/weight/cooldownMs/caption freely, add clips to a pool, or add NEW event keys with a \"triggers\" array (bus event names) and a \"synth\" preset. Press T in-game -> Reload manifest to hot-reload.",
+  "basePath": "assets/audio/",
+  "defaults": {
+    "volume": 1,
+    "cooldownMs": 220
+  },
+  "events": {
+    "GAME_START": {
+      "cooldownMs": 1500,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "start_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்!"
+        },
+        {
+          "file": "start_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்!"
+        }
+      ]
+    },
+    "JUMP": {
+      "cooldownMs": 120,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "jump_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "அய்யோ!"
+        },
+        {
+          "file": "jump_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "என்ன பா!"
+        },
+        {
+          "file": "jump_3.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "HOP!"
+        }
+      ]
+    },
+    "DOUBLE_JUMP_JETPACK": {
+      "cooldownMs": 1200,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "jetpack_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "கூமாப்பட்டி எக்ஸ்பிரஸ்!"
+        },
+        {
+          "file": "jetpack_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "வேற லெவல் வாழ்க்கை!"
+        }
+      ]
+    },
+    "PICKUP_MACAROON": {
+      "cooldownMs": 150,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "macaroon_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "தூத்துக்குடி MACAROON!"
+        },
+        {
+          "file": "macaroon_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "சூப்பர்! MACAROON!"
+        }
+      ]
+    },
+    "PICKUP_PAROTTA": {
+      "cooldownMs": 400,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "parotta_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஏங்கா... பொரிச்ச பரோட்டா!"
+        },
+        {
+          "file": "parotta_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஆழ்வார் கடை சால்னா!"
+        }
+      ]
+    },
+    "PICKUP_PEARL": {
+      "cooldownMs": 300,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "pearl_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "முயல் தீவு முத்து!"
+        }
+      ]
+    },
+    "PICKUP_COFFEE": {
+      "cooldownMs": 300,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "coffee_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஃபில்டர் காபி + கருப்பட்டி!"
+        }
+      ]
+    },
+    "POWERUP_SINGAM": {
+      "cooldownMs": 1500,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "singam_power_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா!"
+        }
+      ]
+    },
+    "POWERUP_JETPACK": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "tvs50_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "TVS 50 TURBO READY!"
+        }
+      ]
+    },
+    "POWERUP_GUN": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "goli_ready_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "கோலி சோடா LOADED!"
+        }
+      ]
+    },
+    "POWERUP_CHILL": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "chill_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "கூமாப்பட்டி CHILL MODE!"
+        }
+      ]
+    },
+    "PUNCH_SMASH": {
+      "cooldownMs": 120,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "punch_hit_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஒன்ற டன் IMPACT!"
+        },
+        {
+          "file": "punch_hit_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "போடா!"
+        }
+      ]
+    },
+    "SHOOT_SODA": {
+      "cooldownMs": 90,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "soda_pop_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "கோலி சோடா ATTACK!"
+        },
+        {
+          "file": "soda_pop_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "இந்தா புடிச்சுக்கோ!"
+        }
+      ]
+    },
+    "ENEMY_DEFEAT": {
+      "cooldownMs": 250,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "enemy_die_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஆஹான்!"
+        },
+        {
+          "file": "enemy_die_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "போடா டேய்!"
+        },
+        {
+          "file": "enemy_die_3.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "என்ன கொடுமை சரவணன் இது!"
+        }
+      ]
+    },
+    "NEAR_MISS": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "nearmiss_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஏங்கா... தப்பிச்சிட்டேன்!"
+        },
+        {
+          "file": "nearmiss_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "மயிருல தப்பிச்சிட்டேன்!"
+        }
+      ]
+    },
+    "TROPHY_COLLECT": {
+      "cooldownMs": 1000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "trophy_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "TROPHY கிடைச்சுது!"
+        },
+        {
+          "file": "trophy_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "தூத்துக்குடி மாஸ் டா!"
+        }
+      ]
+    },
+    "PLAYER_DEATH": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "death_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "செத்து போயிட்டேன்! நான் செத்துட்டேன்!"
+        },
+        {
+          "file": "death_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "என்ன பா இப்படி பண்ணிட்டீங்க!"
+        },
+        {
+          "file": "death_3.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ஆஹான்! முடியல!"
+        },
+        {
+          "file": "death_4.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "வேணாம்... வலிக்குது... அழுதுருவேன்!"
+        },
+        {
+          "file": "death_5.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "அரசியல்ல இதெல்லாம் சாதாரணமப்பா!"
+        },
+        {
+          "file": "death_6.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "அய்யய்யோ போச்சு!"
+        }
+      ]
+    },
+    "LEVEL_CLEAR": {
+      "cooldownMs": 1500,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "clear_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "LEVEL CLEAR! தூத்துக்குடி மாஸ்!"
+        },
+        {
+          "file": "clear_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "LEVEL CLEAR! கூமாப்பட்டி கொண்டாட்டம்!"
+        }
+      ]
+    },
+    "GAME_OVER": {
+      "cooldownMs": 2000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "gameover_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "என்ன வாழ்க்கை டா இது... GAME OVER"
+        },
+        {
+          "file": "gameover_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "என்ன வாழ்க்கை டா இது... GAME OVER"
+        }
+      ]
+    },
+    "COMBO_STREAK": {
+      "cooldownMs": 600,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "combo_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "வேற லெவல் COMBO!"
+        }
+      ]
+    },
+    "EXTRA_LIFE": {
+      "cooldownMs": 1000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "extralife_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "இன்னொரு உயிர்!"
+        }
+      ]
+    },
+    "ACHIEVEMENT": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "achievement_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "ACHIEVEMENT UNLOCKED!"
+        }
+      ]
+    },
+    "DOOR_ENTER": {
+      "cooldownMs": 800,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "door_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "போ! போ!"
+        }
+      ]
+    },
+    "BGM_LOOP": {
+      "cooldownMs": 220,
+      "volume": 1,
+      "type": "music",
+      "clips": [
+        {
+          "file": "bgm_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "தூத்துக்குடி 8-Bit கானா",
+          "track": "gaana_salt"
+        },
+        {
+          "file": "bgm_2.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "கடை Night குத்து",
+          "track": "night_kadai"
+        }
+      ]
+    }
+  }
+}
