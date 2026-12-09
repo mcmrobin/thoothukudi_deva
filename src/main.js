@@ -21,6 +21,7 @@ import { DevTools } from './ui/devTools.js';
 import { Achievements } from './ui/achievements.js';
 import { Session } from './session.js';
 import { initScreenMode, toggleFullscreen } from './ui/screenMode.js';
+import { initTouchControls } from './ui/touchControls.js';
 
 const V = CONFIG.VIEW;
 const PLAY_H = V.H - V.HUD_TOP - V.HUD_BOTTOM;
@@ -323,6 +324,7 @@ window.addEventListener('DOMContentLoaded', () => {
     onFit: () => fit(canvas),
     onPortrait: () => { if (game.stateName === 'play' && game.world) game.setState('paused'); },
   });
+  initTouchControls(game.input, { isBlocked: () => game.dev.isOpen });
   // phones have no keyboard: a tap on the screen does what Enter does (start, continue)
   canvas.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse' && !game.dev.isOpen) game.onKey('Enter'); });
   window.thoothukudiDeva = game; // handy for console tinkering & automated tests

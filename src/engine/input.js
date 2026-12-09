@@ -37,6 +37,13 @@ export class Input {
     window.addEventListener('blur', () => this.down.clear());
   }
 
+  /** On-screen buttons press keys through these, exactly like the keyboard. */
+  virtualDown(code) {
+    if (!this.down.has(code)) { this.pressed.add(code); for (const fn of this.listeners) fn(code); }
+    this.down.add(code);
+  }
+  virtualUp(code) { if (this.down.delete(code)) this.released.add(code); }
+
   /** Immediate (non-simulation) key hook — used for menus and toggles. */
   onKey(fn) { this.listeners.push(fn); }
 
