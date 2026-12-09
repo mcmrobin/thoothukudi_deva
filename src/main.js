@@ -69,7 +69,7 @@ registerState('play', {
       if (g.pendingDeath.t <= 0) {
         const over = g.pendingDeath.gameOver;
         g.pendingDeath = null;
-        if (over) g.setState('gameover');
+        if (over) g.setState(g.session.continuesLeft > 0 ? 'continue' : 'gameover');
         else { g.session.lives--; w.respawnPlayer(); }
       }
     }
@@ -119,6 +119,39 @@ registerState('clear', {
     drawText(ctx, `CLEAR BONUS     +${i.bonus}`, V.W / 2, 102, '#55ff55', { align: 'center' });
     drawText(ctx, i.noDeath ? `NO-DEATH BONUS  +${i.noDeathBonus}` : `DEATHS: ${i.deaths}`, V.W / 2, 112, i.noDeath ? '#55ff55' : '#ff5555', { align: 'center' });
     if (g.clearT > 0.8 && Math.floor(g.clearT * 3) % 2 === 0) drawText(ctx, 'PRESS ENTER', V.W / 2, 132, '#ffff55', { align: 'center' });
+  },
+});
+
+registerState('continue', {
+  enter(g) { g.contT = CONFIG.PLAYER.continueSeconds; g.contLast = Math.ceil(g.contT); g.audio.stopMusic(); },
+  key(g, code) {
+    if (!g.input.matches('confirm', code) || g.contT > CONFIG.PLAYER.continueSeconds - 0.4) return; // ignore a held key
+    g.session.useContinue();
+    g.restartLevel();
+  },
+  update(g, dt) {
+    g.contT -= dt; g.hud.update(dt); g.particles.update(dt);
+    const n = Math.ceil(g.contT);
+    if (n !== g.contLast) { g.contLast = n; if (n > 0) g.audio.play('COMBO_STREAK', { forceSynth: true, ignoreCooldown: true, caption: false }); }
+    if (g.contT <= 0) g.setState('gameover');
+  },
+  render(g, ctx) {
+    g.renderWorld(ctx);
+    ctx.fillStyle = 'rgba(0,0,40,0.9)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
+    drawText(ctx, 'CONTINUE?', V.W / 2, 34, '#ffff55', { align: 'center', scale: 2 });
+    const n = Math.max(0, Math.ceil(g.contT));
+    const urgent = n <= 3;
+    drawText(ctx, String(n), V.W / 2, 58, urgent && Math.floor(g.contT * 6) % 2 ? '#ffffff' : (urgent ? '#ff5555' : '#55ffff'), { align: 'center', scale: 5 });
+    // the CONTINUE button: its bar drains with the countdown
+    const bw = 140, bh = 22, bx = Math.round(V.W / 2 - bw / 2), by = 108;
+    const f = Math.max(0, g.contT / CONFIG.PLAYER.continueSeconds);
+    ctx.fillStyle = '#000000'; ctx.fillRect(bx + 3, by + 3, bw, bh);
+    ctx.fillStyle = '#7a5a00'; ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = urgent ? '#ff5555' : '#ffd23b'; ctx.fillRect(bx, by, Math.round(bw * f), bh);
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+    drawText(ctx, 'CONTINUE', V.W / 2, by + 8, '#141414', { align: 'center' });
+    const left = g.session.continuesLeft;
+    drawText(ctx, `${left} CONTINUE${left === 1 ? '' : 'S'} LEFT`, V.W / 2, 140, '#aaaaff', { align: 'center' });
   },
 });
 
@@ -233,9 +266,13 @@ class Game {
     this.startLevel(0);
   }
 
+  /** Play the current stage again from its start (used by CONTINUE). */
+  restartLevel() { this.startLevel(this.levelIndex, this.levelIndex < 0 ? this.levelParsed : null); }
+
   /** index -1 = custom parsed level */
   startLevel(index, customParsed = null) {
     const parsed = customParsed || parseLevel(CAMPAIGN[index]);
+    this.levelParsed = parsed;
     if (parsed.errors.length) { console.error('Level errors', parsed.errors); bus.emit(Events.TOAST, { text: 'LEVEL HAS ERRORS - SEE CONSOLE', color: '#ff5555' }); return; }
     this.levelIndex = customParsed ? -1 : index;
     this.session.levelIndex = this.levelIndex;

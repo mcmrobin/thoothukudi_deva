@@ -32,6 +32,8 @@ export const CONFIG = {
   PLAYER: {
     hitbox: { w: 10, h: 14 },
     startLives: 3,
+    continues: 3,          // CONTINUE? screens per run before GAME OVER
+    continueSeconds: 10,   // countdown on the CONTINUE? screen
     respawnGrace: 2.0,
     deathTime: 1.8,
   },

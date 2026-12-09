@@ -42,6 +42,7 @@ Click the screen or press **Enter** to start (browsers only allow audio after a 
 | Fire Goli Soda (needs launcher **G**) | Z / Ctrl |
 | Toggle TVS 50 Jetpack (needs fuel **J**), fly with arrows | Shift / J |
 | Pause | P / Esc |
+| Continue after your last life (3 per run, 10 s countdown) | Enter / Space / tap |
 | Meme Soundboard | T |
 | Level Select & Custom ASCII Loader | L |
 | Debug hitboxes + FPS | H |

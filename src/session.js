@@ -20,6 +20,16 @@ export class Session {
     this.combo = 0; this.comboT = 0; this.bestCombo = 0;
     this.nextLife = S.extraLifeEvery;
     this.totalDeaths = 0;
+    this.continuesUsed = 0;
+  }
+
+  get continuesLeft() { return Math.max(0, CONFIG.PLAYER.continues - this.continuesUsed); }
+
+  /** Spend a continue: full lives again, score kept, combo cleared. */
+  useContinue() {
+    this.continuesUsed++;
+    this.lives = CONFIG.PLAYER.startLives;
+    this.combo = 0; this.comboT = 0;
   }
 
   get multiplier() {
