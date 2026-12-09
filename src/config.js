@@ -103,6 +103,7 @@ export const CONFIG = {
     soundboard: ['KeyT'],
     levels: ['KeyL'],
     hitbox: ['KeyH'],
+    fullscreen: ['KeyF'],
     confirm: ['Enter', 'Space', 'NumpadEnter'],
   },
 

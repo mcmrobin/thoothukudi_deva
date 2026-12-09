@@ -20,6 +20,7 @@ import { HUD } from './ui/hud.js';
 import { DevTools } from './ui/devTools.js';
 import { Achievements } from './ui/achievements.js';
 import { Session } from './session.js';
+import { initScreenMode, toggleFullscreen } from './ui/screenMode.js';
 
 const V = CONFIG.VIEW;
 const PLAY_H = V.H - V.HUD_TOP - V.HUD_BOTTOM;
@@ -214,13 +215,14 @@ class Game {
     if (I.matches('mute', code)) return this.audio.toggleMute();
     if (I.matches('music', code)) return this.audio.toggleMusic();
     if (I.matches('crt', code)) return this.toggleCrt();
+    if (I.matches('fullscreen', code)) return toggleFullscreen();
     if (I.matches('pause', code) && this.stateName === 'play' && this.world) return this.setState('paused');
     if (this.state && this.state.key) this.state.key(this, code);
   }
 
   toggleCrt() {
     const on = document.body.classList.toggle('crt-off');
-    bus.emit(Events.TOAST, { text: on ? 'CRT SCANLINES OFF (C)' : 'CRT SCANLINES ON (C)' });
+    bus.emit(Events.TOAST, { text: on ? 'CRT SCANLINES OFF' : 'CRT SCANLINES ON' });
   }
 
   newGame() {
@@ -298,24 +300,31 @@ class Game {
   }
 }
 
-// ── responsive integer scaling ──────────────────────────────────────────────
+// ── scaling: fill the window, keeping the 16:10 shape ──────────────────────
 function fit(canvas) {
-  const bezel = document.getElementById('bezel');
-  const availW = window.innerWidth - 40, availH = window.innerHeight - 110;
+  const full = document.body.classList.contains('full');
+  const vv = window.visualViewport;
+  const w = vv ? vv.width : window.innerWidth, h = vv ? vv.height : window.innerHeight;
+  const availW = full ? w : w - 40, availH = full ? h : h - 90;
   let s = Math.min(availW / V.W, availH / V.H);
-  s = s >= 1 ? Math.floor(s) : Math.max(0.5, s);
-  canvas.style.width = `${V.W * s}px`;
-  canvas.style.height = `${V.H * s}px`;
-  if (bezel) bezel.style.setProperty('--scale', s);
+  // whole-number steps keep pixels even on a desktop window; fullscreen and phones use every pixel
+  if (!full && s >= 2) s = Math.floor(s * 2) / 2;
+  s = Math.max(0.5, s);
+  canvas.style.width = `${Math.floor(V.W * s)}px`;
+  canvas.style.height = `${Math.floor(V.H * s)}px`;
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   const canvas = document.getElementById('game');
   canvas.width = V.W; canvas.height = V.H;
-  fit(canvas);
-  window.addEventListener('resize', () => fit(canvas));
   if (!CONFIG.FEATURES.crt) document.body.classList.add('crt-off');
   const game = new Game(canvas, document.getElementById('modal-root'));
+  initScreenMode({
+    onFit: () => fit(canvas),
+    onPortrait: () => { if (game.stateName === 'play' && game.world) game.setState('paused'); },
+  });
+  // phones have no keyboard: a tap on the screen does what Enter does (start, continue)
+  canvas.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse' && !game.dev.isOpen) game.onKey('Enter'); });
   window.thoothukudiDeva = game; // handy for console tinkering & automated tests
   game.boot();
 });

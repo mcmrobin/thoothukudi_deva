@@ -42,6 +42,7 @@ Click the screen or press **Enter** to start (browsers only allow audio after a 
 | Meme Soundboard | T |
 | Level Select & Custom ASCII Loader | L |
 | Debug hitboxes + FPS | H |
+| Fullscreen on / off | F (the game also goes fullscreen on your first click, tap or key) |
 | Mute SFX / Toggle music / Toggle CRT scanlines | M / B / C |
 
 > Tip: prefer **Z** over Ctrl for shooting. Ctrl+W closes the browser tab, and browsers won't let a game block that.
@@ -94,6 +95,7 @@ thoothukudi_deva/
     └── ui/
         ├── hud.js              # DOS status bars, combo meter, door banner, meme subtitle toasts
         ├── devTools.js         # Soundboard (T), Level Loader (L), hitboxes (H)
+        ├── screenMode.js       # fill the window, fullscreen on first input, rotate-to-landscape prompt
         └── achievements.js     # bus-driven achievements
 ```
 
