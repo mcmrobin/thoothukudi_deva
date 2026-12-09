@@ -61,11 +61,63 @@ function atlas(color) {
   return a;
 }
 
-export function measureText(str, scale = 1) { return String(str).length * ADVANCE * scale - scale; }
+// ── Tamil script support ─────────────────────────────────────────────────────
+// Tamil runs are drawn with the bundled Noto Sans Tamil (assets/fonts), then
+// alpha-thresholded so they stay crisp, chunky pixels like the bitmap font.
+// Latin runs inside the same string keep using the 5x7 bitmap font.
+export const TAMIL_FONT = '"Noto Sans Tamil", "Tamil Sangam MN", "Latha", "Nirmala UI", sans-serif';
+export const TAMIL_SIZE = 11;          // px at scale 1
+const TAMIL_RE = /[஀-௿]/;
+const RUN_RE = /[஀-௿]+(?:[ ‌‍]+[஀-௿]+)*|[^஀-௿]+/g;
+export const hasTamil = (s) => TAMIL_RE.test(String(s));
+/** Vertical space a line needs: Tamil vowel signs reach above and below the 5x7 cell. */
+export const lineHeight = (s, scale = 1) => (hasTamil(s) ? 14 : 9) * scale;
+
+const tamilCache = new Map();
+let measureCtx = null;
+function tamilRun(text, color, size) {
+  const key = `${size}|${color}|${text}`;
+  let r = tamilCache.get(key);
+  if (r) return r;
+  if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+  const font = `700 ${size}px ${TAMIL_FONT}`;
+  measureCtx.font = font;
+  const w = Math.max(1, Math.ceil(measureCtx.measureText(text).width));
+  const base = Math.round(size * 1.2), h = Math.ceil(size * 1.75);
+  const cv = document.createElement('canvas');
+  cv.width = w + 2; cv.height = h;
+  const c = cv.getContext('2d');
+  c.font = font; c.fillStyle = color; c.textBaseline = 'alphabetic';
+  c.fillText(text, 1, base);
+  const img = c.getImageData(0, 0, cv.width, cv.height), d = img.data;
+  for (let i = 3; i < d.length; i += 4) d[i] = d[i] > 96 ? 255 : 0;
+  c.putImageData(img, 0, 0);
+  r = { cv, w, base };
+  tamilCache.set(key, r);
+  return r;
+}
+
+/** Wait for the bundled Tamil font (call once before drawing text). */
+export async function loadFonts(timeoutMs = 3000) {
+  if (!document.fonts || !document.fonts.load) return;
+  const timeout = new Promise((res) => setTimeout(res, timeoutMs));
+  try { await Promise.race([document.fonts.load(`700 ${TAMIL_SIZE}px "Noto Sans Tamil"`, 'தமிழ்'), timeout]); } catch { /* fall back to system Tamil fonts */ }
+  tamilCache.clear();
+}
+
+const splitRuns = (s) => s.match(RUN_RE) || [];
+
+export function measureText(str, scale = 1) {
+  const s = String(str).toUpperCase();
+  if (!hasTamil(s)) return s.length * ADVANCE * scale - scale;
+  let w = 0;
+  for (const run of splitRuns(s)) w += hasTamil(run) ? tamilRun(run, '#fff', TAMIL_SIZE * scale).w + scale : run.length * ADVANCE * scale;
+  return w - scale;
+}
 
 /**
  * drawText(ctx, "HELLO", x, y, '#fff', {align:'left'|'center'|'right', scale:1, shadow:'#000'})
- * y is the top of the glyphs.
+ * y is the top of the 5x7 glyphs. Tamil text is supported (it extends ~1px above, ~4px below).
  */
 export function drawText(ctx, str, x, y, color = '#ffffff', opts = {}) {
   const s = String(str).toUpperCase();
@@ -74,9 +126,24 @@ export function drawText(ctx, str, x, y, color = '#ffffff', opts = {}) {
   let ox = x;
   if (opts.align === 'center') ox = Math.round(x - w / 2);
   else if (opts.align === 'right') ox = Math.round(x - w);
-  if (opts.shadow) drawRaw(ctx, s, ox + scale, y + scale, opts.shadow, scale);
-  drawRaw(ctx, s, ox, y, color, scale);
+  if (opts.shadow) drawMixed(ctx, s, ox + scale, y + scale, opts.shadow, scale);
+  drawMixed(ctx, s, ox, y, color, scale);
   return w;
+}
+
+function drawMixed(ctx, s, x, y, color, scale) {
+  if (!hasTamil(s)) { drawRaw(ctx, s, x, y, color, scale); return; }
+  let cx = x;
+  for (const run of splitRuns(s)) {
+    if (hasTamil(run)) {
+      const r = tamilRun(run, color, TAMIL_SIZE * scale);
+      ctx.drawImage(r.cv, Math.round(cx - 1), Math.round(y + 7 * scale - r.base));
+      cx += r.w + scale;
+    } else {
+      drawRaw(ctx, run, cx, y, color, scale);
+      cx += run.length * ADVANCE * scale;
+    }
+  }
 }
 
 function drawRaw(ctx, s, x, y, color, scale) {
@@ -88,14 +155,14 @@ function drawRaw(ctx, s, x, y, color, scale) {
   }
 }
 
-/** Greedy word-wrap to a max number of characters per line. */
-export function wrapText(str, maxChars) {
+/** Greedy word-wrap to a maximum pixel width (works for Tamil and Latin). */
+export function wrapText(str, maxWidth, scale = 1) {
   const words = String(str).split(/\s+/);
   const lines = [];
   let line = '';
   for (const w of words) {
-    if (!line) line = w;
-    else if ((line + ' ' + w).length <= maxChars) line += ' ' + w;
+    const test = line ? `${line} ${w}` : w;
+    if (!line || measureText(test, scale) <= maxWidth) line = test;
     else { lines.push(line); line = w; }
   }
   if (line) lines.push(line);

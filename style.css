@@ -1,10 +1,17 @@
-/* Retro DOS bezel, CRT overlay, modding modals. No external fonts. */
+/* Retro DOS bezel, CRT overlay, modding modals. Only font: bundled Noto Sans Tamil (OFL). */
+@font-face {
+  font-family: "Noto Sans Tamil";
+  src: url("assets/fonts/NotoSansTamil-tamil.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC;
+}
 :root {
   --dos-blue: #0000aa;
   --dos-cyan: #55ffff;
   --dos-yellow: #ffff55;
   --bezel: #2b2b33;
-  --mono: "Courier New", ui-monospace, "Lucida Console", monospace;
+  --mono: "Courier New", ui-monospace, "Lucida Console", "Noto Sans Tamil", monospace;
 }
 
 * { box-sizing: border-box; }

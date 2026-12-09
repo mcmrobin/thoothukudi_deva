@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { CONFIG } from '../config.js';
 import { bus, Events } from '../eventBus.js';
-import { drawText, wrapText, measureText } from '../graphics/font.js';
+import { drawText, wrapText, measureText, lineHeight } from '../graphics/font.js';
 
 const V = CONFIG.VIEW;
 const PLAY_Y = V.HUD_TOP, PLAY_H = V.H - V.HUD_TOP - V.HUD_BOTTOM;
@@ -51,7 +51,7 @@ export class HUD {
     drawText(ctx, String(s.score).padStart(7, '0'), 42, 3, '#ffffff');
     drawText(ctx, 'LEVEL:', 108, 3, '#55ffff');
     drawText(ctx, String(levelNumber), 146, 3, '#ffffff');
-    drawText(ctx, 'DAVES:', 166, 3, '#55ffff');
+    drawText(ctx, 'LIVES:', 166, 3, '#55ffff');
     const shown = Math.min(s.lives, 6);
     for (let i = 0; i < shown; i++) drawText(ctx, '♥', 204 + i * 7, 3, '#ff5555');
     if (s.lives > 6) drawText(ctx, `+${s.lives - 6}`, 204 + 6 * 7, 3, '#ff5555');
@@ -89,14 +89,14 @@ export class HUD {
     }
 
     // banner line
-    const by = y0 + 17;
+    const by = y0 + 15;
     if (world.trophyCollected) {
-      if (Math.floor(this.t * 3) % 2 === 0) drawText(ctx, 'DOOR OPEN AAYIDUCHU! PO! (GO THRU THE DOOR!)', V.W / 2, by, '#ffff55', { align: 'center' });
+      if (Math.floor(this.t * 3) % 2 === 0) drawText(ctx, 'DOOR OPEN ஆயிடுச்சு! போ! (GO THRU THE DOOR!)', V.W / 2, by, '#ffff55', { align: 'center' });
     } else {
       const goal = `GOAL: ${world.meta.goal || 'GET THE TROPHY!'}`.toUpperCase();
       const maxW = V.W - 8;
       const w = measureText(goal);
-      ctx.save(); ctx.beginPath(); ctx.rect(4, by - 1, maxW, 9); ctx.clip();
+      ctx.save(); ctx.beginPath(); ctx.rect(4, by - 2, maxW, 14); ctx.clip();
       const off = w > maxW ? -((this.t * 28) % (w + 40)) + 40 : 0;
       drawText(ctx, goal, 4 + off, by, '#aaaaaa');
       ctx.restore();
@@ -107,10 +107,11 @@ export class HUD {
     // meme subtitle toast (comic popup)
     if (this.caption) {
       const c = this.caption;
-      const lines = wrapText(c.text, 36).slice(0, 3);
+      const lines = wrapText(c.text, 220).slice(0, 3);
+      const lh = lines.map((l) => lineHeight(l));
       const age = c.max - c.life;
       const pop = Math.min(1, age / 0.12);
-      const w = Math.max(...lines.map((l) => measureText(l))) + 14, h = lines.length * 9 + 8;
+      const w = Math.max(...lines.map((l) => measureText(l))) + 14, h = lh.reduce((a, b) => a + b, 0) + 4;
       const x = Math.round(V.W / 2 - (w * pop) / 2), y = PLAY_Y + 6;
       ctx.globalAlpha = Math.min(1, c.life * 3);
       ctx.fillStyle = '#000000'; ctx.fillRect(x + 2, y + 2, Math.round(w * pop), Math.round(h * pop));
@@ -119,7 +120,8 @@ export class HUD {
       if (pop >= 1) {
         // speech-bubble tail + source tag
         ctx.fillStyle = '#ffef5a'; ctx.fillRect(x + 10, y + h, 6, 2); ctx.fillRect(x + 10, y + h + 2, 3, 2);
-        lines.forEach((l, i) => drawText(ctx, l, V.W / 2, y + 5 + i * 9, '#141414', { align: 'center' }));
+        let ly = y + 4;
+        lines.forEach((l, i) => { drawText(ctx, l, V.W / 2, ly + (lh[i] > 9 ? 3 : 1), '#141414', { align: 'center' }); ly += lh[i]; });
         const tag = c.source === 'mp3' ? '♪MP3' : '♪8BIT';
         drawText(ctx, tag, x + w - measureText(tag) - 2, y + h + 2, c.source === 'mp3' ? '#3bd46b' : '#ffffff', { shadow: '#000' });
       }
@@ -131,17 +133,17 @@ export class HUD {
       const a = this.achievement, y = PLAY_Y + PLAY_H - 44;
       const w = Math.max(measureText('ACHIEVEMENT UNLOCKED!'), measureText(a.title)) + 20;
       ctx.globalAlpha = Math.min(1, a.life * 3);
-      ctx.fillStyle = '#3a2a00'; ctx.fillRect(V.W / 2 - w / 2, y, w, 22);
-      ctx.strokeStyle = '#ffd23b'; ctx.strokeRect(V.W / 2 - w / 2 + 0.5, y + 0.5, w - 1, 21);
+      ctx.fillStyle = '#3a2a00'; ctx.fillRect(V.W / 2 - w / 2, y, w, 27);
+      ctx.strokeStyle = '#ffd23b'; ctx.strokeRect(V.W / 2 - w / 2 + 0.5, y + 0.5, w - 1, 26);
       drawText(ctx, '★ ACHIEVEMENT UNLOCKED!', V.W / 2, y + 3, '#ffd23b', { align: 'center' });
-      drawText(ctx, a.title, V.W / 2, y + 12, '#ffffff', { align: 'center' });
+      drawText(ctx, a.title, V.W / 2, y + 14, '#ffffff', { align: 'center' });
       ctx.globalAlpha = 1;
     }
 
     // small toasts
     this.toasts.forEach((t, i) => {
       ctx.globalAlpha = Math.min(1, t.life * 3);
-      drawText(ctx, t.text, V.W / 2, PLAY_Y + PLAY_H - 14 - i * 10, t.color, { align: 'center', shadow: '#000' });
+      drawText(ctx, t.text, V.W / 2, PLAY_Y + PLAY_H - 16 - i * 13, t.color, { align: 'center', shadow: '#000' });
     });
     ctx.globalAlpha = 1;
 
@@ -149,8 +151,8 @@ export class HUD {
     if (this.nowPlaying) {
       ctx.globalAlpha = Math.min(1, this.nowPlaying.life * 2);
       const txt = `♪ ${this.nowPlaying.text}`.slice(0, 50);
-      ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(2, PLAY_Y + PLAY_H - 12, measureText(txt) + 6, 10);
-      drawText(ctx, txt, 5, PLAY_Y + PLAY_H - 10, '#55ffff');
+      ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(2, PLAY_Y + PLAY_H - 15, measureText(txt) + 6, 14);
+      drawText(ctx, txt, 5, PLAY_Y + PLAY_H - 12, '#55ffff');
       ctx.globalAlpha = 1;
     }
   }

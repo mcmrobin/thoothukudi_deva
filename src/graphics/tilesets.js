@@ -90,7 +90,7 @@ const STYLES = {
 /** Biome definitions: sky gradient, tile styles & palettes, water colour, BGM track id. */
 export const BIOMES = {
   uppalam: {
-    name: 'Thoothukudi Uppalam', sky: ['#4aa8ff', '#bfe6ff'], bgm: 'gaana_salt',
+    name: 'தூத்துக்குடி உப்பளம்', sky: ['#4aa8ff', '#bfe6ff'], bgm: 'gaana_salt',
     solid: { style: 'earth', base: '#9c8a74', dark: '#7a6a58', light: '#b8a890', cap: '#ffffff', capShade: '#dfe8f0' },
     alt: { style: 'saltblock', base: '#eef4fb', dark: '#c8d4e0', light: '#ffffff' },
     oneway: { style: 'planks', base: '#9a6a3a', dark: '#5a3a1a', light: '#c08a50' },
@@ -111,14 +111,14 @@ export const BIOMES = {
     water: 'rgba(240,220,180,0.5)', waterTop: '#fff0d0',
   },
   spic: {
-    name: 'SPIC Nagar', sky: ['#5ab0f0', '#f0e0b0'], bgm: 'gaana_salt',
+    name: 'SPIC நகர்', sky: ['#5ab0f0', '#f0e0b0'], bgm: 'gaana_salt',
     solid: { style: 'sand', base: '#e0c080', dark: '#c0a060', light: '#f0d8a0', cap: '#f8e8b8', capShade: '#d8b878' },
     alt: { style: 'wall', base: '#e8dcc0', dark: '#b8a888', accent: '#4a6a9a' },
     oneway: { style: 'branch', base: '#6b4a2a', light: '#8a6a3a', leaf: '#2f7e3f' },
     water: 'rgba(60,170,220,0.55)', waterTop: '#bff0ff',
   },
   muyal: {
-    name: 'Muyal Theevu', sky: ['#3ac0e8', '#c8f4ff'], bgm: 'island_breeze',
+    name: 'முயல் தீவு', sky: ['#3ac0e8', '#c8f4ff'], bgm: 'island_breeze',
     solid: { style: 'coral', base: '#d8a08a', dark: '#a86a5a', light: '#f8d0c0', cap: '#f0e0c0', capShade: '#c8a888' },
     alt: { style: 'wood', base: '#5a3a1a', dark: '#3a2010', light: '#7a5a2a' },
     oneway: { style: 'roots', base: '#6a4a2a', dark: '#3a2010', light: '#8a6a3a' },
@@ -139,7 +139,7 @@ export const BIOMES = {
     water: 'rgba(20,60,120,0.6)', waterTop: '#80c0ff',
   },
   koomapatti: {
-    name: 'Koomapatti', sky: ['#5ac8f0', '#e0f8d0'], bgm: 'harbour_mass',
+    name: 'கூமாப்பட்டி', sky: ['#5ac8f0', '#e0f8d0'], bgm: 'harbour_mass',
     solid: { style: 'earth', base: '#7a4a2a', dark: '#5a3418', light: '#9a6a3a', cap: '#3bae4b', capShade: '#1f7a2f' },
     alt: { style: 'brick', base: '#a0502a', dark: '#6a2a12', light: '#b8643a', mortar: '#5a2a12' },
     oneway: { style: 'branch', base: '#6b4a2a', light: '#8a6a3a', leaf: '#3bae4b' },

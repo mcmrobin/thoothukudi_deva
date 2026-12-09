@@ -11,7 +11,7 @@
 export const CAMPAIGN = [
   {
     id: "uppalam",
-    name: "Thoothukudi Uppalam",
+    name: "தூத்துக்குடி உப்பளம்",
     subtitle: "The Salt Pans",
     biome: "uppalam",
     bgm: "gaana_salt",
@@ -36,14 +36,14 @@ export const CAMPAIGN = [
   },
   {
     id: "busstand",
-    name: "Old Bus Stand & Aalvar Parotta Kadai",
+    name: "Old Bus Stand & ஆழ்வார் பரோட்டா கடை",
     subtitle: "Night Shift",
     biome: "busstand",
     bgm: "night_kadai",
-    trophyName: "Poricha Parotta & Salna Crown",
+    trophyName: "பொரிச்ச பரோட்டா & சால்னா Crown",
     trophySprite: "trophy_crown",
-    goal: "Win the Salna Crown. Do NOT fall in the boiling salna (F)!",
-    tip: "Goli Soda Launcher ahead: Z or Ctrl to fire.",
+    goal: "Win the சால்னா Crown. Do NOT fall in the boiling சால்னா (F)!",
+    tip: "கோலி சோடா Launcher ahead: Z or Ctrl to fire.",
     map: [
       '#..................................................................................#',
       '#..................................................................................#',
@@ -68,7 +68,7 @@ export const CAMPAIGN = [
     trophyName: "Royal Macaroon Tin",
     trophySprite: "trophy_tin",
     goal: "Collect the Royal Gnanam & Ganesh Macaroon Tin",
-    tip: "Singam power on the oven: press X for Ondra Ton Punch!",
+    tip: "சிங்கம் power on the oven: press X for ஒன்ற டன் Punch!",
     map: [
       '#..................................................................................#',
       '#..................................................................................#',
@@ -88,11 +88,11 @@ export const CAMPAIGN = [
   },
   {
     id: "spic",
-    name: "SPIC Nagar & SPIC Nagar Beach",
+    name: "SPIC நகர் & SPIC நகர் Beach",
     subtitle: "Coastal Winds",
     biome: "spic",
     bgm: "gaana_salt",
-    trophyName: "SPIC Nagar Golden Pearl",
+    trophyName: "SPIC நகர் Golden Pearl",
     trophySprite: "trophy_pearl",
     goal: "Beat the wind gusts and beach crabs to claim the Golden Pearl",
     tip: "Wind gusts push you around. Crabs take 3 hits.",
@@ -113,7 +113,7 @@ export const CAMPAIGN = [
   },
   {
     id: "muyal",
-    name: "Muyal Theevu (Hare Island)",
+    name: "முயல் தீவு (Hare Island)",
     subtitle: "Gulf of Mannar",
     biome: "muyal",
     bgm: "island_breeze",
@@ -142,7 +142,7 @@ export const CAMPAIGN = [
   },
   {
     id: "roche",
-    name: "Roche Park & Mutthu Nagar Beach",
+    name: "Roche Park & முத்து நகர் Beach",
     subtitle: "Sunset Boardwalk",
     biome: "roche",
     bgm: "island_breeze",
@@ -168,7 +168,7 @@ export const CAMPAIGN = [
   {
     id: "harbour",
     name: "Our Lady of Snows & VOC Harbour",
-    subtitle: "Panimaya Matha",
+    subtitle: "பனிமய மாதா",
     biome: "harbour",
     bgm: "harbour_mass",
     trophyName: "Swadeshi Ship Wheel",
@@ -202,7 +202,7 @@ export const CAMPAIGN = [
   },
   {
     id: "fortress",
-    name: "Koomapatti & The Salt Baron's Fortress",
+    name: "கூமாப்பட்டி & The Salt Baron's Fortress",
     subtitle: "Final Showdown",
     biome: "koomapatti",
     biome2: "fortress",
@@ -211,7 +211,7 @@ export const CAMPAIGN = [
     trophyName: "Golden Gate Key",
     trophySprite: "trophy_gate",
     goal: "Smash the Salt Baron's elite drones and escape through the golden gate",
-    tip: "Elite drones need 4 soda hits. One Ondra Ton Punch does it.",
+    tip: "Elite drones need 4 soda hits. One ஒன்ற டன் Punch does it.",
     map: [
       '#.....................................................##.......................................................#',
       '#.....................................................##.......................................................#',
@@ -233,7 +233,7 @@ export const CAMPAIGN = [
 
 /** Template shown in the Level Loader (press L). First line may be a JSON header. */
 export const CUSTOM_TEMPLATE = [
-  '{"name":"My Thoothukudi Level","biome":"uppalam","trophyName":"Custom Trophy","trophySprite":"trophy_salt"}',
+  '{"name":"My தூத்துக்குடி Level","biome":"uppalam","trophyName":"Custom Trophy","trophySprite":"trophy_salt"}',
   '#..............................#',
   '#..............................#',
   '#.................T............#',
@@ -246,6 +246,6 @@ export const CUSTOM_TEMPLATE = [
   '################################',
 ].join('\n');
 
-const CUSTOM_KEY = 'thoothukudiDave.customLevel';
+const CUSTOM_KEY = 'thoothukudiDeva.customLevel';
 export function saveCustomLevel(text) { try { localStorage.setItem(CUSTOM_KEY, text); } catch { /* storage blocked */ } }
 export function loadCustomLevel() { try { return localStorage.getItem(CUSTOM_KEY); } catch { return null; } }

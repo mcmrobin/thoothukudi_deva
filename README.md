@@ -1,15 +1,16 @@
-# Thoothukudi Dave 🧂🥙🏝️
+# Thoothukudi Deva · தூத்துக்குடி தேவா 🧂🥙🏝️
 
 A retro 16-bit / DOS-style 2D arcade platformer inspired by the classic *Dangerous Dave* loop
 (**grab the trophy → the door opens → go through the door**), rooted in **Thoothukudi (Tuticorin), Tamil Nadu**:
 salt pans, the Old Bus Stand parotta kadais, WGC Road bakeries, SPIC Nagar, Muyal Theevu, Roche Park,
 Panimaya Matha & VOC Harbour, and Koomapatti.
 
-You play **Thoothukudi Muthu**: folded checkered lungi, crisp white shirt, cooling glass, handlebar
+You play **Deva (தேவா)**: folded checkered lungi, crisp white shirt, cooling glass, handlebar
 mustache and a thundu on the shoulder.
 
 * Pure **HTML5 Canvas + vanilla JavaScript ES modules + CSS**. No build step, no dependencies.
 * Every sprite, tile, background and sound is **procedurally generated**, so it is fully playable out of the box.
+* All Tamil words and phrases are shown in **Tamil script** (bundled Noto Sans Tamil, rendered as crisp pixels).
 * A **meme audio engine** lets you drop in dozens of your own `.mp3`/`.wav` clips later without touching code.
 
 ---
@@ -55,8 +56,9 @@ thoothukudi_deva/
 ├── style.css                   # DOS bezel, CRT scanlines, soundboard/level-loader styling
 ├── README.md
 ├── package.json                # `npm start` (serve) and `npm run validate`
-├── assets/audio/
-│   └── manifest.json           # hot-reloadable clip pools: volume, weight, cooldown, captions
+├── assets/
+│   ├── audio/manifest.json     # hot-reloadable clip pools: volume, weight, cooldown, captions
+│   └── fonts/                  # Noto Sans Tamil (Tamil subset, woff2) + OFL licence
 ├── tools/
 │   ├── validate-levels.mjs     # node tools/validate-levels.mjs [--map] [my-level.txt]
 │   └── generate-manifest.mjs   # rebuild manifest.json from memeCatalog.js
@@ -84,7 +86,7 @@ thoothukudi_deva/
     │   ├── spriteAtlas.js      # ASCII-bitmap + painter sprites → offscreen canvases
     │   ├── tilesets.js         # tile semantics + 9 biome tilesets
     │   ├── backgrounds.js      # parallax landmarks & pixel signage per biome
-    │   └── font.js             # built-in 5x7 bitmap font
+    │   └── font.js             # 5x7 bitmap font + pixel-thresholded Tamil text runs
     ├── levels/
     │   ├── levelParser.js      # ASCII + JSON metadata parser + reachability validator
     │   └── campaign.js         # 8 handcrafted levels + custom level slot
@@ -114,8 +116,8 @@ thoothukudi_deva/
   ```
 * **Registries:** enemies and items are config objects. Collision code in `world.js` is generic.
 * **States:** `main.js` exposes `registerState(name, {enter, update, render, key})` for new game modes.
-* `window.thoothukudiDave` is the live game object, handy in the browser console
-  (`thoothukudiDave.startLevel(6)`, `thoothukudiDave.world.player.refuel(100)`).
+* `window.thoothukudiDeva` is the live game object, handy in the browser console
+  (`thoothukudiDeva.startLevel(6)`, `thoothukudiDeva.world.player.refuel(100)`).
 
 ---
 
@@ -137,22 +139,22 @@ thoothukudi_deva/
 
 | Event key | Drop-in files (`assets/audio/`) | Reference / vibe | Caption |
 | --- | --- | --- | --- |
-| `GAME_START` | `start_1.mp3`, `start_2.mp3` | GP Muthu "Vanakkam nanbargale!" / mass intro BGM sting | VANAKKAM NANBARGALE! AATTAM START! |
-| `JUMP` | `jump_1.mp3` … `jump_3.mp3` | "Ayyo!" / "Enna pa!" / Vadivelu boing | AYYO! / HOP! |
-| `DOUBLE_JUMP_JETPACK` | `jetpack_1.mp3`, `jetpack_2.mp3` | "Vaanga Koomapatti polam!" / TVS 50 rev | KOOMAPATTI EXPRESS! |
-| `PICKUP_MACAROON` | `macaroon_1.mp3`, `macaroon_2.mp3` | chime + "Gnanam bakery macaroon vera level!" | +100 THOOTHUKUDI MACAROON! |
-| `PICKUP_PAROTTA` | `parotta_1.mp3`, `parotta_2.mp3` | "Yeangaa…" / Soori parotta comedy | YEANGAA... PORICHA PAROTTA! |
-| `PICKUP_PEARL` / `PICKUP_COFFEE` | `pearl_1.mp3` / `coffee_1.mp3` | shimmer / kaapi pour | +500 MUTTHU! / FILTER KAAPI! |
-| `POWERUP_SINGAM` | `singam_power_1.mp3` | Singam roar + "Oangi adicha ondra ton weightu da!" | OANGI ADICHA ONDRA TON WEIGHTU DA! |
+| `GAME_START` | `start_1.mp3`, `start_2.mp3` | GP Muthu "வணக்கம் நண்பர்களே!" / mass intro BGM sting | வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்! |
+| `JUMP` | `jump_1.mp3` … `jump_3.mp3` | "அய்யோ!" / "என்ன பா!" / Vadivelu boing | அய்யோ! / HOP! |
+| `DOUBLE_JUMP_JETPACK` | `jetpack_1.mp3`, `jetpack_2.mp3` | "வாங்க கூமாப்பட்டி போலாம்!" / TVS 50 rev | கூமாப்பட்டி எக்ஸ்பிரஸ்! |
+| `PICKUP_MACAROON` | `macaroon_1.mp3`, `macaroon_2.mp3` | chime + "ஞானம் பேக்கரி மக்ரூன் வேற லெவல்!" | +100 தூத்துக்குடி MACAROON! |
+| `PICKUP_PAROTTA` | `parotta_1.mp3`, `parotta_2.mp3` | "ஏங்கா…" / Soori parotta comedy | ஏங்கா... பொரிச்ச பரோட்டா! |
+| `PICKUP_PEARL` / `PICKUP_COFFEE` | `pearl_1.mp3` / `coffee_1.mp3` | shimmer / kaapi pour | +500 முயல் தீவு முத்து! / ஃபில்டர் காபி! |
+| `POWERUP_SINGAM` | `singam_power_1.mp3` | Singam roar + "ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா!" | ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா! |
 | `POWERUP_JETPACK` / `_GUN` / `_CHILL` | `tvs50_1.mp3` / `goli_ready_1.mp3` / `chill_1.mp3` | power-up stings | |
-| `PUNCH_SMASH` | `punch_hit_1.mp3`, `punch_hit_2.mp3` | bass thud + "Ondra ton!" / "Poda!" | ONDRA TON IMPACT! |
-| `SHOOT_SODA` | `soda_pop_1.mp3`, `soda_pop_2.mp3` | goli marble pop + "Innaa pudichikko!" | GOLI SODA ATTACK! |
-| `ENEMY_DEFEAT` | `enemy_die_1.mp3` … `_3.mp3` | "Aahaan!" / "Poda dai!" / "Enna koduma Saravanan idhu!" | ENNA KODUMA SARAVANAN IDHU! |
-| `NEAR_MISS` | `nearmiss_1.mp3`, `nearmiss_2.mp3` | "Yeangaa…" gasp / "Mayirula thappichitten!" | YEANGAA... THAPPICHITTEN! |
-| `TROPHY_COLLECT` | `trophy_1.mp3`, `trophy_2.mp3` | brass/parai elevation + "Thoothukudi mass da!" | TROPHY COLLECTED! DOOR OPEN! |
-| `PLAYER_DEATH` | `death_1.mp3` … `death_6.mp3` | the six classics (see `memeCatalog.js`) | SETTHU POITEN! / ARASIYALLA… |
-| `LEVEL_CLEAR` | `clear_1.mp3`, `clear_2.mp3` | dappankuthu / parai victory beat | LEVEL CLEAR! THOOTHUKUDI MASS! |
-| `GAME_OVER` | `gameover_1.mp3`, `gameover_2.mp3` | sad nadhaswaram / "Enna vazhkai da idhu!" | ENNA VAZHKAI DA IDHU... GAME OVER |
+| `PUNCH_SMASH` | `punch_hit_1.mp3`, `punch_hit_2.mp3` | bass thud + "ஒன்ற டன்!" / "போடா!" | ஒன்ற டன் IMPACT! |
+| `SHOOT_SODA` | `soda_pop_1.mp3`, `soda_pop_2.mp3` | goli marble pop + "இந்தா புடிச்சுக்கோ!" | கோலி சோடா ATTACK! |
+| `ENEMY_DEFEAT` | `enemy_die_1.mp3` … `_3.mp3` | "ஆஹான்!" / "போடா டேய்!" / "என்ன கொடுமை சரவணன் இது!" | என்ன கொடுமை சரவணன் இது! |
+| `NEAR_MISS` | `nearmiss_1.mp3`, `nearmiss_2.mp3` | "ஏங்கா…" gasp / "மயிருல தப்பிச்சிட்டேன்!" | ஏங்கா... தப்பிச்சிட்டேன்! |
+| `TROPHY_COLLECT` | `trophy_1.mp3`, `trophy_2.mp3` | brass/parai elevation + "தூத்துக்குடி மாஸ் டா!" | TROPHY COLLECTED! DOOR OPEN! |
+| `PLAYER_DEATH` | `death_1.mp3` … `death_6.mp3` | the six classics (see `memeCatalog.js`) | செத்து போயிட்டேன்! / அரசியல்ல இதெல்லாம் சாதாரணமப்பா! |
+| `LEVEL_CLEAR` | `clear_1.mp3`, `clear_2.mp3` | dappankuthu / parai victory beat | LEVEL CLEAR! தூத்துக்குடி மாஸ்! |
+| `GAME_OVER` | `gameover_1.mp3`, `gameover_2.mp3` | sad nadhaswaram / "என்ன வாழ்க்கை டா இது!" | என்ன வாழ்க்கை டா இது... GAME OVER |
 | `COMBO_STREAK`, `EXTRA_LIFE`, `ACHIEVEMENT`, `DOOR_ENTER` | `combo_1.mp3`, `extralife_1.mp3`, `achievement_1.mp3`, `door_1.mp3` | extras | |
 | `BGM_LOOP` | `bgm_1.mp3`, `bgm_2.mp3` | loopable 8-bit Carnatic/Gaana tracks; `"track"` maps a file to a biome track id | Now Playing: … |
 
@@ -230,7 +232,7 @@ Then press **T → Reload manifest + rescan**. The status pill flips from `MISSI
   "cooldownMs": 800,          // anti-spam window for this event
   "volume": 1,                // event-level gain
   "clips": [
-    { "file": "death_1.mp3", "weight": 2, "volume": 0.9, "caption": "SETTHU POITEN! NAAN SETHUTEN!" },
+    { "file": "death_1.mp3", "weight": 2, "volume": 0.9, "caption": "செத்து போயிட்டேன்! நான் செத்துட்டேன்!" },
     { "file": "death_7.mp3", "weight": 1, "volume": 1.2, "caption": "MY NEW CLIP!" }   // new files just work
   ]
 }
@@ -240,7 +242,7 @@ Add a brand-new event pool without touching JS. `triggers` lists event-bus names
 
 ```jsonc
 "PLAYER_LAND_HARD": { "triggers": ["PLAYER_LAND"], "synth": "land", "cooldownMs": 600,
-  "clips": [{ "file": "thud_1.mp3", "caption": "DHAMAAL!" }] }
+  "clips": [{ "file": "thud_1.mp3", "caption": "டமால்!" }] }
 ```
 
 Item and enemy configs can also name their own pool via `sound` / `deathSound` (for example give the goat a
@@ -325,7 +327,7 @@ registerBehavior('zigzag', {
 **New pickup / power-up** (`src/entities/itemRegistry.js`):
 ```js
 registerItem({ id: 'nannari', char: 'N', kind: 'powerup', frames: ['goli'], score: 300,
-  sound: 'POWERUP_CHILL', float: 'NANNARI SARBATH!', particles: 'sodaFizz', respawn: 15,
+  sound: 'POWERUP_CHILL', float: 'நன்னாரி சர்பத்!', particles: 'sodaFizz', respawn: 15,
   onCollect: ({ player }) => player.startChill(4) });
 ```
 
@@ -347,14 +349,25 @@ with `game.setState('timeAttack')`.
 ## 7. Gameplay notes
 
 * Collecting the level **Trophy (T)** opens the **Door (D)** and the bottom bar blinks
-  **"DOOR OPEN AAYIDUCHU! PO! (GO THRU THE DOOR!)"**.
-* 3 spare lives ("DAVES"), +1 every 20,000 points. Dying respawns you at the level start; collected pickups stay collected.
+  **"DOOR OPEN ஆயிடுச்சு! போ! (GO THRU THE DOOR!)"**.
+* 3 spare lives, +1 every 20,000 points. Dying respawns you at the level start; collected pickups stay collected.
 * Chaining pickups and kills within 2.6 s builds a **combo multiplier** up to x4.
 * **NEAR_MISS** fires when you brush past a hazard/enemy/projectile and survive.
 * Power-ups respawn after 12 s so you can never soft-lock (e.g. running out of jetpack fuel at the harbour).
 * Level 7 needs the jetpack. Level 8's elite drones need 4 soda hits or one Ondra Ton Punch.
 
-## 8. Troubleshooting
+## 8. Tamil text
+
+Any string the game draws on the canvas can mix Tamil and Latin, e.g. `'+250 பரோட்டா!'` or `'LEVEL CLEAR! தூத்துக்குடி மாஸ்!'`.
+`font.js` splits it into runs: Latin runs use the 5x7 bitmap font, Tamil runs are drawn with the bundled
+**Noto Sans Tamil** (Tamil-only subset in `assets/fonts/`, SIL Open Font License, see `assets/fonts/OFL.txt`) and then
+alpha-thresholded so they look like crisp pixel art. Captions in `manifest.json` and `memeCatalog.js` can be written in
+Tamil directly. Tamil lines need about 14px of height (vowel signs sit above and below the 5x7 cell): use
+`lineHeight(text)` from `font.js` when stacking lines.
+
+Convention used in the game: Tamil words and phrases are written in Tamil script, English words stay in English.
+
+## 9. Troubleshooting
 
 * **Blank page / module errors:** serve over HTTP (see §1); `file://` blocks ES modules.
 * **No sound:** click the screen or press a key once (autoplay policy), check **M** (SFX) and **B** (music).

@@ -15,13 +15,13 @@
           "file": "start_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "VANAKKAM NANBARGALE! AATTAM START!"
+          "caption": "வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்!"
         },
         {
           "file": "start_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "VANAKKAM NANBARGALE! AATTAM START!"
+          "caption": "வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்!"
         }
       ]
     },
@@ -33,13 +33,13 @@
           "file": "jump_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "AYYO!"
+          "caption": "அய்யோ!"
         },
         {
           "file": "jump_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "ENNA PA!"
+          "caption": "என்ன பா!"
         },
         {
           "file": "jump_3.mp3",
@@ -57,13 +57,13 @@
           "file": "jetpack_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "KOOMAPATTI EXPRESS!"
+          "caption": "கூமாப்பட்டி எக்ஸ்பிரஸ்!"
         },
         {
           "file": "jetpack_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "VERA LEVEL VAAZHKAI!"
+          "caption": "வேற லெவல் வாழ்க்கை!"
         }
       ]
     },
@@ -75,13 +75,13 @@
           "file": "macaroon_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "+100 THOOTHUKUDI MACAROON!"
+          "caption": "+100 தூத்துக்குடி MACAROON!"
         },
         {
           "file": "macaroon_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "SUPER! +100 MACAROON!"
+          "caption": "சூப்பர்! +100 MACAROON!"
         }
       ]
     },
@@ -93,13 +93,13 @@
           "file": "parotta_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "YEANGAA... PORICHA PAROTTA!"
+          "caption": "ஏங்கா... பொரிச்ச பரோட்டா!"
         },
         {
           "file": "parotta_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "AALVAR KADAI SALNA!"
+          "caption": "ஆழ்வார் கடை சால்னா!"
         }
       ]
     },
@@ -111,7 +111,7 @@
           "file": "pearl_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "+500 MUYAL THEEVU MUTTHU!"
+          "caption": "+500 முயல் தீவு முத்து!"
         }
       ]
     },
@@ -123,7 +123,7 @@
           "file": "coffee_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "FILTER KAAPI + KARUPATTI!"
+          "caption": "ஃபில்டர் காபி + கருப்பட்டி!"
         }
       ]
     },
@@ -135,7 +135,7 @@
           "file": "singam_power_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "OANGI ADICHA ONDRA TON WEIGHTU DA!"
+          "caption": "ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா!"
         }
       ]
     },
@@ -159,7 +159,7 @@
           "file": "goli_ready_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "GOLI SODA LOADED! (Z)"
+          "caption": "கோலி சோடா LOADED! (Z)"
         }
       ]
     },
@@ -171,7 +171,7 @@
           "file": "chill_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "KOOMAPATTI CHILL MODE!"
+          "caption": "கூமாப்பட்டி CHILL MODE!"
         }
       ]
     },
@@ -183,13 +183,13 @@
           "file": "punch_hit_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "ONDRA TON IMPACT!"
+          "caption": "ஒன்ற டன் IMPACT!"
         },
         {
           "file": "punch_hit_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "PODA!"
+          "caption": "போடா!"
         }
       ]
     },
@@ -201,13 +201,13 @@
           "file": "soda_pop_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "GOLI SODA ATTACK!"
+          "caption": "கோலி சோடா ATTACK!"
         },
         {
           "file": "soda_pop_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "INNAA PUDICHIKKO!"
+          "caption": "இந்தா புடிச்சுக்கோ!"
         }
       ]
     },
@@ -219,19 +219,19 @@
           "file": "enemy_die_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "AAHAAN!"
+          "caption": "ஆஹான்!"
         },
         {
           "file": "enemy_die_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "PODA DAI!"
+          "caption": "போடா டேய்!"
         },
         {
           "file": "enemy_die_3.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "ENNA KODUMA SARAVANAN IDHU!"
+          "caption": "என்ன கொடுமை சரவணன் இது!"
         }
       ]
     },
@@ -243,13 +243,13 @@
           "file": "nearmiss_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "YEANGAA... THAPPICHITTEN!"
+          "caption": "ஏங்கா... தப்பிச்சிட்டேன்!"
         },
         {
           "file": "nearmiss_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "MAYIRULA THAPPICHITTEN!"
+          "caption": "மயிருல தப்பிச்சிட்டேன்!"
         }
       ]
     },
@@ -267,7 +267,7 @@
           "file": "trophy_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "THOOTHUKUDI MASS DA!"
+          "caption": "தூத்துக்குடி மாஸ் டா!"
         }
       ]
     },
@@ -279,37 +279,37 @@
           "file": "death_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "SETTHU POITEN! NAAN SETHUTEN!"
+          "caption": "செத்து போயிட்டேன்! நான் செத்துட்டேன்!"
         },
         {
           "file": "death_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "ENNA PA IPDI PANNITEENGA!"
+          "caption": "என்ன பா இப்படி பண்ணிட்டீங்க!"
         },
         {
           "file": "death_3.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "AAHAAN! MUDIYALA!"
+          "caption": "ஆஹான்! முடியல!"
         },
         {
           "file": "death_4.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "VENAAM... VALIKKUDHU... AZHUDHURUVEN!"
+          "caption": "வேணாம்... வலிக்குது... அழுதுருவேன்!"
         },
         {
           "file": "death_5.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "ARASIYALLA IDHELLAM SAADHARANAMAPPA!"
+          "caption": "அரசியல்ல இதெல்லாம் சாதாரணமப்பா!"
         },
         {
           "file": "death_6.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "AYYAYO POCHU!"
+          "caption": "அய்யய்யோ போச்சு!"
         }
       ]
     },
@@ -321,13 +321,13 @@
           "file": "clear_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "LEVEL CLEAR! THOOTHUKUDI MASS!"
+          "caption": "LEVEL CLEAR! தூத்துக்குடி மாஸ்!"
         },
         {
           "file": "clear_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "LEVEL CLEAR! KOOMAPATTI CELEBRATION!"
+          "caption": "LEVEL CLEAR! கூமாப்பட்டி கொண்டாட்டம்!"
         }
       ]
     },
@@ -339,13 +339,13 @@
           "file": "gameover_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "ENNA VAZHKAI DA IDHU... GAME OVER"
+          "caption": "என்ன வாழ்க்கை டா இது... GAME OVER"
         },
         {
           "file": "gameover_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "ENNA VAZHKAI DA IDHU... GAME OVER"
+          "caption": "என்ன வாழ்க்கை டா இது... GAME OVER"
         }
       ]
     },
@@ -357,7 +357,7 @@
           "file": "combo_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "VERA LEVEL COMBO!"
+          "caption": "வேற லெவல் COMBO!"
         }
       ]
     },
@@ -369,7 +369,7 @@
           "file": "extralife_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "INNORU UYIR! EXTRA LIFE!"
+          "caption": "இன்னொரு உயிர்! EXTRA LIFE!"
         }
       ]
     },
@@ -393,7 +393,7 @@
           "file": "door_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "PO! PO!"
+          "caption": "போ! போ!"
         }
       ]
     },
@@ -406,14 +406,14 @@
           "file": "bgm_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "Now Playing: Thoothukudi 8-Bit Gaana",
+          "caption": "Now Playing: தூத்துக்குடி 8-Bit கானா",
           "track": "gaana_salt"
         },
         {
           "file": "bgm_2.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "Now Playing: Kadai Night Kuthu",
+          "caption": "Now Playing: கடை Night குத்து",
           "track": "night_kadai"
         }
       ]

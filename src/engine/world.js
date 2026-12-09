@@ -118,7 +118,7 @@ export class World {
     this.projectiles = this.projectiles.filter((pr) => pr.alive);
 
     // fall out of the world
-    if (p.alive && p.y > this.pixelH + 8) this.killPlayer('PALLATHULA VIZHUNDHUTTEN!');
+    if (p.alive && p.y > this.pixelH + 8) this.killPlayer('பள்ளத்துல விழுந்துட்டேன்!');
 
     // ambient hazard particles
     if (Math.random() < 0.3) {
@@ -164,7 +164,7 @@ export class World {
     for (const it of this.items) {
       if (!it.alive || !aabb(p, it)) continue;
       const k = it.def.kind;
-      if (k === 'hazard') { if (!p.invulnerable) return this.killPlayer(it.def.cause || 'AYYO!'); continue; }
+      if (k === 'hazard') { if (!p.invulnerable) return this.killPlayer(it.def.cause || 'அய்யோ!'); continue; }
       if (k === 'door') {
         if (this.trophyCollected && !p.exiting) { p.exiting = true; bus.emit(Events.DOOR_ENTER, { x: it.x, y: it.y }); }
         continue;
@@ -192,7 +192,7 @@ export class World {
     for (const pr of this.projectiles) {
       if (pr.owner !== 'enemy' || !aabb(p, pr)) continue;
       pr.alive = false;
-      if (!p.invulnerable) return this.killPlayer('SODA BOTTLE ADI!');
+      if (!p.invulnerable) return this.killPlayer('சோடா பாட்டில் அடி!');
     }
 
     if (CONFIG.FEATURES.nearMiss) this.checkNearMiss(dt);

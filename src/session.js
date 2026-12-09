@@ -3,7 +3,7 @@ import { CONFIG } from './config.js';
 import { bus, Events } from './eventBus.js';
 
 const S = CONFIG.SCORING;
-const HS_KEY = 'thoothukudiDave.highScore';
+const HS_KEY = 'thoothukudiDeva.highScore';
 
 export class Session {
   constructor() {

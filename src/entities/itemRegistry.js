@@ -38,24 +38,24 @@ const P = CONFIG.POWERUPS;
 registerItem({ id: 'macaroon', char: 'M', name: 'Gnanam / Ganesh Bakery Macaroon Box', frames: ['macaroon'], score: 100,
   sound: 'PICKUP_MACAROON', float: '+100 MACAROON!', particles: 'sparkle' });
 registerItem({ id: 'parotta', char: 'P', name: 'Poricha Parotta & Salna', frames: ['parotta'], score: 250,
-  sound: 'PICKUP_PAROTTA', float: '+250 PAROTTA!', particles: 'parottaCrumbs' });
+  sound: 'PICKUP_PAROTTA', float: '+250 பரோட்டா!', particles: 'parottaCrumbs' });
 registerItem({ id: 'oyster', char: 'O', name: 'Muyal Theevu Mutthu (Pearl Oyster)', frames: ['oyster'], score: 500,
-  sound: 'PICKUP_PEARL', float: '+500 MUTTHU!', particles: 'pearlShine' });
+  sound: 'PICKUP_PEARL', float: '+500 முத்து!', particles: 'pearlShine' });
 registerItem({ id: 'coffee', char: 'C', name: 'Brass Filter Coffee & Karupatti Mittai', frames: ['coffee'], score: 150,
-  sound: 'PICKUP_COFFEE', float: '+150 FILTER KAAPI!', particles: 'sparkle' });
+  sound: 'PICKUP_COFFEE', float: '+150 ஃபில்டர் காபி!', particles: 'sparkle' });
 
 // ── Power-ups ───────────────────────────────────────────────────────────────
 registerItem({ id: 'singam', char: 'W', kind: 'powerup', name: 'Ondra Ton Punch / Singam Power', frames: ['singam'], score: 200,
-  sound: 'POWERUP_SINGAM', float: 'SINGAM MODE! [X]', particles: 'sparkle', respawn: P.powerupRespawn,
+  sound: 'POWERUP_SINGAM', float: 'சிங்கம் MODE! [X]', particles: 'sparkle', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.grantSingam(P.singamDuration) });
 registerItem({ id: 'jetpack', char: 'J', kind: 'powerup', name: 'Modified TVS 50 Turbo Jetpack', frames: ['jetpack'], score: 200,
   sound: 'POWERUP_JETPACK', float: 'TVS 50 JETPACK! [SHIFT]', particles: 'sparkle', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.refuel(P.jetpackFuelMax) });
 registerItem({ id: 'goli', char: 'G', kind: 'powerup', name: 'Goli Soda Launcher', frames: ['goli'], score: 200,
-  sound: 'POWERUP_GUN', float: 'GOLI SODA! [Z]', particles: 'sodaFizz', respawn: P.powerupRespawn,
+  sound: 'POWERUP_GUN', float: 'கோலி சோடா! [Z]', particles: 'sodaFizz', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.giveGun() });
 registerItem({ id: 'chill', char: 'K', kind: 'powerup', name: 'Koomapatti Chill Mode', frames: ['chill'], score: 200,
-  sound: 'POWERUP_CHILL', float: 'KOOMAPATTI CHILL!', particles: 'confetti', respawn: P.powerupRespawn,
+  sound: 'POWERUP_CHILL', float: 'கூமாப்பட்டி CHILL!', particles: 'confetti', respawn: P.powerupRespawn,
   onCollect: ({ player }) => player.startChill(P.chillDuration) });
 
 // ── Trophy & door (the classic Dave loop) ───────────────────────────────────
@@ -65,8 +65,8 @@ registerItem({ id: 'door', char: 'D', kind: 'door', name: 'Exit Door', frames: [
 
 // ── Hazards (instant death unless Chill Mode) ───────────────────────────────
 registerItem({ id: 'cauldron', char: 'F', kind: 'hazard', name: 'Boiling Salna Cauldron', frames: ['cauldron_1', 'cauldron_2'], animSpeed: 5,
-  hitbox: { x: 1, y: 6, w: 14, h: 10 }, cause: 'SALNA-LA VIZHUNDHUTTEN!', emits: 'fireSparks' });
+  hitbox: { x: 1, y: 6, w: 14, h: 10 }, cause: 'சால்னால விழுந்துட்டேன்!', emits: 'fireSparks' });
 registerItem({ id: 'cable', char: '~', kind: 'hazard', name: 'Electrified Harbour Cable', frames: ['cable_1', 'cable_2'], animSpeed: 12,
-  hitbox: { x: 0, y: 5, w: 16, h: 6 }, cause: 'SHOCK ADICHUDUCHU!', emits: 'sparks' });
+  hitbox: { x: 0, y: 5, w: 16, h: 6 }, cause: 'ஷாக் அடிச்சுடுச்சு!', emits: 'sparks' });
 registerItem({ id: 'spikes', char: '^', kind: 'hazard', name: 'Sea Urchins & Broken Soda Glass', frames: ['spikes'],
-  hitbox: { x: 1, y: 9, w: 14, h: 7 }, cause: 'KAAL-LA KUTHIDUCHU!' });
+  hitbox: { x: 1, y: 9, w: 14, h: 7 }, cause: 'கால்ல குத்திடுச்சு!' });

@@ -3,7 +3,7 @@
 //  each Thoothukudi biome. Each painter fills a far and a mid layer (tileable,
 //  LAYER_W wide) and may add per-frame animation (beams, boats, neon flicker).
 // ─────────────────────────────────────────────────────────────────────────────
-import { drawText } from './font.js';
+import { drawText, measureText, hasTamil } from './font.js';
 import { hash2 } from './tilesets.js';
 
 export const LAYER_W = 640;
@@ -11,11 +11,12 @@ const H = 160;
 const px = (c, col, x, y, w = 1, h = 1) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
 
 function sign(c, text, x, y, { bg = '#141414', fg = '#ffd23b', border = '#ffffff', pad = 3, glow = null } = {}) {
-  const w = text.length * 6 - 1 + pad * 2, h = 7 + pad * 2;
+  const tamil = hasTamil(text);
+  const w = measureText(text) + pad * 2, h = (tamil ? 13 : 7) + pad * 2;
   if (glow) { c.fillStyle = glow; c.fillRect(x - 2, y - 2, w + 4, h + 4); }
   px(c, border, x - 1, y - 1, w + 2, h + 2);
   px(c, bg, x, y, w, h);
-  drawText(c, text, x + pad, y + pad, fg);
+  drawText(c, text, x + pad, y + pad + (tamil ? 2 : 0), fg);
   return w;
 }
 
@@ -60,8 +61,8 @@ const PAINTERS = {
       px(c, '#8a5a2a', 200, 136, 22, 8); px(c, '#ffffff', 202, 130, 18, 6); px(c, '#141414', 203, 144, 5, 5); px(c, '#141414', 214, 144, 5, 5);
       // weighbridge gate
       px(c, '#3a3a4a', 470, 100, 4, 50); px(c, '#3a3a4a', 560, 100, 4, 50); px(c, '#d42a2a', 470, 98, 94, 4);
-      sign(c, 'UPPALAM WEIGHBRIDGE', 459, 84, { bg: '#1a3a8a', fg: '#ffffff' });
-      sign(c, 'THOOTHUKUDI SALT', 60, 104, { bg: '#ffffff', fg: '#1a3a8a', border: '#1a3a8a' });
+      sign(c, 'உப்பளம் WEIGHBRIDGE', 459, 80, { bg: '#1a3a8a', fg: '#ffffff' });
+      sign(c, 'தூத்துக்குடி SALT', 60, 100, { bg: '#ffffff', fg: '#1a3a8a', border: '#1a3a8a' });
     },
     animate(ctx, t, camX) { // seagull silhouettes far away
       for (let i = 0; i < 3; i++) {
@@ -82,15 +83,15 @@ const PAINTERS = {
       px(c, '#c8c0a8', 0, 70, 300, 8);
       for (let i = 0; i < 6; i++) { px(c, '#c8c0a8', i * 50, 78, 8, 70); px(c, '#a89878', i * 50 + 6, 78, 2, 70); }
       for (let i = 0; i < 5; i++) for (let a = 0; a < 21; a++) px(c, '#c8c0a8', i * 50 + 8 + a * 2, 78 + Math.round(Math.sin(a / 20 * Math.PI) * -6) + 6, 2, 2);
-      sign(c, 'THOOTHUKUDI OLD BUS STAND', 64, 56, { bg: '#1a5a2a', fg: '#ffffff' });
+      sign(c, 'தூத்துக்குடி OLD BUS STAND', 64, 50, { bg: '#1a5a2a', fg: '#ffffff' });
       // TN-69 town bus
       px(c, '#2a6ab0', 20, 112, 90, 34); px(c, '#f0f0f0', 20, 112, 90, 6); px(c, '#ffd23b', 20, 132, 90, 3);
       for (let w = 0; w < 7; w++) px(c, '#9fd8ff', 26 + w * 12, 119, 9, 9);
       px(c, '#141414', 32, 144, 12, 6); px(c, '#141414', 86, 144, 12, 6);
       drawText(c, 'TN-69 N 1234', 30, 136, '#141414');
       // parotta kadai neon boards
-      sign(c, 'AALVAR PAROTTA KADAI', 330, 60, { bg: '#2a0a2a', fg: '#ff5fb0', border: '#ff5fb0', glow: 'rgba(255,95,176,0.25)' });
-      sign(c, 'FAMOUS PAROTTA KADAI', 470, 86, { bg: '#0a2a2a', fg: '#6fe8ff', border: '#6fe8ff', glow: 'rgba(111,232,255,0.25)' });
+      sign(c, 'ஆழ்வார் பரோட்டா கடை', 330, 56, { bg: '#2a0a2a', fg: '#ff5fb0', border: '#ff5fb0', glow: 'rgba(255,95,176,0.25)' });
+      sign(c, 'FAMOUS பரோட்டா கடை', 470, 82, { bg: '#0a2a2a', fg: '#6fe8ff', border: '#6fe8ff', glow: 'rgba(111,232,255,0.25)' });
       // tawa + salna pots
       px(c, '#3a3a3a', 360, 120, 50, 6); px(c, '#e8b04a', 366, 117, 12, 3); px(c, '#e8b04a', 384, 117, 12, 3);
       for (let i = 0; i < 3; i++) { px(c, '#8a8a9a', 420 + i * 16, 112 - i * 4, 14, 14 + i * 4); px(c, '#d06a20', 421 + i * 16, 112 - i * 4, 12, 3); }
@@ -142,7 +143,7 @@ const PAINTERS = {
       for (let i = 0; i < 18; i++) casuarina(c, i * 36 + 10, 146, 36 + (i % 3) * 8, '#2f6e3f');
       // SPIC Nagar quarters
       for (let i = 0; i < 3; i++) { const x = 100 + i * 180; px(c, '#e8dcc0', x, 112, 50, 34); px(c, '#a84a2a', x - 4, 106, 58, 6); px(c, '#4a6a9a', x + 8, 120, 10, 10); px(c, '#4a6a9a', x + 30, 120, 10, 10); px(c, '#6b4a2a', x + 21, 130, 8, 16); }
-      sign(c, 'SPIC NAGAR BEACH', 400, 84, { bg: '#1a5aa0', fg: '#ffffff' });
+      sign(c, 'SPIC நகர் BEACH', 400, 80, { bg: '#1a5aa0', fg: '#ffffff' });
     },
     animate(ctx, t, camX) { // chimney smoke
       for (let i = 0; i < 8; i++) {
@@ -168,7 +169,7 @@ const PAINTERS = {
         px(c, '#2f7e3f', x, 100, 30, 18); px(c, '#3bae4b', x + 4, 96, 22, 8);
         for (let r = 0; r < 5; r++) px(c, '#5a3a1a', x + 2 + r * 6, 118, 1, 26 - (r % 2) * 6);
       }
-      sign(c, 'MUYAL THEEVU', 180, 70, { bg: '#ffffff', fg: '#1a7a8a', border: '#1a7a8a' });
+      sign(c, 'முயல் தீவு', 180, 66, { bg: '#ffffff', fg: '#1a7a8a', border: '#1a7a8a' });
       sign(c, 'GULF OF MANNAR', 470, 78, { bg: '#1a7a8a', fg: '#ffffff' });
     },
     animate(ctx, t, camX) { // rotating lighthouse beam
@@ -194,9 +195,9 @@ const PAINTERS = {
       // sundal cart
       px(c, '#d42a2a', 250, 122, 30, 14); px(c, '#ffd23b', 248, 112, 34, 4); px(c, '#3a3a3a', 252, 116, 2, 6); px(c, '#3a3a3a', 276, 116, 2, 6);
       px(c, '#141414', 254, 136, 6, 6); px(c, '#141414', 270, 136, 6, 6);
-      sign(c, 'SUNDAL', 248, 100, { bg: '#ffd23b', fg: '#d42a2a', border: '#d42a2a', pad: 2 });
+      sign(c, 'சுண்டல்', 246, 94, { bg: '#ffd23b', fg: '#d42a2a', border: '#d42a2a', pad: 2 });
       sign(c, 'ROCHE PARK', 400, 70, { bg: '#2a1a3a', fg: '#ffcf5a', border: '#ffcf5a' });
-      sign(c, 'MUTTHU NAGAR BEACH', 30, 76, { bg: '#ffcf5a', fg: '#2a1a3a', border: '#2a1a3a' });
+      sign(c, 'முத்து நகர் BEACH', 30, 72, { bg: '#ffcf5a', fg: '#2a1a3a', border: '#2a1a3a' });
     },
     animate(ctx, t, camX) { // passing harbour tugboats
       for (let i = 0; i < 2; i++) {
@@ -229,7 +230,7 @@ const PAINTERS = {
         for (let s = 0; s < stack; s++) { const col = cols[(i + s) % cols.length]; px(c, col, i * 26, 148 - (s + 1) * 14, 24, 13); for (let r = 2; r < 24; r += 3) px(c, 'rgba(0,0,0,0.25)', i * 26 + r, 148 - (s + 1) * 14 + 1, 1, 11); }
       }
       sign(c, 'V.O. CHIDAMBARANAR PORT', 330, 60, { bg: '#1a3a6a', fg: '#ffffff' });
-      sign(c, 'PANIMAYA MATHA', 40, 50, { bg: '#ffffff', fg: '#1a3a6a', border: '#d4a017' });
+      sign(c, 'பனிமய மாதா', 40, 46, { bg: '#ffffff', fg: '#1a3a6a', border: '#d4a017' });
     },
     animate(ctx, t) {
       ctx.fillStyle = Math.sin(t * 4) > 0 ? '#ff3030' : '#601010';
@@ -245,8 +246,8 @@ const PAINTERS = {
     mid(c) {
       px(c, '#3aa8b8', 0, 140, LAYER_W, 20); for (let x = 0; x < LAYER_W; x += 12) px(c, '#8fe8f0', x, 141, 6, 1);
       for (let i = 0; i < 12; i++) palm(c, i * 54 + 14, 140, 50 + (i % 4) * 6, '#1f6a2f');
-      sign(c, 'KOOMAPATTI', 220, 66, { bg: '#ffd23b', fg: '#1f6a2f', border: '#1f6a2f' });
-      sign(c, 'VAANGA POLAM!', 470, 80, { bg: '#1f6a2f', fg: '#ffffff' });
+      sign(c, 'கூமாப்பட்டி', 220, 62, { bg: '#ffd23b', fg: '#1f6a2f', border: '#1f6a2f' });
+      sign(c, 'வாங்க போலாம்!', 470, 76, { bg: '#1f6a2f', fg: '#ffffff' });
     },
   },
 

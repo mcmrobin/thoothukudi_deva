@@ -184,11 +184,11 @@ export const PRESETS = {
 
 // ── Generative chiptune BGM (Carnatic ragas over Gaana / kuthu grooves) ─────
 export const MUSIC_TRACKS = {
-  title:         { title: 'Thoothukudi Dave Theme', raga: 'mohanam', root: 62, bpm: 118, seed: 3, kick: 'x.......x.x.....', tap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', lead: 'square' },
-  gaana_salt:    { title: 'Uppalam 8-Bit Gaana', raga: 'mayamalavagowla', root: 60, bpm: 132, seed: 11, kick: 'x..x..x.x..x..x.', tap: '..x..x....x..x..', hat: 'x.x.x.x.x.x.x.x.', lead: 'square' },
-  night_kadai:   { title: 'Kadai Night Kuthu', raga: 'kiravani', root: 57, bpm: 140, seed: 27, kick: 'x..x..x.x..x..x.', tap: '.xx.x.xx.xx.x.xx', hat: '..x...x...x...x.', lead: 'sawtooth' },
-  island_breeze: { title: 'Muyal Theevu Breeze', raga: 'mohanam', root: 65, bpm: 108, seed: 42, kick: 'x.......x.......', tap: '....x..x....x...', hat: 'x...x...x...x...', lead: 'triangle' },
-  harbour_mass:  { title: 'VOC Harbour Mass', raga: 'kalyani', root: 58, bpm: 150, seed: 77, kick: 'x...x...x...x...', tap: '..x..xx...x..x.x', hat: 'xxxxxxxxxxxxxxxx', lead: 'square' },
+  title:         { title: 'தூத்துக்குடி தேவா Theme', raga: 'mohanam', root: 62, bpm: 118, seed: 3, kick: 'x.......x.x.....', tap: '....x.......x...', hat: 'x.x.x.x.x.x.x.x.', lead: 'square' },
+  gaana_salt:    { title: 'உப்பளம் 8-Bit கானா', raga: 'mayamalavagowla', root: 60, bpm: 132, seed: 11, kick: 'x..x..x.x..x..x.', tap: '..x..x....x..x..', hat: 'x.x.x.x.x.x.x.x.', lead: 'square' },
+  night_kadai:   { title: 'கடை Night குத்து', raga: 'kiravani', root: 57, bpm: 140, seed: 27, kick: 'x..x..x.x..x..x.', tap: '.xx.x.xx.xx.x.xx', hat: '..x...x...x...x.', lead: 'sawtooth' },
+  island_breeze: { title: 'முயல் தீவு Breeze', raga: 'mohanam', root: 65, bpm: 108, seed: 42, kick: 'x.......x.......', tap: '....x..x....x...', hat: 'x...x...x...x...', lead: 'triangle' },
+  harbour_mass:  { title: 'VOC Harbour மாஸ்', raga: 'kalyani', root: 58, bpm: 150, seed: 77, kick: 'x...x...x...x...', tap: '..x..xx...x..x.x', hat: 'xxxxxxxxxxxxxxxx', lead: 'square' },
 };
 
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909), (s ^= s >>> 16) >>> 0) / 4294967296); }

@@ -12,7 +12,7 @@ import { bindFx } from './engine/fxBindings.js';
 import { SpriteAtlas } from './graphics/spriteAtlas.js';
 import { Background } from './graphics/backgrounds.js';
 import { BIOMES } from './graphics/tilesets.js';
-import { drawText, wrapText } from './graphics/font.js';
+import { drawText, wrapText, loadFonts } from './graphics/font.js';
 import { AudioManager } from './audio/audioManager.js';
 import { CAMPAIGN } from './levels/campaign.js';
 import { parseLevel } from './levels/levelParser.js';
@@ -35,19 +35,19 @@ registerState('title', {
   render(g, ctx) {
     g.titleBg.render(ctx, g.titleT * 30, 0, g.titleT, V.W, V.H);
     ctx.fillStyle = 'rgba(0,0,40,0.66)'; ctx.fillRect(0, 0, V.W, V.H);
-    drawText(ctx, 'THOOTHUKUDI', V.W / 2 + 2, 22, '#7a3a00', { align: 'center', scale: 3 });
-    drawText(ctx, 'THOOTHUKUDI', V.W / 2, 20, '#ffd23b', { align: 'center', scale: 3 });
-    drawText(ctx, 'DAVE', V.W / 2 + 2, 48, '#7a0000', { align: 'center', scale: 3 });
-    drawText(ctx, 'DAVE', V.W / 2, 46, '#ff5555', { align: 'center', scale: 3 });
-    drawText(ctx, 'STARRING THOOTHUKUDI MUTHU', V.W / 2, 74, '#ffffff', { align: 'center' });
+    drawText(ctx, 'தூத்துக்குடி', V.W / 2 + 2, 12, '#7a3a00', { align: 'center', scale: 3 });
+    drawText(ctx, 'தூத்துக்குடி', V.W / 2, 10, '#ffd23b', { align: 'center', scale: 3 });
+    drawText(ctx, 'தேவா', V.W / 2 + 2, 52, '#7a0000', { align: 'center', scale: 3 });
+    drawText(ctx, 'தேவா', V.W / 2, 50, '#ff5555', { align: 'center', scale: 3 });
+    drawText(ctx, 'THOOTHUKUDI DEVA', V.W / 2, 90, '#ffffff', { align: 'center' });
     const bob = Math.round(Math.sin(g.titleT * 4) * 2);
-    g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'player_run1' : 'player_run2', V.W / 2 - 8, 84 + bob);
+    g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'player_run1' : 'player_run2', V.W / 2 - 8, 102 + bob);
     ['macaroon', 'parotta', 'oyster', 'coffee'].forEach((s, i) => g.atlas.draw(ctx, s, V.W / 2 - 70 + i * 40 + (i > 1 ? 24 : 0), 104));
-    if (Math.floor(g.titleT * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER TO START', V.W / 2, 130, '#ffff55', { align: 'center', shadow: '#000' });
+    if (Math.floor(g.titleT * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER TO START', V.W / 2, 128, '#ffff55', { align: 'center', shadow: '#000' });
     drawText(ctx, 'ARROWS MOVE  SPACE JUMP  Z SODA  X PUNCH  SHIFT JET', V.W / 2, 148, '#aaaaff', { align: 'center' });
     drawText(ctx, 'T SOUNDBOARD  L LEVELS  H HITBOX  M B C  P PAUSE', V.W / 2, 158, '#aaaaff', { align: 'center' });
     drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 174, '#55ffff', { align: 'center' });
-    drawText(ctx, 'A THOOTHUKUDI FAN TRIBUTE · NO CLIPS INCLUDED', V.W / 2, 188, '#777799', { align: 'center' });
+    drawText(ctx, 'A தூத்துக்குடி FAN TRIBUTE · NO CLIPS INCLUDED', V.W / 2, 186, '#777799', { align: 'center' });
   },
 });
 
@@ -85,11 +85,11 @@ registerState('play', {
     if (g.intro > 0) {
       const m = g.world.meta, a = Math.min(1, g.intro * 2);
       ctx.globalAlpha = a;
-      ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(0, V.HUD_TOP + 40, V.W, 70);
-      drawText(ctx, g.levelIndex >= 0 ? `LEVEL ${g.levelIndex + 1}` : 'CUSTOM LEVEL', V.W / 2, V.HUD_TOP + 46, '#55ffff', { align: 'center' });
-      drawText(ctx, (m.name || g.world.level.name).slice(0, 50), V.W / 2, V.HUD_TOP + 58, '#ffd23b', { align: 'center', shadow: '#000' });
-      wrapText(`GOAL: ${m.goal || 'GET THE TROPHY'}`, 50).slice(0, 2).forEach((l, i) => drawText(ctx, l, V.W / 2, V.HUD_TOP + 72 + i * 9, '#ffffff', { align: 'center' }));
-      if (m.tip) drawText(ctx, `TIP: ${m.tip}`.slice(0, 52), V.W / 2, V.HUD_TOP + 94, '#aaffaa', { align: 'center' });
+      ctx.fillStyle = 'rgba(0,0,0,0.7)'; ctx.fillRect(0, V.HUD_TOP + 36, V.W, 84);
+      drawText(ctx, g.levelIndex >= 0 ? `LEVEL ${g.levelIndex + 1}` : 'CUSTOM LEVEL', V.W / 2, V.HUD_TOP + 42, '#55ffff', { align: 'center' });
+      drawText(ctx, (m.name || g.world.level.name).slice(0, 50), V.W / 2, V.HUD_TOP + 55, '#ffd23b', { align: 'center', shadow: '#000' });
+      wrapText(`GOAL: ${m.goal || 'GET THE TROPHY'}`, 300).slice(0, 2).forEach((l, i) => drawText(ctx, l, V.W / 2, V.HUD_TOP + 72 + i * 13, '#ffffff', { align: 'center' }));
+      if (m.tip) drawText(ctx, `TIP: ${m.tip}`.slice(0, 60), V.W / 2, V.HUD_TOP + 102, '#aaffaa', { align: 'center' });
       ctx.globalAlpha = 1;
     }
   },
@@ -102,7 +102,7 @@ registerState('paused', {
     g.renderWorld(ctx);
     ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
     drawText(ctx, 'PAUSED', V.W / 2, 70, '#ffff55', { align: 'center', scale: 2 });
-    drawText(ctx, 'ENNA ACHU? TEA BREAK-AA?', V.W / 2, 96, '#ffffff', { align: 'center' });
+    drawText(ctx, 'என்ன ஆச்சு? டீ பிரேக்கா?', V.W / 2, 96, '#ffffff', { align: 'center' });
     drawText(ctx, 'P / ESC TO RESUME', V.W / 2, 112, '#aaaaff', { align: 'center' });
   },
 });
@@ -117,7 +117,7 @@ registerState('clear', {
     ctx.fillStyle = 'rgba(0,0,40,0.94)'; ctx.fillRect(20, 40, V.W - 40, 110);
     ctx.strokeStyle = '#ffd23b'; ctx.strokeRect(20.5, 40.5, V.W - 41, 109);
     drawText(ctx, 'LEVEL CLEAR!', V.W / 2, 50, '#ffd23b', { align: 'center', scale: 2 });
-    drawText(ctx, 'THOOTHUKUDI MASS!', V.W / 2, 70, '#ff8fb0', { align: 'center' });
+    drawText(ctx, 'தூத்துக்குடி மாஸ்!', V.W / 2, 68, '#ff8fb0', { align: 'center' });
     drawText(ctx, `${i.trophy} SECURED`, V.W / 2, 86, '#ffffff', { align: 'center' });
     drawText(ctx, `CLEAR BONUS     +${i.bonus}`, V.W / 2, 102, '#55ff55', { align: 'center' });
     drawText(ctx, i.noDeath ? `NO-DEATH BONUS  +${i.noDeathBonus}` : `DEATHS: ${i.deaths}`, V.W / 2, 112, i.noDeath ? '#55ff55' : '#ff5555', { align: 'center' });
@@ -133,7 +133,7 @@ registerState('gameover', {
     g.renderWorld(ctx);
     ctx.fillStyle = 'rgba(40,0,0,0.75)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
     drawText(ctx, 'GAME OVER', V.W / 2, 60, '#ff5555', { align: 'center', scale: 2 });
-    drawText(ctx, 'ENNA VAZHKAI DA IDHU...', V.W / 2, 86, '#ffffff', { align: 'center' });
+    drawText(ctx, 'என்ன வாழ்க்கை டா இது...', V.W / 2, 86, '#ffffff', { align: 'center' });
     drawText(ctx, `FINAL SCORE ${g.session.score}`, V.W / 2, 104, '#ffd23b', { align: 'center' });
     if (g.overT > 1.2) drawText(ctx, 'PRESS ENTER', V.W / 2, 126, '#ffff55', { align: 'center' });
   },
@@ -149,9 +149,9 @@ registerState('victory', {
   render(g, ctx) {
     g.renderWorld(ctx);
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, V.HUD_TOP, V.W, PLAY_H);
-    drawText(ctx, 'VETRI! YOU WIN!', V.W / 2, 40, '#ffd23b', { align: 'center', scale: 2 });
-    ['THE SALT BARON IS DEFEATED.', 'THOOTHUKUDI IS FREE. PAROTTA FOR EVERYONE!', '', `FINAL SCORE ${g.session.score}`, `BEST COMBO X${g.session.bestCombo}`]
-      .forEach((l, i) => drawText(ctx, l, V.W / 2, 70 + i * 12, i === 3 ? '#55ffff' : '#ffffff', { align: 'center' }));
+    drawText(ctx, 'வெற்றி! YOU WIN!', V.W / 2, 40, '#ffd23b', { align: 'center', scale: 2 });
+    ['THE SALT BARON IS DEFEATED.', 'தூத்துக்குடி IS FREE. பரோட்டா FOR EVERYONE!', '', `FINAL SCORE ${g.session.score}`, `BEST COMBO X${g.session.bestCombo}`]
+      .forEach((l, i) => drawText(ctx, l, V.W / 2, 70 + i * 14, i === 3 ? '#55ffff' : '#ffffff', { align: 'center' }));
     if (g.vicT > 2) drawText(ctx, 'PRESS ENTER', V.W / 2, 140, '#ffff55', { align: 'center' });
   },
 });
@@ -191,6 +191,7 @@ class Game {
   }
 
   async boot() {
+    await loadFonts();
     this.setState('title');
     this.audio.init().catch((e) => console.warn('[audio] init failed', e));
     this.last = performance.now();
@@ -320,6 +321,6 @@ window.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', () => fit(canvas));
   if (!CONFIG.FEATURES.crt) document.body.classList.add('crt-off');
   const game = new Game(canvas, document.getElementById('modal-root'));
-  window.thoothukudiDave = game; // handy for console tinkering & automated tests
+  window.thoothukudiDeva = game; // handy for console tinkering & automated tests
   game.boot();
 });

@@ -18,50 +18,50 @@ export const MEME_CATALOG = {
   GAME_START: {
     category: 'Flow', triggers: ['GAME_START'], synth: 'start', cooldownMs: 1500, priority: 5,
     clips: [
-      { file: 'start_1.mp3', caption: 'VANAKKAM NANBARGALE! AATTAM START!', ref: 'GP Muthu enthusiastic intro: "Vanakkam nanbargale!"' },
-      { file: 'start_2.mp3', caption: 'VANAKKAM NANBARGALE! AATTAM START!', ref: 'Mass Rajini / Vijay intro BGM sting' },
+      { file: 'start_1.mp3', caption: 'வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்!', ref: 'GP Muthu enthusiastic intro: "வணக்கம் நண்பர்களே!"' },
+      { file: 'start_2.mp3', caption: 'வணக்கம் நண்பர்களே! ஆட்டம் ஸ்டார்ட்!', ref: 'Mass Rajini / Vijay intro BGM sting' },
     ],
   },
   JUMP: {
     category: 'Movement', triggers: ['PLAYER_JUMP'], synth: 'jump', cooldownMs: 120, priority: 1, captionChance: 0.12,
     clips: [
-      { file: 'jump_1.mp3', caption: 'AYYO!', ref: 'GP Muthu startled "Ayyo!"' },
-      { file: 'jump_2.mp3', caption: 'ENNA PA!', ref: 'GP Muthu "Enna pa!"' },
+      { file: 'jump_1.mp3', caption: 'அய்யோ!', ref: 'GP Muthu startled "அய்யோ!"' },
+      { file: 'jump_2.mp3', caption: 'என்ன பா!', ref: 'GP Muthu "என்ன பா!"' },
       { file: 'jump_3.mp3', caption: 'HOP!', ref: 'Vadivelu spring-boing grunt' },
     ],
   },
   DOUBLE_JUMP_JETPACK: {
     category: 'Movement', triggers: ['JETPACK_ON'], synth: 'jetpack', cooldownMs: 1200, priority: 3,
     clips: [
-      { file: 'jetpack_1.mp3', caption: 'KOOMAPATTI EXPRESS!', ref: 'Koomapatti viral reel: "Vaanga Koomapatti polam!"' },
-      { file: 'jetpack_2.mp3', caption: 'VERA LEVEL VAAZHKAI!', ref: '"Vera level vaazhkai!" / TVS 50 revving' },
+      { file: 'jetpack_1.mp3', caption: 'கூமாப்பட்டி எக்ஸ்பிரஸ்!', ref: 'Koomapatti viral reel: "வாங்க கூமாப்பட்டி போலாம்!"' },
+      { file: 'jetpack_2.mp3', caption: 'வேற லெவல் வாழ்க்கை!', ref: '"வேற லெவல் வாழ்க்கை!" / TVS 50 revving' },
     ],
   },
   PICKUP_MACAROON: {
     category: 'Pickups', triggers: [], synth: 'chime', cooldownMs: 150, priority: 2,
     clips: [
-      { file: 'macaroon_1.mp3', caption: '+100 THOOTHUKUDI MACAROON!', ref: 'Crisp chime + "Gnanam bakery macaroon vera level!"' },
-      { file: 'macaroon_2.mp3', caption: 'SUPER! +100 MACAROON!', ref: 'Crisp chime + "Super!"' },
+      { file: 'macaroon_1.mp3', caption: '+100 தூத்துக்குடி MACAROON!', ref: 'Crisp chime + "ஞானம் பேக்கரி மக்ரூன் வேற லெவல்!"' },
+      { file: 'macaroon_2.mp3', caption: 'சூப்பர்! +100 MACAROON!', ref: 'Crisp chime + "சூப்பர்!"' },
     ],
   },
   PICKUP_PAROTTA: {
     category: 'Pickups', triggers: [], synth: 'parotta', cooldownMs: 400, priority: 3,
     clips: [
-      { file: 'parotta_1.mp3', caption: 'YEANGAA... PORICHA PAROTTA!', ref: 'Viral "Yeangaa..." / Soori parotta comedy exclamation' },
-      { file: 'parotta_2.mp3', caption: 'AALVAR KADAI SALNA!', ref: '"Aalvar kadai salna!"' },
+      { file: 'parotta_1.mp3', caption: 'ஏங்கா... பொரிச்ச பரோட்டா!', ref: 'Viral "ஏங்கா..." / Soori parotta comedy exclamation' },
+      { file: 'parotta_2.mp3', caption: 'ஆழ்வார் கடை சால்னா!', ref: '"ஆழ்வார் கடை சால்னா!"' },
     ],
   },
   PICKUP_PEARL: {
     category: 'Pickups', triggers: [], synth: 'pearl', cooldownMs: 300, priority: 3,
-    clips: [{ file: 'pearl_1.mp3', caption: '+500 MUYAL THEEVU MUTTHU!', ref: 'Shimmering harp sting / "Mutthu da!"' }],
+    clips: [{ file: 'pearl_1.mp3', caption: '+500 முயல் தீவு முத்து!', ref: 'Shimmering harp sting / "முத்து டா!"' }],
   },
   PICKUP_COFFEE: {
     category: 'Pickups', triggers: [], synth: 'coffee', cooldownMs: 300, priority: 2,
-    clips: [{ file: 'coffee_1.mp3', caption: 'FILTER KAAPI + KARUPATTI!', ref: 'Coffee-pour + "Aaha, kaapi!"' }],
+    clips: [{ file: 'coffee_1.mp3', caption: 'ஃபில்டர் காபி + கருப்பட்டி!', ref: 'Coffee-pour + "ஆஹா, காபி!"' }],
   },
   POWERUP_SINGAM: {
     category: 'Power-ups', triggers: [], synth: 'roar', cooldownMs: 1500, priority: 6,
-    clips: [{ file: 'singam_power_1.mp3', caption: 'OANGI ADICHA ONDRA TON WEIGHTU DA!', ref: 'Singam (Surya) mass lion roar + "Oangi adicha ondra ton weightu da!"' }],
+    clips: [{ file: 'singam_power_1.mp3', caption: 'ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா!', ref: 'Singam (Surya) mass lion roar + "ஓங்கி அடிச்சா ஒன்ற டன் வெயிட்டு டா!"' }],
   },
   POWERUP_JETPACK: {
     category: 'Power-ups', triggers: [], synth: 'powerup:1', cooldownMs: 800, priority: 4,
@@ -69,80 +69,80 @@ export const MEME_CATALOG = {
   },
   POWERUP_GUN: {
     category: 'Power-ups', triggers: [], synth: 'powerup:2', cooldownMs: 800, priority: 4,
-    clips: [{ file: 'goli_ready_1.mp3', caption: 'GOLI SODA LOADED! (Z)', ref: 'Marble pop + "Innaa pudichikko!"' }],
+    clips: [{ file: 'goli_ready_1.mp3', caption: 'கோலி சோடா LOADED! (Z)', ref: 'Marble pop + "இந்தா புடிச்சுக்கோ!"' }],
   },
   POWERUP_CHILL: {
     category: 'Power-ups', triggers: [], synth: 'powerup:3', cooldownMs: 800, priority: 4,
-    clips: [{ file: 'chill_1.mp3', caption: 'KOOMAPATTI CHILL MODE!', ref: 'Koomapatti reel "Chill pannunga!" + breezy whistle' }],
+    clips: [{ file: 'chill_1.mp3', caption: 'கூமாப்பட்டி CHILL MODE!', ref: 'Koomapatti reel "சில் பண்ணுங்க!" + breezy whistle' }],
   },
   PUNCH_SMASH: {
     category: 'Combat', triggers: ['POWERUP_PUNCH_HIT'], synth: 'punch', cooldownMs: 120, priority: 5,
     clips: [
-      { file: 'punch_hit_1.mp3', caption: 'ONDRA TON IMPACT!', ref: 'Heavy bass slapstick thud + "Ondra ton!"' },
-      { file: 'punch_hit_2.mp3', caption: 'PODA!', ref: 'Thud + "Poda!" impact' },
+      { file: 'punch_hit_1.mp3', caption: 'ஒன்ற டன் IMPACT!', ref: 'Heavy bass slapstick thud + "ஒன்ற டன்!"' },
+      { file: 'punch_hit_2.mp3', caption: 'போடா!', ref: 'Thud + "போடா!" impact' },
     ],
   },
   SHOOT_SODA: {
     category: 'Combat', triggers: ['SHOOT_SODA'], synth: 'soda', cooldownMs: 90, priority: 2, captionChance: 0.15,
     clips: [
-      { file: 'soda_pop_1.mp3', caption: 'GOLI SODA ATTACK!', ref: 'Goli soda marble pop' },
-      { file: 'soda_pop_2.mp3', caption: 'INNAA PUDICHIKKO!', ref: '"Innaa pudichikko!"' },
+      { file: 'soda_pop_1.mp3', caption: 'கோலி சோடா ATTACK!', ref: 'Goli soda marble pop' },
+      { file: 'soda_pop_2.mp3', caption: 'இந்தா புடிச்சுக்கோ!', ref: '"இந்தா புடிச்சுக்கோ!"' },
     ],
   },
   ENEMY_DEFEAT: {
     category: 'Combat', triggers: ['ENEMY_DEFEAT'], synth: 'enemy_die', cooldownMs: 250, priority: 4,
     clips: [
-      { file: 'enemy_die_1.mp3', caption: 'AAHAAN!', ref: 'Vadivelu "Aahaan!"' },
-      { file: 'enemy_die_2.mp3', caption: 'PODA DAI!', ref: 'Goundamani "Poda dai!"' },
-      { file: 'enemy_die_3.mp3', caption: 'ENNA KODUMA SARAVANAN IDHU!', ref: 'Vivek "Enna koduma Saravanan idhu!"' },
+      { file: 'enemy_die_1.mp3', caption: 'ஆஹான்!', ref: 'Vadivelu "ஆஹான்!"' },
+      { file: 'enemy_die_2.mp3', caption: 'போடா டேய்!', ref: 'Goundamani "போடா டேய்!"' },
+      { file: 'enemy_die_3.mp3', caption: 'என்ன கொடுமை சரவணன் இது!', ref: 'Vivek "என்ன கொடுமை சரவணன் இது!"' },
     ],
   },
   NEAR_MISS: {
     category: 'Combat', triggers: ['NEAR_MISS'], synth: 'near_miss', cooldownMs: 3000, priority: 4,
     clips: [
-      { file: 'nearmiss_1.mp3', caption: 'YEANGAA... THAPPICHITTEN!', ref: 'Viral "Yeangaa..." shocked gasp' },
-      { file: 'nearmiss_2.mp3', caption: 'MAYIRULA THAPPICHITTEN!', ref: 'GP Muthu "Mayirula thappichitten!"' },
+      { file: 'nearmiss_1.mp3', caption: 'ஏங்கா... தப்பிச்சிட்டேன்!', ref: 'Viral "ஏங்கா..." shocked gasp' },
+      { file: 'nearmiss_2.mp3', caption: 'மயிருல தப்பிச்சிட்டேன்!', ref: 'GP Muthu "மயிருல தப்பிச்சிட்டேன்!"' },
     ],
   },
   TROPHY_COLLECT: {
     category: 'Flow', triggers: ['TROPHY_COLLECTED'], synth: 'trophy', cooldownMs: 1000, priority: 8,
     clips: [
       { file: 'trophy_1.mp3', caption: 'TROPHY COLLECTED! DOOR OPEN!', ref: 'Mass Tamil cinema brass/parai elevation BGM' },
-      { file: 'trophy_2.mp3', caption: 'THOOTHUKUDI MASS DA!', ref: '"Thoothukudi mass da!"' },
+      { file: 'trophy_2.mp3', caption: 'தூத்துக்குடி மாஸ் டா!', ref: '"தூத்துக்குடி மாஸ் டா!"' },
     ],
   },
   PLAYER_DEATH: {
     category: 'Flow', triggers: ['PLAYER_DEATH'], synth: 'death', cooldownMs: 800, priority: 9,
     clips: [
-      { file: 'death_1.mp3', caption: 'SETTHU POITEN! NAAN SETHUTEN!', ref: 'GP Muthu: "Setthu poiten! Naan sethuten!"', synth: 'death:0' },
-      { file: 'death_2.mp3', caption: 'ENNA PA IPDI PANNITEENGA!', ref: 'GP Muthu: "Enna pa ipdi panniteenga!"', synth: 'death:1' },
-      { file: 'death_3.mp3', caption: 'AAHAAN! MUDIYALA!', ref: 'Vadivelu: "Aahaan! Mudiyala!"', synth: 'death:2' },
-      { file: 'death_4.mp3', caption: 'VENAAM... VALIKKUDHU... AZHUDHURUVEN!', ref: 'Vadivelu: "Venaam... valikkudhu... azhudhuruven!"', synth: 'death:3' },
-      { file: 'death_5.mp3', caption: 'ARASIYALLA IDHELLAM SAADHARANAMAPPA!', ref: 'Goundamani: "Arasiyalla idhellam saadharanamappa!"', synth: 'death:4' },
-      { file: 'death_6.mp3', caption: 'AYYAYO POCHU!', ref: 'Viral Tamil meme: "Ayyayo pochu!"', synth: 'death:5' },
+      { file: 'death_1.mp3', caption: 'செத்து போயிட்டேன்! நான் செத்துட்டேன்!', ref: 'GP Muthu: "செத்து போயிட்டேன்! நான் செத்துட்டேன்!"', synth: 'death:0' },
+      { file: 'death_2.mp3', caption: 'என்ன பா இப்படி பண்ணிட்டீங்க!', ref: 'GP Muthu: "என்ன பா இப்படி பண்ணிட்டீங்க!"', synth: 'death:1' },
+      { file: 'death_3.mp3', caption: 'ஆஹான்! முடியல!', ref: 'Vadivelu: "ஆஹான்! முடியல!"', synth: 'death:2' },
+      { file: 'death_4.mp3', caption: 'வேணாம்... வலிக்குது... அழுதுருவேன்!', ref: 'Vadivelu: "வேணாம்... வலிக்குது... அழுதுருவேன்!"', synth: 'death:3' },
+      { file: 'death_5.mp3', caption: 'அரசியல்ல இதெல்லாம் சாதாரணமப்பா!', ref: 'Goundamani: "அரசியல்ல இதெல்லாம் சாதாரணமப்பா!"', synth: 'death:4' },
+      { file: 'death_6.mp3', caption: 'அய்யய்யோ போச்சு!', ref: 'Viral Tamil meme: "அய்யய்யோ போச்சு!"', synth: 'death:5' },
     ],
   },
   LEVEL_CLEAR: {
     category: 'Flow', triggers: ['LEVEL_CLEAR'], synth: 'clear', cooldownMs: 1500, priority: 9,
     clips: [
-      { file: 'clear_1.mp3', caption: 'LEVEL CLEAR! THOOTHUKUDI MASS!', ref: 'Thoothukudi dappankuthu / parai victory beat' },
-      { file: 'clear_2.mp3', caption: 'LEVEL CLEAR! KOOMAPATTI CELEBRATION!', ref: 'Koomapatti celebration vibe' },
+      { file: 'clear_1.mp3', caption: 'LEVEL CLEAR! தூத்துக்குடி மாஸ்!', ref: 'Thoothukudi dappankuthu / parai victory beat' },
+      { file: 'clear_2.mp3', caption: 'LEVEL CLEAR! கூமாப்பட்டி கொண்டாட்டம்!', ref: 'Koomapatti celebration vibe' },
     ],
   },
   GAME_OVER: {
     category: 'Flow', triggers: ['GAME_OVER'], synth: 'gameover', cooldownMs: 2000, priority: 10,
     clips: [
-      { file: 'gameover_1.mp3', caption: 'ENNA VAZHKAI DA IDHU... GAME OVER', ref: 'Sad Nadhaswaram sting + GP Muthu "Enna vazhkai da idhu!"' },
-      { file: 'gameover_2.mp3', caption: 'ENNA VAZHKAI DA IDHU... GAME OVER', ref: 'Vadivelu crying wail' },
+      { file: 'gameover_1.mp3', caption: 'என்ன வாழ்க்கை டா இது... GAME OVER', ref: 'Sad Nadhaswaram sting + GP Muthu "என்ன வாழ்க்கை டா இது!"' },
+      { file: 'gameover_2.mp3', caption: 'என்ன வாழ்க்கை டா இது... GAME OVER', ref: 'Vadivelu crying wail' },
     ],
   },
   COMBO_STREAK: {
     category: 'Meta', triggers: ['COMBO_STREAK'], synth: 'combo', cooldownMs: 600, priority: 4,
-    clips: [{ file: 'combo_1.mp3', caption: 'VERA LEVEL COMBO!', ref: '"Vera level!" hype shout' }],
+    clips: [{ file: 'combo_1.mp3', caption: 'வேற லெவல் COMBO!', ref: '"வேற லெவல்!" hype shout' }],
   },
   EXTRA_LIFE: {
     category: 'Meta', triggers: ['EXTRA_LIFE'], synth: 'powerup:0', cooldownMs: 1000, priority: 6,
-    clips: [{ file: 'extralife_1.mp3', caption: 'INNORU UYIR! EXTRA LIFE!', ref: '"Naan thirumbi vandhuten!"' }],
+    clips: [{ file: 'extralife_1.mp3', caption: 'இன்னொரு உயிர்! EXTRA LIFE!', ref: '"நான் திரும்பி வந்துட்டேன்!"' }],
   },
   ACHIEVEMENT: {
     category: 'Meta', triggers: ['ACHIEVEMENT'], synth: 'achievement', cooldownMs: 800, priority: 5, captionChance: 0, // HUD shows its own achievement banner
@@ -150,13 +150,13 @@ export const MEME_CATALOG = {
   },
   DOOR_ENTER: {
     category: 'Flow', triggers: ['DOOR_ENTER'], synth: 'door', cooldownMs: 800, priority: 6, captionChance: 0,
-    clips: [{ file: 'door_1.mp3', caption: 'PO! PO!', ref: 'Door creak + "Po po!"' }],
+    clips: [{ file: 'door_1.mp3', caption: 'போ! போ!', ref: 'Door creak + "போ போ!"' }],
   },
   BGM_LOOP: {
     category: 'Music', type: 'music', triggers: [], synth: 'music', volume: 1,
     clips: [
-      { file: 'bgm_1.mp3', caption: 'Now Playing: Thoothukudi 8-Bit Gaana', ref: 'Loopable 8-bit Carnatic/Gaana folk chiptune', track: 'gaana_salt' },
-      { file: 'bgm_2.mp3', caption: 'Now Playing: Kadai Night Kuthu', ref: 'Loopable night-market kuthu chiptune', track: 'night_kadai' },
+      { file: 'bgm_1.mp3', caption: 'Now Playing: தூத்துக்குடி 8-Bit கானா', ref: 'Loopable 8-bit Carnatic/Gaana folk chiptune', track: 'gaana_salt' },
+      { file: 'bgm_2.mp3', caption: 'Now Playing: கடை Night குத்து', ref: 'Loopable night-market kuthu chiptune', track: 'night_kadai' },
     ],
   },
 };

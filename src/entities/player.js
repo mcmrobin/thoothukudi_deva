@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-//  player.js — "Thoothukudi Muthu": state-driven controller.
+//  player.js — "Thoothukudi Deva" (தூத்துக்குடி தேவா): state-driven controller.
 //  States: idle, run, jump, fall, jetpack, punch, dead, exit.
 //  The player never plays sounds or shakes the screen itself — it emits events.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -119,7 +119,7 @@ export class Player {
       if (this.singam > 0 && this.punchCool <= 0) {
         this.punchT = PW.punchActive; this.punchCool = PW.punchCooldown; this.punchHits = new Set();
         bus.emit(Events.PUNCH_SWING, { x: this.x + this.w / 2, y: this.y + this.h / 2, facing: this.facing });
-      } else if (this.singam <= 0) bus.emit(Events.TOAST, { text: 'GET THE SINGAM POWER (W) TO PUNCH!', color: '#ffd23b' });
+      } else if (this.singam <= 0) bus.emit(Events.TOAST, { text: 'GET THE சிங்கம் POWER (W) TO PUNCH!', color: '#ffd23b' });
     }
     if (input.wasPressed('shoot')) {
       if (this.hasGun && this.shootCool <= 0) {
@@ -127,7 +127,7 @@ export class Player {
         world.spawnProjectile({ owner: 'player', x: this.x + (this.facing > 0 ? this.w : -10), y: this.y + 3, w: 10, h: 5,
           vx: this.facing * PW.sodaSpeed + this.vx * 0.3, vy: 0, sprite: 'soda_proj', spriteOffX: -3, spriteOffY: -6, flip: this.facing < 0, life: 1.6 });
         bus.emit(Events.SHOOT_SODA, { x: this.x + this.w / 2, y: this.y + 4, facing: this.facing });
-      } else if (!this.hasGun) bus.emit(Events.TOAST, { text: 'NO GOLI SODA YET! FIND (G)', color: '#8fe0b0' });
+      } else if (!this.hasGun) bus.emit(Events.TOAST, { text: 'NO கோலி சோடா YET! FIND (G)', color: '#8fe0b0' });
     }
 
     // integrate
