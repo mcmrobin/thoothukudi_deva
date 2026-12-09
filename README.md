@@ -57,11 +57,12 @@ thoothukudi_deva/
 ├── README.md
 ├── package.json                # `npm start` (serve) and `npm run validate`
 ├── assets/
-│   ├── audio/manifest.json     # hot-reloadable clip pools: volume, weight, cooldown, captions
+│   ├── audio/                  # manifest.json (clip pools) + bundled mp3s + CREDITS.md
 │   └── fonts/                  # Noto Sans Tamil (Tamil subset, woff2) + OFL licence
 ├── tools/
 │   ├── validate-levels.mjs     # node tools/validate-levels.mjs [--map] [my-level.txt]
-│   └── generate-manifest.mjs   # rebuild manifest.json from memeCatalog.js
+│   ├── generate-manifest.mjs   # rebuild manifest.json from memeCatalog.js
+│   └── build_audio_pack.py     # rebuild the bundled mp3s (Kenney CC0 SFX + Tamil TTS)
 └── src/
     ├── main.js                 # bootloader, fixed 60 Hz timestep loop, state machine
     ├── eventBus.js             # typed Pub/Sub bus (Events.*)
@@ -134,6 +135,15 @@ thoothukudi_deva/
 5. Press **T** to open the Soundboard: play every clip, compare it with the synth fallback, see
    **MP3 / MISSING** status per file, copy the list of missing filenames, and **Reload manifest + rescan**
    (hot-reload, no page refresh).
+
+### Bundled audio pack
+The repo ships a free audio pack: every event except `BGM_LOOP` already has its `.mp3` files.
+* **Sound effects** come from Kenney's CC0 packs: Digital Audio, Impact Sounds and Interface Sounds.
+* **Tamil voice lines** speak each caption. They are generated with espeak-ng's Tamil voice, so they sound robotic, in a retro way.
+* **Background music** stays on the built-in raga sequencer.
+
+Credits and licences are in `assets/audio/CREDITS.md`. To swap in your own clip, overwrite the file with the same name.
+To rebuild the pack, or change which sound or line goes into each file, edit `PLAN` in `tools/build_audio_pack.py` and run it (it needs ffmpeg and `pip install espeakng_loader`).
 
 ### Event pools and drop-in filenames
 
