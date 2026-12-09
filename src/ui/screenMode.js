@@ -9,12 +9,16 @@ const isPortrait = () => matchMedia('(orientation: portrait)').matches;
 
 export function isFullscreen() { return !!(doc.fullscreenElement || doc.webkitFullscreenElement); }
 
+let pending = false;
 export async function enterFullscreen() {
-  if (isFullscreen()) return;
+  if (isFullscreen() || pending) return;
+  pending = true;
+  setTimeout(() => { pending = false; }, 400); // one tap fires pointerup, touchend and click
   try {
     if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: 'hide' });
     else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
-  } catch { /* refused (iPhone Safari, iframes): the page still fills the window */ }
+    else return;
+  } catch (e) { console.info('[screen] fullscreen refused:', e && e.message); return; } // iPhone Safari, iframes
   try { if (screen.orientation && screen.orientation.lock && isTouch()) await screen.orientation.lock('landscape'); } catch { /* not supported */ }
 }
 
@@ -31,15 +35,21 @@ export function toggleFullscreen() { return isFullscreen() ? exitFullscreen() : 
  * @param {() => void} o.onPortrait  called when a phone turns to portrait (pause the game)
  */
 export function initScreenMode({ onFit, onPortrait }) {
-  let asked = false;
-  const first = (e) => {
-    if (asked) return;
+  // Browsers only allow fullscreen from a "user activation" event. For touch that is
+  // pointerup / touchend / click, NOT pointerdown, so we try on all of them and keep
+  // trying until it works. On a PC, once the player leaves fullscreen (Esc, F) we stop
+  // asking; on phones every tap brings it back, as a game should.
+  let entered = false;
+  const tryFull = (e) => {
+    if (isFullscreen()) return;
+    if (entered && !isTouch()) return;
     if (e.type === 'keydown' && (e.target && /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName))) return;
-    asked = true;
+    if (e.type === 'keydown' && /^Key(F)$/.test(e.code)) return; // F toggles by itself
     enterFullscreen();
   };
-  window.addEventListener('pointerdown', first, true);
-  window.addEventListener('keydown', first, true);
+  for (const type of ['pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(type, tryFull, true);
+  doc.addEventListener('fullscreenchange', () => { if (isFullscreen()) entered = true; });
+  doc.addEventListener('webkitfullscreenchange', () => { if (isFullscreen()) entered = true; });
 
   const sync = () => {
     const full = isFullscreen() || isTouch();

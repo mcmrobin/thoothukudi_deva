@@ -1,7 +1,7 @@
 # Thoothukudi Deva · தூத்துக்குடி தேவா 🧂🥙🏝️
 
 ### ▶ [Play now: mcmrobin.github.io/thoothukudi_deva](https://mcmrobin.github.io/thoothukudi_deva/)
-Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen).
+Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen). On a phone, "Add to Home screen" installs it as an app that always opens fullscreen in landscape.
 
 A retro 16-bit / DOS-style 2D arcade platformer inspired by the classic *Dangerous Dave* loop
 (**grab the trophy → the door opens → go through the door**), rooted in **Thoothukudi (Tuticorin), Tamil Nadu**:
