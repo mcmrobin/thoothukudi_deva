@@ -47,7 +47,7 @@ registerState('title', {
     drawText(ctx, 'ARROWS MOVE  SPACE JUMP  Z SODA  X PUNCH  SHIFT JET', V.W / 2, 148, '#aaaaff', { align: 'center' });
     drawText(ctx, 'T SOUNDBOARD  L LEVELS  H HITBOX  M B C  P PAUSE', V.W / 2, 158, '#aaaaff', { align: 'center' });
     drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 174, '#55ffff', { align: 'center' });
-    drawText(ctx, 'A தூத்துக்குடி FAN TRIBUTE · NO CLIPS INCLUDED', V.W / 2, 186, '#777799', { align: 'center' });
+    drawText(ctx, 'A தூத்துக்குடி FAN TRIBUTE · FREE CC0 AUDIO', V.W / 2, 186, '#777799', { align: 'center' });
   },
 });
 
