@@ -116,6 +116,8 @@ const BITMAPS = {
 const RECOLORS = {
   elite_1: { from: 'drone_1', map: { g: 'M', K: 'B', e: 'c' } },
   elite_2: { from: 'drone_2', map: { g: 'M', K: 'B', e: 'c' } },
+  // Sawyerpuram Samuel (player 2): orange shirt, green collar, plain dark-blue veshti
+  ...Object.fromEntries(['idle', 'run1', 'run2', 'jump', 'punch'].map((f) => [`samuel_${f}`, { from: `player_${f}`, map: { w: 'o', g: 'x', t: 'n', y: 'N', L: 'U' } }])),
 };
 
 // ── procedural painters (16x16 unless size given) ────────────────────────────

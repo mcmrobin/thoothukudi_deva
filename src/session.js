@@ -13,9 +13,11 @@ export class Session {
     this.onDeath = null; // set by the game state machine
   }
 
-  reset() {
+  reset(twoPlayer = false) {
+    this.twoPlayer = twoPlayer;
     this.score = 0;
-    this.lives = CONFIG.PLAYER.startLives;
+    this.lives = CONFIG.PLAYER.startLives;   // Deva's spare lives
+    this.lives2 = CONFIG.PLAYER.startLives;  // Samuel's, in a 2-player game
     this.levelIndex = 0;
     this.combo = 0; this.comboT = 0; this.bestCombo = 0;
     this.nextLife = S.extraLifeEvery;
@@ -29,8 +31,12 @@ export class Session {
   useContinue() {
     this.continuesUsed++;
     this.lives = CONFIG.PLAYER.startLives;
+    this.lives2 = CONFIG.PLAYER.startLives;
     this.combo = 0; this.comboT = 0;
   }
+
+  livesOf(i) { return i === 1 ? this.lives2 : this.lives; }
+  setLives(i, n) { if (i === 1) this.lives2 = n; else this.lives = n; }
 
   get multiplier() {
     if (!CONFIG.FEATURES.combos || this.combo < 2) return 1;
@@ -52,8 +58,9 @@ export class Session {
       bus.emit(Events.FLOAT_TEXT, { x, y, text: txt, color: mult > 1 ? '#ff8fb0' : '#ffd23b' });
     }
     while (this.score >= this.nextLife) {
-      this.lives++; this.nextLife += S.extraLifeEvery;
-      bus.emit(Events.EXTRA_LIFE, { lives: this.lives });
+      const who = this.twoPlayer && this.lives2 < this.lives ? 1 : 0; // the friend with fewer lives gets it
+      this.setLives(who, this.livesOf(who) + 1); this.nextLife += S.extraLifeEvery;
+      bus.emit(Events.EXTRA_LIFE, { lives: this.livesOf(who), pi: who });
     }
     if (this.score > this.highScore) {
       this.highScore = this.score;

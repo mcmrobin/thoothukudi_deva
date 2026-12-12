@@ -35,7 +35,7 @@ export class HUD {
   }
 
   render(ctx, world, levelNumber) {
-    this.renderTop(ctx, levelNumber);
+    this.renderTop(ctx, levelNumber, world);
     this.renderBottom(ctx, world);
     if (world) this.renderBoss(ctx, world);
     this.renderOverlays(ctx);
@@ -55,7 +55,7 @@ export class HUD {
     if (world.bossIntro > 0 && Math.floor(world.bossIntro * 4) % 2 === 0) drawText(ctx, 'BOSS FIGHT!', V.W / 2, PLAY_Y + 60, '#ffff55', { align: 'center', scale: 2, shadow: '#000' });
   }
 
-  renderTop(ctx, levelNumber) {
+  renderTop(ctx, levelNumber, world = null) {
     const s = this.session;
     ctx.fillStyle = '#000080'; ctx.fillRect(0, 0, V.W, V.HUD_TOP);
     ctx.fillStyle = '#5555ff'; ctx.fillRect(0, V.HUD_TOP - 1, V.W, 1);
@@ -63,10 +63,21 @@ export class HUD {
     drawText(ctx, String(s.score).padStart(7, '0'), 42, 3, '#ffffff');
     drawText(ctx, 'LEVEL:', 108, 3, '#55ffff');
     drawText(ctx, String(levelNumber), 146, 3, '#ffffff');
-    drawText(ctx, 'LIVES:', 166, 3, '#55ffff');
-    const shown = Math.min(s.lives, 6);
-    for (let i = 0; i < shown; i++) drawText(ctx, '♥', 204 + i * 7, 3, '#ff5555');
-    if (s.lives > 6) drawText(ctx, `+${s.lives - 6}`, 204 + 6 * 7, 3, '#ff5555');
+    if (world && world.players.length > 1 && !world.players[1].gone) {
+      // 2P: each friend's spare lives, in his shirt colour (D = Deva, S = Samuel)
+      [['D', '#f8f8f8', 0, 164], ['S', '#ff8a1e', 1, 212]].forEach(([tag, col, i, x]) => {
+        drawText(ctx, tag, x, 3, col);
+        const n = s.livesOf(i);
+        if (world.players[i].out) { drawText(ctx, 'OUT', x + 8, 3, '#ff5555'); return; }
+        for (let k = 0; k < Math.min(n, 4); k++) drawText(ctx, '♥', x + 8 + k * 7, 3, '#ff5555');
+        if (n > 4) drawText(ctx, `+${n - 4}`, x + 8 + 4 * 7, 3, '#ff5555');
+      });
+    } else {
+      drawText(ctx, 'LIVES:', 166, 3, '#55ffff');
+      const shown = Math.min(s.lives, 6);
+      for (let i = 0; i < shown; i++) drawText(ctx, '♥', 204 + i * 7, 3, '#ff5555');
+      if (s.lives > 6) drawText(ctx, `+${s.lives - 6}`, 204 + 6 * 7, 3, '#ff5555');
+    }
     drawText(ctx, 'HI', 262, 3, '#55ffff');
     drawText(ctx, String(s.highScore).padStart(7, '0').slice(-7), 276, 3, '#ffff55');
   }

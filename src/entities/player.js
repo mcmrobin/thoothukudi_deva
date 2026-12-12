@@ -10,7 +10,9 @@ import { moveBody, JumpAssist, approach } from '../engine/physics.js';
 const PH = CONFIG.PHYSICS, PW = CONFIG.POWERUPS;
 
 export class Player {
-  constructor(x, y) {
+  constructor(x, y, skin = 'player') {
+    this.skin = skin; // 'player' = Deva, 'samuel' = Sawyerpuram Samuel (2-player LAN)
+    this.out = false;
     this.w = CONFIG.PLAYER.hitbox.w; this.h = CONFIG.PLAYER.hitbox.h;
     this.jump = new JumpAssist();
     this.hasGun = false;
@@ -180,10 +182,10 @@ export class Player {
 
   spriteName() {
     switch (this.state) {
-      case 'run': return Math.floor(this.animT * 10) % 2 ? 'player_run1' : 'player_run2';
-      case 'jump': case 'fall': case 'jetpack': return 'player_jump';
-      case 'punch': return 'player_punch';
-      default: return 'player_idle';
+      case 'run': return this.skin + (Math.floor(this.animT * 10) % 2 ? '_run1' : '_run2');
+      case 'jump': case 'fall': case 'jetpack': return this.skin + '_jump';
+      case 'punch': return this.skin + '_punch';
+      default: return this.skin + '_idle';
     }
   }
   drawX() { return Math.round(this.x + this.w / 2 - 8); }
@@ -195,7 +197,7 @@ export class Player {
       ctx.save();
       ctx.translate(sx + 8, sy + 8);
       ctx.rotate(this.deadT * 8);
-      ctx.drawImage(atlas.get('player_jump'), -8, -8);
+      ctx.drawImage(atlas.get(this.skin + '_jump'), -8, -8);
       ctx.restore();
       return;
     }

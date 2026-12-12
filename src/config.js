@@ -36,6 +36,7 @@ export const CONFIG = {
     continueSeconds: 10,   // countdown on the CONTINUE? screen
     respawnGrace: 2.0,
     deathTime: 1.8,
+    partnerGrace: 3.0,     // 2P: seconds a player blinks, safe, after coming back beside his partner
   },
 
   BOSS: {

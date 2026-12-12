@@ -22,11 +22,24 @@ import { Achievements } from './ui/achievements.js';
 import { Session } from './session.js';
 import { initScreenMode, toggleFullscreen } from './ui/screenMode.js';
 import { initTouchControls } from './ui/touchControls.js';
+import { LanPanel } from './ui/lanPanel.js';
+import { findCode } from './net/compactSdp.js';
+import { RemoteInput, InputSender, EventRelay, snapshot, applyWorld, replayEvents } from './net/lan.js';
 
 const V = CONFIG.VIEW;
 const PLAY_H = V.H - V.HUD_TOP - V.HUD_BOTTOM;
 const ATTRIB_Y = 184; // title-screen credit line; a click or tap on it opens the author's site
 const AUTHOR_URL = 'https://robinsons.page/';
+const MENU_Y = 122, MENU_DY = 12; // title menu rows
+
+// ── install as an app (PWA) ────────────────────────────────────────────────
+let installPrompt = null;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; });
+addEventListener('appinstalled', () => { installPrompt = null; });
+const canInstall = () => !isStandalone() && !!(installPrompt || isIOS);
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // ── boss victory card: the lesson, in Tamil first ──────────────────────────
 function renderBossCard(g, ctx, m) {
@@ -52,7 +65,13 @@ export function registerState(name, impl) { STATES[name] = impl; }
 registerState('title', {
   enter(g) { g.world = null; g.titleBg = g.titleBg || new Background('uppalam', BIOMES.uppalam, { signs: false }); g.audio.playMusic('title'); },
   update(g, dt) { g.titleT += dt; },
-  key(g, code) { if (g.input.matches('confirm', code)) g.newGame(); },
+  key(g, code) {
+    const items = g.menu();
+    g.menuSel = Math.min(g.menuSel || 0, items.length - 1);
+    if (g.input.matches('up', code)) { g.menuSel = (g.menuSel + items.length - 1) % items.length; return; }
+    if (g.input.matches('down', code)) { g.menuSel = (g.menuSel + 1) % items.length; return; }
+    if (g.input.matches('confirm', code)) items[g.menuSel].act();
+  },
   render(g, ctx) {
     g.titleBg.render(ctx, g.titleT * 30, 0, g.titleT, V.W, V.H);
     ctx.fillStyle = 'rgba(0,0,40,0.66)'; ctx.fillRect(0, 0, V.W, V.H);
@@ -63,9 +82,72 @@ registerState('title', {
     const bob = Math.round(Math.sin(g.titleT * 4) * 2);
     g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'player_run1' : 'player_run2', V.W / 2 - 8, 98 + bob);
     ['macaroon', 'parotta', 'oyster', 'coffee'].forEach((s, i) => g.atlas.draw(ctx, s, V.W / 2 - 70 + i * 40 + (i > 1 ? 24 : 0), 100));
-    if (Math.floor(g.titleT * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER TO START', V.W / 2, 136, '#ffff55', { align: 'center', shadow: '#000' });
-    drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 160, '#55ffff', { align: 'center' });
+    const items = g.menu();
+    g.menuSel = Math.min(g.menuSel || 0, items.length - 1);
+    items.forEach((it, i) => {
+      const on = i === g.menuSel, y = MENU_Y + i * MENU_DY;
+      if (on) { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(V.W / 2 - 66, y - 2, 132, 11); }
+      drawText(ctx, (on ? '> ' : '') + it.label + (on ? ' <' : ''), V.W / 2, y, on ? (Math.floor(g.titleT * 3) % 2 ? '#ffff55' : '#ffffff') : '#aaaaff', { align: 'center', shadow: '#000' });
+    });
+    drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 166, '#55ffff', { align: 'center' });
     drawText(ctx, 'BY ROBIN · ROBINSONS.PAGE', V.W / 2, ATTRIB_Y, '#9a9ab0', { align: 'center' });
+  },
+});
+
+// ── 2P: Sawyerpuram Samuel's opening scene, before the game starts ────────
+function bubble(ctx, text, x, y, color = '#141414') {
+  const lines = wrapText(text, 150);
+  const lw = 164, lh = lines.length * 14 + 6, bx = Math.max(4, Math.min(V.W - lw - 4, x - lw / 2));
+  ctx.fillStyle = '#000000'; ctx.fillRect(bx + 2, y + 2, lw, lh);
+  ctx.fillStyle = '#ffef5a'; ctx.fillRect(bx, y, lw, lh);
+  ctx.fillRect(Math.round(x) - 2, y + lh, 5, 3);
+  lines.forEach((l, i) => drawText(ctx, l, bx + lw / 2, y + 4 + i * 14, color, { align: 'center' }));
+}
+
+registerState('samuelIntro', {
+  enter(g) { g.sIntroT = 0; g.world = null; g.titleBg = g.titleBg || new Background('uppalam', BIOMES.uppalam, { signs: false }); },
+  update(g, dt) { g.sIntroT += dt; g.titleT += dt; if (g.sIntroT > 16) g.newGame(true); },
+  key(g, code) { if (g.sIntroT > 1.2 && (g.input.matches('confirm', code) || g.input.matches('jump', code))) g.newGame(true); },
+  render(g, ctx) {
+    const t = g.sIntroT;
+    g.titleBg.render(ctx, 40 + t * 12, 0, g.titleT, V.W, V.H);
+    ctx.fillStyle = 'rgba(0,0,30,0.45)'; ctx.fillRect(0, 0, V.W, V.H);
+    const ground = 150;
+    ctx.fillStyle = '#c9b080'; ctx.fillRect(0, ground + 16, V.W, V.H - ground - 16);
+    // Samuel runs in from the left; Deva waits on the right
+    const sx = Math.min(118, -20 + t * 70), running = sx < 118;
+    const run = Math.floor(t * 10) % 2 ? '_run1' : '_run2';
+    g.atlas.draw(ctx, 'samuel' + (running ? run : '_idle'), sx, ground);
+    g.atlas.draw(ctx, t > 4.2 && t < 5.2 ? 'player_jump' : 'player_idle', 186, ground - (t > 4.2 && t < 5.2 ? 6 : 0), { flip: true });
+    const a = Math.min(1, t * 1.5);
+    ctx.globalAlpha = a;
+    drawText(ctx, 'சாயர்புரம்', V.W / 2 + 2, 10, '#7a3a00', { align: 'center', scale: 2 });
+    drawText(ctx, 'சாயர்புரம்', V.W / 2, 8, '#ffd23b', { align: 'center', scale: 2 });
+    drawText(ctx, 'சாமுவேல்', V.W / 2 + 2, 38, '#7a2a00', { align: 'center', scale: 2 });
+    drawText(ctx, 'சாமுவேல்', V.W / 2, 36, '#ff8a1e', { align: 'center', scale: 2 });
+    ctx.globalAlpha = 1;
+    if (t > 2.2) bubble(ctx, 'தேவா மச்சான்! நானும் வரேன்!', 92, 68);
+    if (t > 4.2) bubble(ctx, 'வா சாமுவேல்! சேர்ந்து கலக்குவோம்!', 228, 108);
+    if (t > 6.2) {
+      drawText(ctx, 'DEVA\'S BEST FRIEND FROM SAWYERPURAM JOINS THE FIGHT.', V.W / 2, 174, '#ffffff', { align: 'center', shadow: '#000' });
+      drawText(ctx, 'IF ONE FALLS, HE COMES BACK BESIDE HIS FRIEND.', V.W / 2, 184, '#aaffaa', { align: 'center', shadow: '#000' });
+    }
+    if (t > 1.2 && Math.floor(t * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER', V.W - 4, 64, '#ffff55', { align: 'right', shadow: '#000' });
+  },
+});
+
+// ── 2P guest: linked to Deva's game, waiting for him to start ─────────────
+registerState('lanWait', {
+  enter(g) { g.world = null; g.titleBg = g.titleBg || new Background('uppalam', BIOMES.uppalam, { signs: false }); },
+  update(g, dt) { g.titleT += dt; },
+  render(g, ctx) {
+    g.titleBg.render(ctx, g.titleT * 30, 0, g.titleT, V.W, V.H);
+    ctx.fillStyle = 'rgba(0,0,40,0.7)'; ctx.fillRect(0, 0, V.W, V.H);
+    drawText(ctx, 'சாமுவேல்', V.W / 2, 30, '#ff8a1e', { align: 'center', scale: 2 });
+    const bob = Math.round(Math.sin(g.titleT * 4) * 2);
+    g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'samuel_run1' : 'samuel_run2', V.W / 2 - 8, 80 + bob);
+    drawText(ctx, 'CONNECTED TO DEVA\'S GAME', V.W / 2, 112, '#55ff55', { align: 'center', shadow: '#000' });
+    if (Math.floor(g.titleT * 2) % 2 === 0) drawText(ctx, 'WAITING FOR DEVA TO START...', V.W / 2, 128, '#ffff55', { align: 'center', shadow: '#000' });
   },
 });
 
@@ -82,21 +164,14 @@ registerState('play', {
     if (g.hitstop > 0) { g.hitstop -= dt; return; }
     const w = g.world;
     if (w.bossMsg) { w.bossMsg.t += dt; w.time += dt; g.particles.update(dt); if (w.bossMsg.t > 14) w.bossMsg = null; return; } // victory card: the world waits
-    w.update(dt, g.input);
+    w.update(dt, w.players.length > 1 ? [g.input, g.remoteInput] : g.input);
     g.session.update(dt);
-    if (w.player.alive) g.camera.follow(w.player, dt);
+    const vp = g.viewPlayer();
+    if (vp.alive) g.camera.follow(vp, dt);
     g.camera.update(dt);
     g.particles.update(dt);
-    if (g.pendingDeath) {
-      g.pendingDeath.t -= dt;
-      if (g.pendingDeath.t <= 0) {
-        const over = g.pendingDeath.gameOver;
-        g.pendingDeath = null;
-        if (over) g.setState(g.session.continuesLeft > 0 ? 'continue' : 'gameover');
-        else { g.session.lives--; w.respawnPlayer(); }
-      }
-    }
-    if (w.player.exiting) {
+    if (g.updateDeaths(dt)) return;
+    if (w.players.some((q) => q.exiting && !q.out)) {
       g.exitT = (g.exitT || 0) + dt;
       if (g.exitT > 0.6) { g.exitT = 0; g.levelComplete(); }
     }
@@ -228,14 +303,24 @@ class Game {
     this.state = null; this.stateName = '';
     this.world = null; this.levelIndex = 0;
     this.titleT = 0; this.hitstop = 0;
+    this.pendingDeaths = new Map();
+    this.twoPlayer = false;     // a 2-player LAN game is running (host or guest)
+    this.lan = null;            // { role: 'host' | 'guest', link } while linked
+    this.levelId = 0;           // counts level starts, so a LAN guest knows when to rebuild
+    this.remoteInput = new RemoteInput();
+    this.relay = new EventRelay();
+    this.snapSeq = 0; this.lastSeq = -1;
+    this.menuSel = 0;
     this.fps = 0; this._fpsAcc = 0; this._fpsN = 0;
     bindFx(this);
 
     this.session.onDeath = (world, cause) => {
-      const gameOver = this.session.lives <= 0;
-      bus.emit(Events.PLAYER_DEATH, { x: world.player.x, y: world.player.y, cause, livesLeft: gameOver ? 0 : this.session.lives - 1 });
+      const i = Math.max(0, world.players.indexOf(world.player));
+      const lives = this.session.livesOf(i);
+      const gameOver = lives <= 0;
+      bus.emit(Events.PLAYER_DEATH, { x: world.player.x, y: world.player.y, cause, livesLeft: gameOver ? 0 : lives - 1, pi: i });
       bus.emit(Events.TOAST, { text: cause, color: '#ff5555', time: 2 });
-      this.pendingDeath = { t: CONFIG.PLAYER.deathTime, gameOver };
+      this.pendingDeaths.set(i, { t: CONFIG.PLAYER.deathTime, gameOver });
     };
 
     bus.on(Events.BOSS_DEFEAT, (p) => { if (p.sound) this.audio.play(p.sound, { caption: false, ignoreCooldown: true }); });
@@ -248,6 +333,8 @@ class Game {
   async boot() {
     await loadFonts();
     this.setState('title');
+    const code = findCode(location.hash);
+    if (code && /^TD1\.o/.test(code)) { history.replaceState(null, '', location.pathname + location.search); this.lanPanel.join(code); }
     this.audio.init().catch((e) => console.warn('[audio] init failed', e));
     this.last = performance.now();
     this.acc = 0;
@@ -264,8 +351,17 @@ class Game {
 
   onKey(code) {
     const I = this.input;
+    if (this.lanPanel && this.lanPanel.isOpen) { if (code === 'Escape') this.lanPanel.close(); return; }
     if (code === 'Escape' && this.dev.isOpen) { this.dev.close(); return; }
-    if (CONFIG.FEATURES.devTools) {
+    if (this.lan && this.lan.role === 'guest') { // Samuel's device: only the host runs the game
+      if (I.matches('mute', code)) return this.audio.toggleMute();
+      if (I.matches('music', code)) return this.audio.toggleMusic();
+      if (I.matches('crt', code)) return this.toggleCrt();
+      if (I.matches('fullscreen', code)) return toggleFullscreen();
+      if (I.matches('pause', code) || I.matches('confirm', code) || I.matches('jump', code)) this.lan.link.send({ t: 'k', code });
+      return;
+    }
+    if (CONFIG.FEATURES.devTools && !this.lan) {
       if (I.matches('soundboard', code)) return this.dev.toggleSoundboard();
       if (I.matches('levels', code)) return this.dev.toggleLevels();
       if (I.matches('hitbox', code)) return this.dev.toggleHitboxes();
@@ -284,9 +380,157 @@ class Game {
     bus.emit(Events.TOAST, { text: on ? 'CRT SCANLINES OFF' : 'CRT SCANLINES ON' });
   }
 
-  newGame() {
+  /** Title menu entries. */
+  menu() {
+    const m = [
+      { label: '1 PLAYER', act: () => { this.endLan(); this.newGame(false); } },
+      { label: '2 PLAYERS · LAN', act: () => this.openLan() },
+    ];
+    if (canInstall()) m.push({ label: 'INSTALL APP', act: () => this.installApp() });
+    return m;
+  }
+
+  async installApp() {
+    if (installPrompt) {
+      const p = installPrompt; installPrompt = null;
+      try { p.prompt(); await p.userChoice; } catch { /* dismissed */ }
+      return;
+    }
+    if (isIOS) this.lanPanel.iosInstall();
+  }
+
+  openLan() {
     this.audio.unlock();
-    this.session.reset();
+    if (this.lan && this.lan.role === 'host') this.lanPanel.hostReady();
+    else this.lanPanel.choose();
+  }
+
+  // ── LAN links ─────────────────────────────────────────────────────────────
+  onHostLinked(link) {
+    this.lan = { role: 'host', link };
+    this.remoteInput.clear();
+    this.relay.on = true;
+    link.onmessage = (m) => {
+      if (m.t === 'in') this.remoteInput.apply(m);
+      else if (m.t === 'k') this.remoteKey(m.code);
+      else if (m.t === 'bye') link.close();
+    };
+    link.onclose = () => this.lanLost(link);
+    bus.emit(Events.TOAST, { text: 'SAMUEL IS CONNECTED!', color: '#55ff55' });
+  }
+
+  onGuestLinked(link) {
+    this.lan = { role: 'guest', link };
+    this.sender = new InputSender();
+    this.lastSeq = -1; this.levelId = -1; this.twoPlayer = true;
+    link.onmessage = (m) => {
+      if (m.t === 's') { if (m.q > this.lastSeq) { this.lastSeq = m.q; this.applySnap(m); } }
+      else if (m.t === 'ev') replayEvents(m.E);
+      else if (m.t === 'bye') link.close();
+    };
+    link.onclose = () => this.lanLost(link);
+    this.setState('lanWait');
+  }
+
+  /** The link dropped (or was closed). */
+  lanLost(link) {
+    if (!this.lan || this.lan.link !== link) return;
+    const role = this.lan.role;
+    this.lan = null; this.relay.on = false; this.relay.queue = []; this.remoteInput.clear();
+    if (role === 'host') {
+      const p2 = this.world && this.world.players[1];
+      if (p2) { p2.out = true; p2.gone = true; this.pendingDeaths.delete(1); }
+      if (this.stateName === 'samuelIntro') this.setState('title');
+      bus.emit(Events.TOAST, { text: 'SAMUEL LEFT THE GAME', color: '#ff8a1e', time: 2.5 });
+    } else {
+      this.twoPlayer = false;
+      this.setState('title');
+      bus.emit(Events.TOAST, { text: 'LOST THE LINK TO DEVA\'S GAME', color: '#ff5555', time: 3 });
+    }
+  }
+
+  endLan() { if (this.lan) { const l = this.lan.link; l.send({ t: 'bye' }); this.lanLost(l); setTimeout(() => l.close(), 200); } }
+
+  /** Host: a key Samuel pressed that steers the shared screens (pause, cards, continue). */
+  remoteKey(code) {
+    if (this.stateName === 'title') return;
+    if (this.input.matches('pause', code) && this.stateName === 'play' && this.world) return this.setState('paused');
+    if (this.state && this.state.key) this.state.key(this, code);
+  }
+
+  /** Guest: draw what the host sent. */
+  applySnap(S) {
+    Object.assign(this.session, S.s);
+    if (S.st !== 'title' && S.st !== 'samuelIntro' && S.lid !== this.levelId && S.lv >= 0) {
+      this.startLevel(S.lv);
+      this.levelId = S.lid;
+    }
+    const st = S.st === 'title' ? 'lanWait' : S.st;
+    if (st !== this.stateName && STATES[st]) this.setState(st, st === 'clear' ? S.ci : st === 'play' ? { intro: S.g.intro } : undefined);
+    if (st === 'clear' && S.ci) this.clearInfo = S.ci;
+    Object.assign(this, S.g);
+    applyWorld(this, S);
+  }
+
+  /** Guest: one fixed step (no simulation here): effects, camera and sending the buttons. */
+  guestStep(dt) {
+    this.hud.update(dt); this.particles.update(dt);
+    if (this.stateName === 'lanWait' || this.stateName === 'samuelIntro') this.titleT += dt;
+    const w = this.world;
+    if (w && this.stateName !== 'lanWait' && this.stateName !== 'samuelIntro') {
+      for (const it of w.items) it.t += dt;
+      const vp = this.viewPlayer();
+      if (Math.abs(vp.x - (this.camera.x + V.W / 2)) > V.W) this.camera.snapTo(vp);
+      if (vp.alive) this.camera.follow(vp, dt);
+      this.camera.update(dt);
+    }
+    const msg = this.sender.step(this.input, performance.now());
+    if (msg && this.lan) this.lan.link.send(msg, true);
+  }
+
+  /** The player this screen follows: your own, or your friend's once you are out. */
+  viewPlayer() {
+    const w = this.world, me = w.players[w.localIndex];
+    return !me.out ? me : (w.players.find((q) => !q.out) || me);
+  }
+
+  /** Lost lives, respawns and game over. Returns true when the state changed. */
+  updateDeaths(dt) {
+    const w = this.world, S = this.session, two = w.players.length > 1;
+    const mate = (i) => w.players.find((q, j) => j !== i && !q.out && q.alive && !q.exiting) || null;
+    for (const [i, d] of [...this.pendingDeaths]) {
+      d.t -= dt;
+      if (d.t > 0) continue;
+      this.pendingDeaths.delete(i);
+      const p = w.players[i];
+      if (!two) { // classic 1-player rules
+        if (d.gameOver) { this.setState(S.continuesLeft > 0 ? 'continue' : 'gameover'); return true; }
+        S.lives--; w.respawnPlayer(p); continue;
+      }
+      if (p.gone) continue;
+      if (d.gameOver) { p.out = true; continue; }
+      S.setLives(i, S.livesOf(i) - 1);
+      w.respawnPlayer(p, mate(i)); // beside his friend when the friend is standing, else at the start
+    }
+    if (!two) return false;
+    w.players.forEach((p, i) => { // an extra life brings a friend who was out back in
+      if (!p.out || p.gone || S.livesOf(i) <= 0 || this.pendingDeaths.has(i)) return;
+      const m = mate(i);
+      if (!m) return;
+      S.setLives(i, S.livesOf(i) - 1);
+      w.respawnPlayer(p, m);
+    });
+    if (w.players.every((q) => q.out) && !this.pendingDeaths.size) {
+      this.setState(S.continuesLeft > 0 ? 'continue' : 'gameover');
+      return true;
+    }
+    return false;
+  }
+
+  newGame(twoPlayer = false) {
+    this.audio.unlock();
+    this.twoPlayer = twoPlayer && !!this.lan;
+    this.session.reset(this.twoPlayer);
     bus.emit(Events.GAME_START, {});
     this.startLevel(0);
   }
@@ -302,8 +546,11 @@ class Game {
     this.levelIndex = customParsed ? -1 : index;
     this.session.levelIndex = this.levelIndex;
     this.particles.clear();
-    this.pendingDeath = null; this.exitT = 0; this.hitstop = 0;
-    this.world = new World(parsed, { atlas: this.atlas, particles: this.particles, camera: this.camera, session: this.session });
+    this.pendingDeaths = new Map(); this.exitT = 0; this.hitstop = 0;
+    this.levelId++;
+    const guest = !!(this.lan && this.lan.role === 'guest');
+    this.world = new World(parsed, { atlas: this.atlas, particles: this.particles, camera: this.camera, session: this.session,
+      twoPlayer: this.twoPlayer, localIndex: guest ? 1 : 0 });
     bus.emit(Events.LEVEL_START, { index: this.levelIndex, level: parsed.meta });
     this.audio.playMusic(parsed.meta.bgm || (BIOMES[parsed.meta.biome] || BIOMES.uppalam).bgm);
     this.setState('play', { intro: 2.6 });
@@ -334,11 +581,19 @@ class Game {
     this._fpsAcc += dt; this._fpsN++;
     if (this._fpsAcc > 0.5) { this.fps = Math.round(this._fpsN / this._fpsAcc); this._fpsAcc = 0; this._fpsN = 0; }
     const step = CONFIG.FIXED_DT;
+    let steps = 0;
+    const guest = this.lan && this.lan.role === 'guest';
     while (this.acc >= step) {
-      if (!this.dev.isOpen) this.state.update(this, step);
+      if (guest) this.guestStep(step);
+      else if (!this.dev.isOpen) this.state.update(this, step);
       else this.hud.update(step);
       this.input.endStep();
-      this.acc -= step;
+      this.remoteInput.endStep();
+      this.acc -= step; steps++;
+    }
+    if (steps && this.lan && this.lan.role === 'host') { // send Samuel this frame
+      this.relay.flush(this.lan.link);
+      this.lan.link.send(snapshot(this, ++this.snapSeq), true);
     }
     this.render();
     requestAnimationFrame((t) => this.frame(t));
@@ -382,9 +637,18 @@ window.addEventListener('DOMContentLoaded', () => {
   canvas.width = V.W; canvas.height = V.H;
   if (!CONFIG.FEATURES.crt) document.body.classList.add('crt-off');
   const game = new Game(canvas, document.getElementById('modal-root'));
+  game.lanPanel = new LanPanel(document.getElementById('screen'), {
+    onHostLinked: (link) => game.onHostLinked(link),
+    onGuestLinked: (link) => game.onGuestLinked(link),
+    onStart: () => game.setState('samuelIntro'),
+    onClose: () => {},
+  });
   initScreenMode({
     onFit: () => fit(canvas),
-    onPortrait: () => { if (game.stateName === 'play' && game.world) game.setState('paused'); },
+    onPortrait: () => {
+      if (game.lan && game.lan.role === 'guest') { if (game.stateName === 'play') game.lan.link.send({ t: 'k', code: 'KeyP' }); return; }
+      if (game.stateName === 'play' && game.world) game.setState('paused');
+    },
   });
   initTouchControls(game.input, { isBlocked: () => game.dev.isOpen });
   // phones have no keyboard: a tap on the screen does what Enter does (start, continue)
@@ -393,12 +657,28 @@ window.addEventListener('DOMContentLoaded', () => {
     const r = canvas.getBoundingClientRect();
     return (e.clientY - r.top) / r.height * V.H >= ATTRIB_Y - 4;
   };
+  // a tap or click on a title menu row picks it
+  const menuRow = (e) => {
+    if (game.stateName !== 'title') return -1;
+    const r = canvas.getBoundingClientRect();
+    const y = (e.clientY - r.top) / r.height * V.H, x = (e.clientX - r.left) / r.width * V.W;
+    const i = Math.floor((y - MENU_Y + 2) / MENU_DY);
+    return Math.abs(x - V.W / 2) < 80 && i >= 0 && i < game.menu().length ? i : -1;
+  };
   canvas.addEventListener('pointerup', (e) => {
-    if (game.dev.isOpen) return;
+    if (game.dev.isOpen || game.lanPanel.isOpen) return;
     if (onCredit(e)) { window.open(AUTHOR_URL, '_blank', 'noopener'); return; }
-    if (e.pointerType !== 'mouse') game.onKey('Enter');
+    const row = menuRow(e);
+    if (row >= 0) { game.menuSel = row; game.onKey('Enter'); return; }
+    if (e.pointerType !== 'mouse' && game.stateName !== 'title') game.onKey('Enter');
   });
-  canvas.addEventListener('pointermove', (e) => { canvas.style.cursor = onCredit(e) ? 'pointer' : ''; });
+  canvas.addEventListener('pointermove', (e) => {
+    const row = menuRow(e);
+    if (row >= 0) game.menuSel = row;
+    canvas.style.cursor = onCredit(e) || row >= 0 ? 'pointer' : '';
+  });
+  // leaving the page ends a LAN game at once for the other device, instead of after a timeout
+  addEventListener('pagehide', () => { if (game.lan) game.lan.link.send({ t: 'bye' }); });
   window.thoothukudiDeva = game; // handy for console tinkering & automated tests
   game.boot();
 });

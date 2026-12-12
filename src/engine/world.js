@@ -14,6 +14,7 @@ import { Player } from '../entities/player.js';
 import { getBoss } from '../entities/bossRegistry.js';
 
 const T = CONFIG.VIEW.TILE;
+const IDLE_INPUT = { isDown: () => false, wasPressed: () => false, wasReleased: () => false, axisX: () => 0, axisY: () => 0 };
 
 export class World {
   /**
@@ -44,7 +45,12 @@ export class World {
       else if (ent.kind === 'enemy') this.spawnEnemy(ent.def, ent.tx, ent.ty);
     }
     this.door = this.items.find((i) => i.def.kind === 'door');
-    this.player = new Player(parsed.start.tx * T, parsed.start.ty * T);
+    // players[0] is Deva; LAN 2P adds Sawyerpuram Samuel. `this.player` is the player being
+    // handled right now (update, collisions) and, between updates, the one this screen follows.
+    this.players = [new Player(parsed.start.tx * T, parsed.start.ty * T, 'player')];
+    if (deps.twoPlayer) this.players.push(new Player(parsed.start.tx * T, parsed.start.ty * T, 'samuel'));
+    this.localIndex = Math.min(deps.localIndex || 0, this.players.length - 1);
+    this.player = this.players[this.localIndex];
     this.camera.setBounds(this.pixelW, this.pixelH);
     this.camera.snapTo(this.player);
     this.near = new Map();   // near-miss tracking
@@ -70,7 +76,11 @@ export class World {
     this.bossState = 'fight';
     this.arenaWallCol = A.startCol + 1;
     this.camera.setBounds(this.pixelW, this.pixelH, (A.startCol + 1) * T);
-    this.player.hp = this.player.maxHp;
+    const entry = { tx: A.startCol + 2, ty: A.standRow };
+    for (const q of this.activePlayers()) {
+      q.hp = q.maxHp;
+      if (q.alive && q.x < (A.startCol + 2) * T) { q.spawn(entry.tx * T, entry.ty * T); q.grace = 1; } // the partner who lagged behind
+    }
     this.bossIntro = 2.2;
     bus.emit(Events.BOSS_START, { bossId: this.boss.id, name: this.boss.def.name });
   }
@@ -79,7 +89,7 @@ export class World {
     const b = this.boss, p = this.player;
     if (!b) return;
     if (this.bossState === 'waiting') {
-      if (p.alive && p.x > (this.arena.startCol + 3) * T) this.startBossFight();
+      if (this.activePlayers().some((q) => q.alive && q.x > (this.arena.startCol + 3) * T)) this.startBossFight();
       return;
     }
     if (this.bossState !== 'fight') return;
@@ -145,6 +155,19 @@ export class World {
     this.particles.emit('sparks', p.x + p.w / 2, p.y + 4, { count: 6 });
   }
 
+  /** Players still in the game (not out of lives, not gone from a LAN game). */
+  activePlayers() { return this.players.filter((q) => !q.out); }
+  /** The player an enemy or the boss goes after: the nearest one that is alive. */
+  targetFor(o) {
+    let best = null, bd = Infinity;
+    for (const q of this.players) {
+      if (q.out || !q.alive || q.exiting) continue;
+      const d = Math.abs(q.x - o.x) + Math.abs(q.y - o.y) * 0.5;
+      if (d < bd) { bd = d; best = q; }
+    }
+    return best || this.players.find((q) => !q.out) || this.players[0];
+  }
+
   // ── tile queries (physics map interface) ──────────────────────────────────
   tileAt(tx, ty) {
     if (ty < 0 || ty >= this.height) return '.';
@@ -179,6 +202,7 @@ export class World {
       spriteDY: def.flying ? -offY : -(T - hb.h),
     };
     e.spawnX = e.x; e.spawnY = e.y;
+    e.uid = this.nextUid = (this.nextUid || 0) + 1; // same order on every device → same ids for LAN sync
     const beh = getBehavior(def.ai);
     if (beh.init) beh.init(e, this);
     this.enemies.push(e);
@@ -186,16 +210,18 @@ export class World {
   }
 
   spawnProjectile(p) {
+    if (p.owner === 'player') p.pi = Math.max(0, this.players.indexOf(this.player));
     this.projectiles.push({ gravity: 0, life: 2, alive: true, ...p });
   }
 
   // ── main update ───────────────────────────────────────────────────────────
   update(dt, input) {
     this.time += dt;
-    const p = this.player;
-    p.update(dt, input, this);
+    const inputs = Array.isArray(input) ? input : [input];
+    this.players.forEach((q, i) => { if (q.out) return; this.player = q; q.update(dt, inputs[i] || IDLE_INPUT, this); });
 
     for (const e of this.enemies) {
+      this.player = this.targetFor(e);
       e.animT += dt;
       e.flash = Math.max(0, e.flash - dt);
       if (e.dying) { // launched by Ondra Ton punch: fly off-screen spinning
@@ -207,15 +233,20 @@ export class World {
       if (e.y > this.pixelH + 32) e.alive = false;
     }
 
+    if (this.boss) this.player = this.targetFor(this.boss);
     this.updateBoss(dt);
     this.updateProjectiles(dt);
     this.updateItems(dt);
-    if (p.alive) this.resolvePlayerCollisions(dt);
+    for (const q of this.players) {
+      if (q.out || !q.alive) continue;
+      this.player = q;
+      this.resolvePlayerCollisions(dt);
+      // fall out of the world
+      if (q.alive && q.y > this.pixelH + 8) this.killPlayer('பள்ளத்துல விழுந்துட்டேன்!');
+    }
+    this.player = this.players[this.localIndex];
     this.enemies = this.enemies.filter((e) => e.alive);
     this.projectiles = this.projectiles.filter((pr) => pr.alive);
-
-    // fall out of the world
-    if (p.alive && p.y > this.pixelH + 8) this.killPlayer('பள்ளத்துல விழுந்துட்டேன்!');
 
     // ambient hazard particles
     if (Math.random() < 0.3) {
@@ -238,6 +269,7 @@ export class World {
         continue;
       }
       if (pr.owner === 'player') {
+        this.player = this.players[pr.pi || 0] || this.players[0];
         for (const e of this.enemies) {
           if (!e.dying && aabb(pr, e)) { pr.alive = false; this.particles.emit('sodaFizz', pr.x + pr.w / 2, pr.y); this.damageEnemy(e, 1, 'soda'); break; }
         }
@@ -307,7 +339,7 @@ export class World {
       if (!p.invulnerable) { this.hurtPlayer(pr.spit ? 'எச்சில் துப்பிட்டான்!' : pr.bag ? 'குப்பை மூட்டை அடி!' : pr.roll ? 'FLEX BANNER அடி!' : 'சோடா பாட்டில் அடி!', pr.x); if (!p.alive) return; }
     }
 
-    if (CONFIG.FEATURES.nearMiss) this.checkNearMiss(dt);
+    if (CONFIG.FEATURES.nearMiss && p === this.players[0]) this.checkNearMiss(dt);
   }
 
   /** NEAR_MISS fires when the player gets very close to danger and SURVIVES moving away. */
@@ -383,13 +415,25 @@ export class World {
     this.session.onPlayerDeath(this, cause);
   }
 
-  respawnPlayer() {
-    const s = this.bossFight ? { tx: this.arena.startCol + 2, ty: this.arena.standRow } : this.level.start;
-    this.player.spawn(s.tx * T, s.ty * T);
-    if (this.bossFight) this.player.dir = 1;
-    this.projectiles.length = 0;
-    this.camera.snapTo(this.player);
-    bus.emit(Events.PLAYER_RESPAWN, { x: this.player.x, y: this.player.y });
+  /**
+   * Bring a player back. With `near` (the partner in a 2-player game) he appears where his
+   * friend is standing and blinks, safe, for a few seconds; otherwise at the stage start
+   * (or the boss arena entrance during a fight).
+   */
+  respawnPlayer(p = this.player, near = null) {
+    if (near) {
+      p.spawn(near.x - (16 - p.w) / 2, near.y + near.h - 16);
+      p.facing = near.facing;
+      p.grace = CONFIG.PLAYER.partnerGrace;
+    } else {
+      const s = this.bossFight ? { tx: this.arena.startCol + 2, ty: this.arena.standRow } : this.level.start;
+      p.spawn(s.tx * T, s.ty * T);
+      if (this.bossFight) p.facing = 1;
+      if (this.players.length === 1) this.projectiles.length = 0;
+    }
+    p.out = false;
+    if (p === this.players[this.localIndex]) this.camera.snapTo(p);
+    bus.emit(Events.PLAYER_RESPAWN, { x: p.x, y: p.y, pi: this.players.indexOf(p) });
   }
 
   // ── rendering ─────────────────────────────────────────────────────────────
@@ -471,7 +515,9 @@ export class World {
     }
     if (this.boss && this.bossState !== 'won' && this.bossState !== 'none') this.boss.def.render.call(this.boss.def, ctx, this.boss, this, cx, cy);
 
-    this.player.render(ctx, cam, this.atlas, t);
+    const me = this.players[this.localIndex];
+    for (const q of this.players) if (!q.out && q !== me) q.render(ctx, cam, this.atlas, t);
+    if (!me.out) me.render(ctx, cam, this.atlas, t);
     this.particles.render(ctx, cam);
     if (CONFIG.DEBUG.hitboxes) this.renderHitboxes(ctx);
   }

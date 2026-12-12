@@ -1,7 +1,9 @@
 # Thoothukudi Deva · தூத்துக்குடி தேவா 🧂🥙🏝️
 
 ### ▶ [Play now: mcmrobin.github.io/thoothukudi_deva](https://mcmrobin.github.io/thoothukudi_deva/)
-By **Robin** ([robinsons.page](https://robinsons.page/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)). Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen). On a phone, "Add to Home screen" installs it as an app that always opens fullscreen in landscape.
+By **Robin** ([robinsons.page](https://robinsons.page/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)). Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen). Tap **INSTALL APP** on the title screen (or "Add to Home Screen" on iPhone) to install it as an app that opens fullscreen in landscape.
+
+**1 player or 2 players on your Wi-Fi.** In **2 PLAYERS · LAN**, Deva's device hosts and his friend **Sawyerpuram Samuel (சாயர்புரம் சாமுவேல்)** joins from another phone or computer on the same Wi-Fi. See [LAN 2-player](#lan-2-player).
 
 A retro 16-bit / DOS-style 2D arcade platformer inspired by the classic *Dangerous Dave* loop
 (**grab the trophy → the door opens → go through the door**), rooted in **Thoothukudi (Tuticorin), Tamil Nadu**:
@@ -375,6 +377,25 @@ with `game.setState('timeAttack')`.
 * Power-ups respawn after 12 s so you can never soft-lock (e.g. running out of jetpack fuel at the harbour).
 * Level 7 needs the jetpack. Level 8's elite drones need 4 soda hits or one Ondra Ton Punch.
 
+### LAN 2-player
+
+Pick **2 PLAYERS · LAN** on the title screen. It connects the same way as [Sadugudu](https://github.com/mcmrobin/kabaddi):
+directly browser to browser (WebRTC), with no game server, no account and no STUN/TURN servers, so play stays on your network.
+
+1. **Deva hosts:** HOST · I AM DEVA. The screen shows an invite QR code and a link.
+2. **Samuel joins:** he scans the QR with his phone camera (or opens the link, or picks JOIN · I AM SAMUEL and pastes it). His screen shows a reply QR code.
+3. Deva taps **SCAN REPLY** and points his camera at it (or pastes the reply code). Then **START**: Samuel's opening scene plays, then stage 1.
+4. **Same computer, two tabs:** host in one tab, JOIN in the other; they find each other by themselves.
+
+Rules are the same as 1 player, with one advantage: when one friend dies the stage does **not** restart.
+If he has lives left he comes back **beside his friend** and blinks for 3 seconds, safe from damage. If both are down at once,
+the next one back starts at the stage start (or the boss arena gate). A friend who runs out of lives sits out until an extra life
+(it goes to whoever has fewer) brings him back; when both are out, the CONTINUE screen appears. Either friend opening the door clears the stage.
+
+The host's device runs the game; Samuel's device sends its buttons and draws what the host sends. Camera scanning needs `https://`
+(GitHub Pages) or `localhost`; over `http://<your-ip>` use the copy/paste codes. Guest or hotel Wi-Fi that isolates devices blocks
+the link; a phone hotspot works instead.
+
 ### Stage bosses: calling out bad civic habits
 Each boss stands for a public nuisance: the behaviour, never a community, faith, party or real person. A boss stage adds a one-screen arena before the exit door, and the door opens only after the trophy is collected **and** the boss is beaten.
 In the arena Deva has **6 hearts** instead of dying in one touch, and can slap (X) without the Singam power-up. If he loses all 6, he loses a life and restarts at the arena, and the boss keeps the damage it has already taken.
@@ -423,6 +444,7 @@ Made by **Robin**: [robinsons.page](https://robinsons.page/) · [LinkedIn](https
 * **Sound effects:** Kenney (kenney.nl), CC0 1.0 public domain. **Voice lines:** generated with espeak-ng (the program is GPL-3.0 and is not included; its speech output is not covered by that licence). See [`assets/audio/CREDITS.md`](assets/audio/CREDITS.md).
 * **Font:** Noto Sans Tamil, SIL Open Font License 1.1, see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
 * **Art and music:** drawn and composed in code in this repo (MIT).
+* **QR codes:** [`vendor/`](vendor/README.md) holds qrcode-generator by Kazuhiko Arase (MIT) and jsQR by Cosmo Wolfe (Apache-2.0, see `vendor/jsQR-LICENSE.txt`).
 
 **Disclaimer.** Thoothukudi Deva is an unofficial, non-commercial fan project and a love letter to Thoothukudi.
 It is not affiliated with, endorsed by or sponsored by any person, business, film, studio or brand that is named or
