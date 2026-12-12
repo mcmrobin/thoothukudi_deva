@@ -39,7 +39,8 @@ body {
 }
 .bezel-top { padding: 2px 4px 8px; }
 .bezel-top .brand { color: var(--dos-yellow); font-weight: bold; text-shadow: 0 0 6px rgba(255, 255, 85, 0.4); }
-.bezel-top .model { margin-left: auto; }
+.bezel-top .model { margin-left: auto; color: #9a9ab0; text-decoration: none; }
+.bezel-top .model:hover { color: var(--dos-cyan); text-decoration: underline; }
 .led { width: 8px; height: 8px; border-radius: 50%; background: #3f3; box-shadow: 0 0 8px #3f3; }
 .bezel-bottom { padding: 8px 4px 0; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 11px; }
 .bezel-bottom .sep { color: #555; }

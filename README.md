@@ -1,7 +1,7 @@
 # Thoothukudi Deva · தூத்துக்குடி தேவா 🧂🥙🏝️
 
 ### ▶ [Play now: mcmrobin.github.io/thoothukudi_deva](https://mcmrobin.github.io/thoothukudi_deva/)
-Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen). On a phone, "Add to Home screen" installs it as an app that always opens fullscreen in landscape.
+By **Robin** ([robinsons.page](https://robinsons.page/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)). Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen). On a phone, "Add to Home screen" installs it as an app that always opens fullscreen in landscape.
 
 A retro 16-bit / DOS-style 2D arcade platformer inspired by the classic *Dangerous Dave* loop
 (**grab the trophy → the door opens → go through the door**), rooted in **Thoothukudi (Tuticorin), Tamil Nadu**:
@@ -394,7 +394,11 @@ Convention used in the game: Tamil words and phrases are written in Tamil script
   `assets/audio/`. Press **T → Reload manifest + rescan**.
 * **Clip shows BAD FILE:** the browser couldn't decode it. Re-encode with the ffmpeg commands above.
 
-## 10. Licence, credits and disclaimer
+## 10. Author
+
+Made by **Robin**: [robinsons.page](https://robinsons.page/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)
+
+## 11. Licence, credits and disclaimer
 
 * **Code** (everything outside `assets/`): MIT, see [`LICENSE`](LICENSE).
 * **Sound effects:** Kenney (kenney.nl), CC0 1.0 public domain. **Voice lines:** generated with espeak-ng (the program is GPL-3.0 and is not included; its speech output is not covered by that licence). See [`assets/audio/CREDITS.md`](assets/audio/CREDITS.md).

@@ -121,7 +121,7 @@ const PAINTERS = {
       px(c, '#3a120a', 140, 50, 40, 40); px(c, '#ff8a1e', 150, 70, 20, 16); px(c, '#ffdd33', 155, 76, 10, 8);
       sign(c, 'GANESH BAKERY', 20, 30, { bg: '#d42a2a', fg: '#ffffff', border: '#ffd23b', glow: 'rgba(255,210,59,0.25)' });
       sign(c, 'GNANAM BAKERY', 340, 30, { bg: '#1a3a8a', fg: '#ffd23b', border: '#ffffff', glow: 'rgba(255,255,255,0.2)' });
-      sign(c, 'FAMOUS MACAROONS', 330, 60, { bg: '#fff3dc', fg: '#8a4a2a', border: '#8a4a2a' });
+      sign(c, 'MACAROONS', 350, 60, { bg: '#fff3dc', fg: '#8a4a2a', border: '#8a4a2a' });
       sign(c, 'WGC ROAD', 220, 74, { bg: '#ffffff', fg: '#141414', border: '#141414' });
     },
     animate(ctx, t) { // floating flour dust

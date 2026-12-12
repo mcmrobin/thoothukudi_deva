@@ -25,6 +25,8 @@ import { initTouchControls } from './ui/touchControls.js';
 
 const V = CONFIG.VIEW;
 const PLAY_H = V.H - V.HUD_TOP - V.HUD_BOTTOM;
+const ATTRIB_Y = 184; // title-screen credit line; a click or tap on it opens the author's site
+const AUTHOR_URL = 'https://robinsons.page/';
 
 // ── state registry ──────────────────────────────────────────────────────────
 export const STATES = {};
@@ -45,7 +47,8 @@ registerState('title', {
     g.atlas.draw(ctx, Math.floor(g.titleT * 6) % 2 ? 'player_run1' : 'player_run2', V.W / 2 - 8, 98 + bob);
     ['macaroon', 'parotta', 'oyster', 'coffee'].forEach((s, i) => g.atlas.draw(ctx, s, V.W / 2 - 70 + i * 40 + (i > 1 ? 24 : 0), 100));
     if (Math.floor(g.titleT * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER TO START', V.W / 2, 136, '#ffff55', { align: 'center', shadow: '#000' });
-    drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 166, '#55ffff', { align: 'center' });
+    drawText(ctx, `HI-SCORE ${String(g.session.highScore).padStart(7, '0')}`, V.W / 2, 160, '#55ffff', { align: 'center' });
+    drawText(ctx, 'BY ROBIN · ROBINSONS.PAGE', V.W / 2, ATTRIB_Y, '#9a9ab0', { align: 'center' });
   },
 });
 
@@ -363,7 +366,17 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   initTouchControls(game.input, { isBlocked: () => game.dev.isOpen });
   // phones have no keyboard: a tap on the screen does what Enter does (start, continue)
-  canvas.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse' && !game.dev.isOpen) game.onKey('Enter'); });
+  const onCredit = (e) => {
+    if (game.stateName !== 'title') return false;
+    const r = canvas.getBoundingClientRect();
+    return (e.clientY - r.top) / r.height * V.H >= ATTRIB_Y - 4;
+  };
+  canvas.addEventListener('pointerup', (e) => {
+    if (game.dev.isOpen) return;
+    if (onCredit(e)) { window.open(AUTHOR_URL, '_blank', 'noopener'); return; }
+    if (e.pointerType !== 'mouse') game.onKey('Enter');
+  });
+  canvas.addEventListener('pointermove', (e) => { canvas.style.cursor = onCredit(e) ? 'pointer' : ''; });
   window.thoothukudiDeva = game; // handy for console tinkering & automated tests
   game.boot();
 });
