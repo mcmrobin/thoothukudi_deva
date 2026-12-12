@@ -28,6 +28,22 @@ const PLAY_H = V.H - V.HUD_TOP - V.HUD_BOTTOM;
 const ATTRIB_Y = 184; // title-screen credit line; a click or tap on it opens the author's site
 const AUTHOR_URL = 'https://robinsons.page/';
 
+// ── boss victory card: the lesson, in Tamil first ──────────────────────────
+function renderBossCard(g, ctx, m) {
+  const a = Math.min(1, m.t * 3);
+  ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(0,0,30,0.93)'; ctx.fillRect(8, V.HUD_TOP + 6, V.W - 16, PLAY_H - 12);
+  ctx.strokeStyle = '#ffd23b'; ctx.strokeRect(8.5, V.HUD_TOP + 6.5, V.W - 17, PLAY_H - 13);
+  let y = V.HUD_TOP + 12;
+  drawText(ctx, m.title, V.W / 2, y, '#55ff55', { align: 'center' }); y += 14;
+  if (m.header) { drawText(ctx, m.header, V.W / 2, y, '#aaaaff', { align: 'center' }); y += 16; }
+  for (const l of m.tamil) { drawText(ctx, l, V.W / 2, y, '#ffd23b', { align: 'center', shadow: '#000' }); y += 16; }
+  y += 4;
+  for (const l of m.note) { drawText(ctx, l, V.W / 2, y, '#ffffff', { align: 'center' }); y += 10; }
+  if (m.t > 2 && Math.floor(m.t * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER', V.W / 2, V.HUD_TOP + PLAY_H - 18, '#ffff55', { align: 'center' });
+  ctx.globalAlpha = 1;
+}
+
 // ── state registry ──────────────────────────────────────────────────────────
 export const STATES = {};
 export function registerState(name, impl) { STATES[name] = impl; }
@@ -56,12 +72,15 @@ registerState('play', {
   enter(g, p = {}) { g.intro = p.intro ?? 2.6; },
   key(g, code) {
     if (g.intro > 0 && (g.input.matches('confirm', code) || g.input.matches('jump', code))) g.intro = 0.0001;
+    const msg = g.world && g.world.bossMsg;
+    if (msg && msg.t > 2 && g.input.matches('confirm', code)) g.world.bossMsg = null;
   },
   update(g, dt) {
     g.hud.update(dt);
     if (g.intro > 0) { g.intro -= dt; g.world.time += dt; return; }
     if (g.hitstop > 0) { g.hitstop -= dt; return; }
     const w = g.world;
+    if (w.bossMsg) { w.bossMsg.t += dt; w.time += dt; g.particles.update(dt); if (w.bossMsg.t > 14) w.bossMsg = null; return; } // victory card: the world waits
     w.update(dt, g.input);
     g.session.update(dt);
     if (w.player.alive) g.camera.follow(w.player, dt);
@@ -93,6 +112,7 @@ registerState('play', {
       if (m.tip) drawText(ctx, `TIP: ${m.tip}`.slice(0, 60), V.W / 2, V.HUD_TOP + 102, '#aaffaa', { align: 'center' });
       ctx.globalAlpha = 1;
     }
+    if (g.world.bossMsg) renderBossCard(g, ctx, g.world.bossMsg);
   },
 });
 
@@ -217,6 +237,7 @@ class Game {
       this.pendingDeath = { t: CONFIG.PLAYER.deathTime, gameOver };
     };
 
+    bus.on(Events.BOSS_DEFEAT, (p) => { if (p.sound) this.audio.play(p.sound, { caption: false, ignoreCooldown: true }); });
     this.input.onKey((code) => this.onKey(code));
     const unlock = () => this.audio.unlock();
     window.addEventListener('pointerdown', unlock);

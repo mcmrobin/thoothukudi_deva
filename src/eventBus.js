@@ -49,6 +49,10 @@ export const Events = Object.freeze({
   // presentation requests
   SCREEN_SHAKE: 'SCREEN_SHAKE',           // {amount}
   FLOAT_TEXT: 'FLOAT_TEXT',               // {x, y, text, color}
+  BOSS_START: 'BOSS_START',               // {bossId, name}
+  BOSS_HIT: 'BOSS_HIT',                   // {bossId, hp, x, y}
+  BOSS_DEFEAT: 'BOSS_DEFEAT',             // {bossId, x, y}
+  PLAYER_HURT: 'PLAYER_HURT',             // {hp, cause}
   MEME_CAPTION: 'MEME_CAPTION',           // {text, eventKey, source:'mp3'|'synth', file}
   BGM_CHANGE: 'BGM_CHANGE',               // {title, source}
   TOAST: 'TOAST',                         // {text, color, time}

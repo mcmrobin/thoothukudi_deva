@@ -397,6 +397,66 @@
         }
       ]
     },
+    "BOSS_START": {
+      "cooldownMs": 1500,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_start_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "BOSS!"
+        }
+      ]
+    },
+    "BOSS_HIT": {
+      "cooldownMs": 120,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_hit_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "அடி!"
+        }
+      ]
+    },
+    "PLAYER_HURT": {
+      "cooldownMs": 200,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "hurt_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "அய்யோ!"
+        }
+      ]
+    },
+    "BOSS_FLEX_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_flex_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "வாழ்த்து சொல்லுங்க, வழியை மறைக்காதீங்க!"
+        }
+      ]
+    },
+    "BOSS_LITTER_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_litter_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத் துப்பாய தூஉம் மழை."
+        }
+      ]
+    },
     "BGM_LOOP": {
       "cooldownMs": 220,
       "volume": 1,

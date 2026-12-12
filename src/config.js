@@ -38,6 +38,14 @@ export const CONFIG = {
     deathTime: 1.8,
   },
 
+  BOSS: {
+    arenaWidth: 20,        // tiles added before the exit door of a boss stage
+    playerHearts: 6,       // hits Deva can take in a boss fight before losing a life
+    hurtGrace: 1.1,        // seconds of blinking after a hit
+    slapReach: 18,         // slapping works in boss fights without the Singam power-up
+    score: 2000,
+  },
+
   POWERUPS: {
     singamDuration: 25,
     chillDuration: 8,

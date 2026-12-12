@@ -375,6 +375,17 @@ with `game.setState('timeAttack')`.
 * Power-ups respawn after 12 s so you can never soft-lock (e.g. running out of jetpack fuel at the harbour).
 * Level 7 needs the jetpack. Level 8's elite drones need 4 soda hits or one Ondra Ton Punch.
 
+### Stage bosses: calling out bad civic habits
+Each boss stands for a public nuisance: the behaviour, never a community, faith, party or real person. A boss stage adds a one-screen arena before the exit door, and the door opens only after the trophy is collected **and** the boss is beaten.
+In the arena Deva has **6 hearts** instead of dying in one touch, and can slap (X) without the Singam power-up. If he loses all 6, he loses a life and restarts at the arena, and the boss keeps the damage it has already taken.
+
+| Stage | Boss | How to win | Lesson card |
+|---|---|---|---|
+| 1 | **Flex Banner Boss** | Jump over him, smash all 3 flex banners (slap or soda), then slap him 6 times | வாழ்த்து சொல்லுங்க, வழியை மறைக்காதீங்க! |
+| 2 | **Litter & Spit Boss** | Clean every rubbish pile he throws (walk over them). He gets dizzy: slap him, 2 slaps per dizzy spell | திருக்குறள் 12, spoken in full |
+
+Bosses live in `src/entities/bossRegistry.js`: one `registerBoss({...})` each. A level opts in with `boss: 'id'` in `campaign.js`.
+
 ## 8. Tamil text
 
 Any string the game draws on the canvas can mix Tamil and Latin, e.g. `'+250 பரோட்டா!'` or `'LEVEL CLEAR! தூத்துக்குடி மாஸ்!'`.

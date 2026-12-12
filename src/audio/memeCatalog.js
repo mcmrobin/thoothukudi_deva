@@ -152,6 +152,26 @@ export const MEME_CATALOG = {
     category: 'Flow', triggers: ['DOOR_ENTER'], synth: 'door', cooldownMs: 800, priority: 6, captionChance: 0,
     clips: [{ file: 'door_1.mp3', caption: 'போ! போ!', ref: 'Door creak + "போ போ!"' }],
   },
+  BOSS_START: {
+    category: 'Boss', triggers: ['BOSS_START'], synth: 'roar', cooldownMs: 1500, priority: 8, captionChance: 0, // the HUD shows the boss name
+    clips: [{ file: 'boss_start_1.mp3', caption: 'BOSS!', ref: 'Alarm sting' }],
+  },
+  BOSS_HIT: {
+    category: 'Boss', triggers: ['BOSS_HIT'], synth: 'punch', cooldownMs: 120, priority: 6, captionChance: 0,
+    clips: [{ file: 'boss_hit_1.mp3', caption: 'அடி!', ref: 'Big slap' }],
+  },
+  PLAYER_HURT: {
+    category: 'Boss', triggers: ['PLAYER_HURT'], synth: 'enemy', cooldownMs: 200, priority: 6, captionChance: 0,
+    clips: [{ file: 'hurt_1.mp3', caption: 'அய்யோ!', ref: 'Oof' }],
+  },
+  BOSS_FLEX_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0, // shown on the victory card
+    clips: [{ file: 'boss_flex_win_1.mp3', caption: 'வாழ்த்து சொல்லுங்க, வழியை மறைக்காதீங்க!', ref: 'Victory sting + the line, spoken' }],
+  },
+  BOSS_LITTER_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
+    clips: [{ file: 'boss_litter_win_1.mp3', caption: 'துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத் துப்பாய தூஉம் மழை.', ref: 'திருக்குறள் 12, spoken in full' }],
+  },
   BGM_LOOP: {
     category: 'Music', type: 'music', triggers: [], synth: 'music', volume: 1,
     clips: [

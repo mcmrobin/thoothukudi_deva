@@ -15,6 +15,7 @@ export class Player {
     this.jump = new JumpAssist();
     this.hasGun = false;
     this.fuel = 0;
+    this.maxHp = CONFIG.BOSS.playerHearts;
     this.spawn(x, y);
   }
 
@@ -35,6 +36,7 @@ export class Player {
     this.jump.reset();
     this.exiting = false;
     this.jetTime = 0;
+    this.hp = this.maxHp;
   }
 
   // ── power-up API (called from itemRegistry.onCollect) ─────────────────────
@@ -116,10 +118,11 @@ export class Player {
 
     // attacks
     if (input.wasPressed('punch')) {
-      if (this.singam > 0 && this.punchCool <= 0) {
-        this.punchT = PW.punchActive; this.punchCool = PW.punchCooldown; this.punchHits = new Set();
+      const canSlap = this.singam > 0 || world.bossFight; // boss fights: bare-handed slaps work too
+      if (canSlap && this.punchCool <= 0) {
+        this.punchT = PW.punchActive; this.punchCool = PW.punchCooldown; this.punchHits = new Set(); this.bossHitDone = false;
         bus.emit(Events.PUNCH_SWING, { x: this.x + this.w / 2, y: this.y + this.h / 2, facing: this.facing });
-      } else if (this.singam <= 0) bus.emit(Events.TOAST, { text: 'GET THE சிங்கம் POWER TO PUNCH!', color: '#ffd23b' });
+      } else if (!canSlap) bus.emit(Events.TOAST, { text: 'GET THE சிங்கம் POWER TO PUNCH!', color: '#ffd23b' });
     }
     if (input.wasPressed('shoot')) {
       if (this.hasGun && this.shootCool <= 0) {

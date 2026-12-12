@@ -6,6 +6,26 @@
 import { TILE_DEFS, isTileChar } from '../graphics/tilesets.js';
 import { getItemByChar, hazardChars } from '../entities/itemRegistry.js';
 import { getEnemyByChar } from '../entities/enemyRegistry.js';
+import { CONFIG } from '../config.js';
+
+/**
+ * Boss stages: insert a flat, one-screen arena before the right-hand wall and
+ * move the exit door to the far end of it. The floor copies the level's last floor rows.
+ */
+function addBossArena(rows, width, W) {
+  const H = rows.length;
+  const solidEnd = (r) => { const ch = rows[r][width - 2]; return !!(TILE_DEFS[ch] && TILE_DEFS[ch].solid); };
+  let floor = -1;
+  for (let r = 1; r < H; r++) if (solidEnd(r) && !solidEnd(r - 1)) { floor = r; }
+  if (floor < 1) return { rows, width, arena: null };
+  const out = rows.map((row, r) => {
+    const body = row.slice(0, width - 1).replace(/D/g, '.');
+    let fill = r === 0 ? '.'.repeat(W) : (r >= floor ? '#'.repeat(W) : '.'.repeat(W));
+    if (r === floor - 1) fill = fill.slice(0, W - 1) + 'D';
+    return body + fill + row[width - 1];
+  });
+  return { rows: out, width: width + W, arena: { startCol: width - 1, width: W, standRow: floor - 1 } };
+}
 
 export const LEGEND = {
   '.': 'empty (space also works)',
@@ -29,9 +49,11 @@ export function parseLevel(def) {
   while (rows.length && rows[0].length === 0) rows.shift();
   while (rows.length && rows[rows.length - 1].length === 0) rows.pop();
   const height = rows.length;
-  const width = rows.reduce((m, r) => Math.max(m, r.length), 0);
+  let width = rows.reduce((m, r) => Math.max(m, r.length), 0);
   if (!height || !width) errors.push('Map is empty.');
   if (rows.some((r) => r.length !== width)) warnings.push(`Rows have different lengths; padded to ${width} with empty space.`);
+  let arena = null;
+  if (def.boss && height && width) ({ rows, width, arena } = addBossArena(rows.map((r) => r.padEnd(width, '.')), width, def.arenaWidth || CONFIG.BOSS.arenaWidth));
 
   const tiles = [];
   const entities = [];
@@ -62,6 +84,7 @@ export function parseLevel(def) {
 
   const { map, ...meta } = def;
   meta.biome = meta.biome || 'uppalam';
+  if (arena) meta.arena = arena;
   return { id: def.id || 'custom', name: def.name || 'Custom Level', meta, width, height, tiles, start: start || { tx: 1, ty: 1 }, entities, errors, warnings };
 }
 

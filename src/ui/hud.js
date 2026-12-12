@@ -37,7 +37,22 @@ export class HUD {
   render(ctx, world, levelNumber) {
     this.renderTop(ctx, levelNumber);
     this.renderBottom(ctx, world);
+    if (world) this.renderBoss(ctx, world);
     this.renderOverlays(ctx);
+  }
+
+  /** Boss name + health bar along the top of the playfield, and a big intro title. */
+  renderBoss(ctx, world) {
+    const b = world.boss;
+    if (!b || !world.bossFight || world.bossMsg) return;
+    const y = PLAY_Y + 3, w = 120, x = Math.round(V.W / 2 - w / 2);
+    drawText(ctx, b.def.name, V.W / 2, y, '#ff8fb0', { align: 'center', shadow: '#000' });
+    ctx.fillStyle = '#000000'; ctx.fillRect(x - 1, y + 9, w + 2, 6);
+    ctx.fillStyle = '#5a0000'; ctx.fillRect(x, y + 10, w, 4);
+    ctx.fillStyle = b.def.vulnerable(b) ? '#ff5555' : '#8888aa';
+    ctx.fillRect(x, y + 10, Math.round(w * b.hp / b.maxHp), 4);
+    for (let i = 1; i < b.maxHp; i++) { ctx.fillStyle = '#000000'; ctx.fillRect(x + Math.round(w * i / b.maxHp), y + 10, 1, 4); }
+    if (world.bossIntro > 0 && Math.floor(world.bossIntro * 4) % 2 === 0) drawText(ctx, 'BOSS FIGHT!', V.W / 2, PLAY_Y + 60, '#ffff55', { align: 'center', scale: 2, shadow: '#000' });
   }
 
   renderTop(ctx, levelNumber) {
@@ -64,6 +79,11 @@ export class HUD {
     const p = world.player;
     let x = 4;
     const y = y0 + 4;
+    if (world.bossFight) { // hearts instead of the jetpack gauge
+      drawText(ctx, 'HEALTH', x, y, '#ffffff'); x += 40;
+      for (let i = 0; i < p.maxHp; i++) drawText(ctx, '♥', x + i * 7, y, i < p.hp ? '#ff5555' : '#4a2a4a');
+      x += p.maxHp * 7 + 8;
+    } else {
     // jetpack fuel gauge
     drawText(ctx, 'JETPACK', x, y, p.fuel > 0 ? '#ffffff' : '#5555aa');
     x += 44;
@@ -72,6 +92,7 @@ export class HUD {
     ctx.fillStyle = p.jetOn ? (Math.floor(this.t * 8) % 2 ? '#ff5555' : '#ffff55') : '#55ff55';
     ctx.fillRect(x + 1, y + 1, Math.round(40 * f), 5);
     x += 48;
+    }
     if (p.hasGun) { drawText(ctx, 'GOLI', x, y, '#8fe0b0'); x += 28; }
     if (p.singam > 0) { drawText(ctx, `SINGAM ${Math.ceil(p.singam)}`, x, y, p.singam < 4 && Math.floor(this.t * 6) % 2 ? '#ff5555' : '#ffd23b'); x += 60; }
     if (p.chill > 0) { drawText(ctx, `CHILL ${Math.ceil(p.chill)}`, x, y, '#6fe878'); x += 50; }
@@ -87,8 +108,12 @@ export class HUD {
 
     // banner line
     const by = y0 + 15;
-    if (world.trophyCollected) {
+    if (world.bossFight && world.boss) {
+      drawText(ctx, world.boss.def.objective(world.boss), V.W / 2, by, '#ffd23b', { align: 'center' });
+    } else if (world.doorOpen) {
       if (Math.floor(this.t * 3) % 2 === 0) drawText(ctx, 'DOOR OPEN ஆயிடுச்சு! போ!', V.W / 2, by, '#ffff55', { align: 'center' });
+    } else if (world.trophyCollected && world.boss) {
+      drawText(ctx, 'TROPHY கிடைச்சுது! NOW BEAT THE BOSS AT THE GATE!', V.W / 2, by, '#ffd23b', { align: 'center' });
     } else {
       const goal = `GOAL: ${world.meta.goal || 'GET THE TROPHY!'}`.toUpperCase();
       const maxW = V.W - 8;

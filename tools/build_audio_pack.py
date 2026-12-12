@@ -71,6 +71,11 @@ PLAN = {
  'extralife_1': ('powerUp5', 'இன்னொரு உயிர்!', .8, 55),
  'achievement_1': ('threeTone2', None, 1, 0),
  'door_1': ('open_001', 'போ! போ!', 1, 50),
+ 'boss_start_1': ('lowThreeTone', 'பாஸ் வந்தாச்சு!', 1, 35),
+ 'boss_hit_1': ('impactPunch_heavy_002', None, 1, 0),
+ 'hurt_1': ('impactSoft_medium_000', 'அய்யோ!', 1, 60),
+ 'boss_flex_win_1': ('zapThreeToneUp', 'வாழ்த்து சொல்லுங்க! வழியை மறைக்காதீங்க!', .7, 45),
+ 'boss_litter_win_1': ('threeTone1', 'துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத் துப்பாய தூஉம் மழை. குப்பை போடாதீங்க! பொது இடத்துல துப்பாதீங்க!', .7, 40),
 }
 for name, (fx, text, gain, pitch) in PLAN.items():
     out = f'{OUT}/{name}.mp3'; ins = []; filt = []

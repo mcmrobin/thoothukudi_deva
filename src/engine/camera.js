@@ -11,11 +11,12 @@ export class Camera {
     this.mode = CONFIG.CAMERA.mode;
   }
 
-  setBounds(worldW, worldH) { this.worldW = worldW; this.worldH = worldH; }
+  setBounds(worldW, worldH, minX = 0) { this.worldW = worldW; this.worldH = worldH; this.minX = minX; }
 
   clamp() {
     const maxX = this.worldW - this.w, maxY = this.worldH - this.h;
-    this.x = maxX <= 0 ? maxX / 2 : Math.max(0, Math.min(this.x, maxX));
+    const minX = Math.min(this.minX || 0, maxX);
+    this.x = maxX <= 0 ? maxX / 2 : Math.max(minX, Math.min(this.x, maxX));
     this.y = maxY <= 0 ? maxY / 2 : Math.max(0, Math.min(this.y, maxY));
   }
 
