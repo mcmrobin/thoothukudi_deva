@@ -441,7 +441,7 @@
           "file": "boss_flex_win_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "வாழ்த்து சொல்லுங்க, வழியை மறைக்காதீங்க!"
+          "caption": "திருக்குறள் 978"
         }
       ]
     },
@@ -453,7 +453,79 @@
           "file": "boss_litter_win_1.mp3",
           "weight": 1,
           "volume": 1,
-          "caption": "துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத் துப்பாய தூஉம் மழை."
+          "caption": "திருக்குறள் 12"
+        }
+      ]
+    },
+    "BOSS_PLASTIC_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_plastic_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "திருக்குறள் 319"
+        }
+      ]
+    },
+    "BOSS_RIDER_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_rider_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "திருக்குறள் 435"
+        }
+      ]
+    },
+    "BOSS_VANDAL_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_vandal_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "திருக்குறள் 742"
+        }
+      ]
+    },
+    "BOSS_WATER_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_water_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "திருக்குறள் 20"
+        }
+      ]
+    },
+    "BOSS_HORN_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_horn_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "திருக்குறள் 100"
+        }
+      ]
+    },
+    "BOSS_RUMOUR_WIN": {
+      "cooldownMs": 3000,
+      "volume": 1,
+      "clips": [
+        {
+          "file": "boss_rumour_win_1.mp3",
+          "weight": 1,
+          "volume": 1,
+          "caption": "திருக்குறள் 423"
         }
       ]
     },

@@ -286,7 +286,12 @@ export class World {
     // the boss: body contact and things to clean up
     const b = this.boss;
     if (this.bossFight && b && !b.dying) {
-      for (const o of b.objs) if (o.alive && o.touch && aabb(p, o) && b.def.touchObj) b.def.touchObj.call(b.def, b, this, o);
+      for (const o of b.objs) {
+        if (!o.alive || !aabb(p, o)) continue;
+        if (o.touch && b.def.touchObj) b.def.touchObj.call(b.def, b, this, o);
+        if (o.harm) { this.hurtPlayer('வதந்தி!', o.x + o.w / 2); if (!p.alive) return; }
+      }
+      if (aabb(p, b) && b.def.onTouchBoss) b.def.onTouchBoss.call(b.def, b, this);
       if (aabb(p, b) && !(b.def.harmless && b.def.harmless(b))) { this.hurtPlayer(`${b.def.name}!`, b.x + b.w / 2); if (!p.alive) return; }
     }
 

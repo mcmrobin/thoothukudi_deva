@@ -71,18 +71,24 @@ PLAN = {
  'extralife_1': ('powerUp5', 'இன்னொரு உயிர்!', .8, 55),
  'achievement_1': ('threeTone2', None, 1, 0),
  'door_1': ('open_001', 'போ! போ!', 1, 50),
+ 'boss_flex_win_1': ('zapThreeToneUp', 'பணியுமாம் என்றும் பெருமை சிறுமை அணியுமாம் தன்னை வியந்து. வாழ்த்து சொல்லுங்க, வழியை மறைக்காதீங்க!', .7, 45),
+ 'boss_litter_win_1': ('threeTone1', 'துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத் துப்பாய தூஉம் மழை. குப்பை போடாதீங்க! பொது இடத்துல துப்பாதீங்க!', .7, 45),
+ 'boss_plastic_win_1': ('zapThreeToneUp', 'பிறர்க்கின்னா முற்பகல் செய்யின் தமக்கின்னா பிற்பகல் தாமே வரும். மஞ்சப்பை எடுங்க, பிளாஸ்டிக் பையை விடுங்க!', .7, 45),
+ 'boss_rider_win_1': ('zapThreeToneUp', 'வருமுன்னர்க் காவாதான் வாழ்க்கை எரிமுன்னர் வைத்தூறு போலக் கெடும். ஹெல்மெட் போடுங்க, சரியான பக்கம் போங்க!', .7, 45),
+ 'boss_vandal_win_1': ('zapThreeToneUp', 'மணிநீரும் மண்ணும் மலையும் அணிநிழற் காடும் உடைய தரண். மரத்துல பேர் எழுதாதீங்க, இயற்கையை காப்போம்!', .7, 45),
+ 'boss_water_win_1': ('zapThreeToneUp', 'நீரின்றி அமையாது உலகெனின் யார்யார்க்கும் வானின்று அமையாது ஒழுக்கு. தண்ணீரை வீணாக்காதீங்க!', .7, 45),
+ 'boss_horn_win_1': ('zapThreeToneUp', 'இனிய உளவாக இன்னாத கூறல் கனியிருப்பக் காய்கவர்ந் தற்று. தேவையில்லாம ஹாரன் அடிக்காதீங்க!', .7, 45),
+ 'boss_rumour_win_1': ('zapThreeToneUp', 'எப்பொருள் யார்யார்வாய்க் கேட்பினும் அப்பொருள் மெய்ப்பொருள் காண்பது அறிவு. உண்மை தெரியாம ஃபார்வர்ட் பண்ணாதீங்க!', .7, 45),
  'boss_start_1': ('lowThreeTone', 'பாஸ் வந்தாச்சு!', 1, 35),
  'boss_hit_1': ('impactPunch_heavy_002', None, 1, 0),
  'hurt_1': ('impactSoft_medium_000', 'அய்யோ!', 1, 60),
- 'boss_flex_win_1': ('zapThreeToneUp', 'வாழ்த்து சொல்லுங்க! வழியை மறைக்காதீங்க!', .7, 45),
- 'boss_litter_win_1': ('threeTone1', 'துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத் துப்பாய தூஉம் மழை. குப்பை போடாதீங்க! பொது இடத்துல துப்பாதீங்க!', .7, 40),
 }
 for name, (fx, text, gain, pitch) in PLAN.items():
     out = f'{OUT}/{name}.mp3'; ins = []; filt = []
     if fx:
         ins += ['-i', sfx(fx)]; filt.append(f'[0:a]aresample=44100,aformat=channel_layouts=mono,volume={gain}[s]')
     if text:
-        wav = f'{TMP}/{name}.wav'; synth(text, wav, 'ta', 165, pitch)
+        wav = f'{TMP}/{name}.wav'; synth(text, wav, 'ta', 135 if name.startswith('boss_') and name.endswith('_win_1') else 165, pitch)
         vi = len(ins)//2; ins += ['-i', wav]
         delay = 150 if fx else 0
         filt.append(f'[{vi}:a]aresample=44100,aformat=channel_layouts=mono,highpass=f=120,volume=1.6,adelay={delay}[v]')

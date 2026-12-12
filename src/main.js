@@ -37,7 +37,8 @@ function renderBossCard(g, ctx, m) {
   let y = V.HUD_TOP + 12;
   drawText(ctx, m.title, V.W / 2, y, '#55ff55', { align: 'center' }); y += 14;
   if (m.header) { drawText(ctx, m.header, V.W / 2, y, '#aaaaff', { align: 'center' }); y += 16; }
-  for (const l of m.tamil) { drawText(ctx, l, V.W / 2, y, '#ffd23b', { align: 'center', shadow: '#000' }); y += 16; }
+  for (const l of m.tamil.flatMap((t) => wrapText(t, V.W - 28))) { drawText(ctx, l, V.W / 2, y, '#ffd23b', { align: 'center', shadow: '#000' }); y += 15; }
+  if (m.civic) for (const l of wrapText(m.civic, V.W - 28)) { y += 2; drawText(ctx, l, V.W / 2, y, '#6fe878', { align: 'center' }); y += 14; }
   y += 4;
   for (const l of m.note) { drawText(ctx, l, V.W / 2, y, '#ffffff', { align: 'center' }); y += 10; }
   if (m.t > 2 && Math.floor(m.t * 2.5) % 2 === 0) drawText(ctx, 'PRESS ENTER', V.W / 2, V.HUD_TOP + PLAY_H - 18, '#ffff55', { align: 'center' });

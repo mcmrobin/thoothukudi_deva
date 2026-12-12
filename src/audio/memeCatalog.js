@@ -166,11 +166,35 @@ export const MEME_CATALOG = {
   },
   BOSS_FLEX_WIN: {
     category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0, // shown on the victory card
-    clips: [{ file: 'boss_flex_win_1.mp3', caption: 'வாழ்த்து சொல்லுங்க, வழியை மறைக்காதீங்க!', ref: 'Victory sting + the line, spoken' }],
+    clips: [{ file: 'boss_flex_win_1.mp3', caption: 'திருக்குறள் 978', ref: 'The kural and the lesson, spoken' }],
   },
   BOSS_LITTER_WIN: {
     category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
-    clips: [{ file: 'boss_litter_win_1.mp3', caption: 'துப்பார்க்குத் துப்பாய துப்பாக்கித் துப்பார்க்குத் துப்பாய தூஉம் மழை.', ref: 'திருக்குறள் 12, spoken in full' }],
+    clips: [{ file: 'boss_litter_win_1.mp3', caption: 'திருக்குறள் 12', ref: 'The kural and the lesson, spoken' }],
+  },
+  BOSS_PLASTIC_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
+    clips: [{ file: 'boss_plastic_win_1.mp3', caption: 'திருக்குறள் 319', ref: 'The kural and the lesson, spoken' }],
+  },
+  BOSS_RIDER_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
+    clips: [{ file: 'boss_rider_win_1.mp3', caption: 'திருக்குறள் 435', ref: 'The kural and the lesson, spoken' }],
+  },
+  BOSS_VANDAL_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
+    clips: [{ file: 'boss_vandal_win_1.mp3', caption: 'திருக்குறள் 742', ref: 'The kural and the lesson, spoken' }],
+  },
+  BOSS_WATER_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
+    clips: [{ file: 'boss_water_win_1.mp3', caption: 'திருக்குறள் 20', ref: 'The kural and the lesson, spoken' }],
+  },
+  BOSS_HORN_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
+    clips: [{ file: 'boss_horn_win_1.mp3', caption: 'திருக்குறள் 100', ref: 'The kural and the lesson, spoken' }],
+  },
+  BOSS_RUMOUR_WIN: {
+    category: 'Boss', triggers: [], synth: 'trophy', cooldownMs: 3000, priority: 9, captionChance: 0,
+    clips: [{ file: 'boss_rumour_win_1.mp3', caption: 'திருக்குறள் 423', ref: 'The kural and the lesson, spoken' }],
   },
   BGM_LOOP: {
     category: 'Music', type: 'music', triggers: [], synth: 'music', volume: 1,

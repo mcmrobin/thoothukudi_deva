@@ -379,10 +379,18 @@ with `game.setState('timeAttack')`.
 Each boss stands for a public nuisance: the behaviour, never a community, faith, party or real person. A boss stage adds a one-screen arena before the exit door, and the door opens only after the trophy is collected **and** the boss is beaten.
 In the arena Deva has **6 hearts** instead of dying in one touch, and can slap (X) without the Singam power-up. If he loses all 6, he loses a life and restarts at the arena, and the boss keeps the damage it has already taken.
 
-| Stage | Boss | How to win | Lesson card |
+| Stage | Boss | How to win | Thirukkural on the win card |
 |---|---|---|---|
-| 1 | **Flex Banner Boss** | Jump over him, smash all 3 flex banners (slap or soda), then slap him 6 times | வாழ்த்து சொல்லுங்க, வழியை மறைக்காதீங்க! |
-| 2 | **Litter & Spit Boss** | Clean every rubbish pile he throws (walk over them). He gets dizzy: slap him, 2 slaps per dizzy spell | திருக்குறள் 12, spoken in full |
+| 1 | **Flex Banner Boss** | Jump over him, smash all 3 flex banners (slap or soda), then slap him 6 times | 978 |
+| 2 | **Litter & Spit Boss** | Clean every rubbish pile he throws (walk over them). He gets dizzy: slap him, 2 slaps per dizzy spell | 12 (துப்பார்க்குத் துப்பாய...) |
+| 3 | **Plastic Bag Boss** | Catch every flying plastic bag (மஞ்சப்பை!), then slap him while he is dizzy | 319 |
+| 4 | **Wrong-Side Rider** | Jump over the bike, grab the helmet, put it on him while he revs or stalls, then slap | 435 |
+| 5 | **Nature Vandal** | Scrub the names off all 3 trees before he carves them again, then slap | 742 |
+| 6 | **Water Waster** | Close all 4 running taps before he reopens them, then slap | 20 |
+| 7 | **Horn & Loudspeaker Boss** | Switch off the 3 loudspeakers, dodge his honk blast, then slap | 100 |
+| 8 | **Rumour Forwarder** (final, 8 hearts) | Pop 4 rumour bubbles to fact-check him, then slap | 423 |
+
+Every win shows a card with the kural in Tamil, a short civic line and an English meaning, and the kural and civic line are spoken aloud (espeak-ng Tamil voice).
 
 Bosses live in `src/entities/bossRegistry.js`: one `registerBoss({...})` each. A level opts in with `boss: 'id'` in `campaign.js`.
 

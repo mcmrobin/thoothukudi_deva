@@ -63,13 +63,14 @@ export const CAMPAIGN = [
   },
   {
     id: "bakery",
+    boss: "plastic",
     name: "WGC Road Bakery Run",
     subtitle: "Ganesh & Gnanam Bakery",
     biome: "bakery",
     bgm: "night_kadai",
     trophyName: "Royal Macaroon Tin",
     trophySprite: "trophy_tin",
-    goal: "Collect the Royal Gnanam & Ganesh Macaroon Tin",
+    goal: "Collect the Royal Macaroon Tin, then beat the Plastic Bag Boss",
     tip: "சிங்கம் power on the oven: ஒன்ற டன் Punch!",
     map: [
       '#..................................................................................#',
@@ -90,13 +91,14 @@ export const CAMPAIGN = [
   },
   {
     id: "spic",
+    boss: "rider",
     name: "SPIC நகர் & SPIC நகர் Beach",
     subtitle: "Coastal Winds",
     biome: "spic",
     bgm: "gaana_salt",
     trophyName: "SPIC நகர் Golden Pearl",
     trophySprite: "trophy_pearl",
-    goal: "Beat the wind gusts and beach crabs to claim the Golden Pearl",
+    goal: "Claim the Golden Pearl, then stop the Wrong-Side Rider",
     tip: "Wind gusts push you around. Crabs take 3 hits.",
     map: [
       '#..........................................................................................#',
@@ -115,13 +117,14 @@ export const CAMPAIGN = [
   },
   {
     id: "muyal",
+    boss: "vandal",
     name: "முயல் தீவு (Hare Island)",
     subtitle: "Gulf of Mannar",
     biome: "muyal",
     bgm: "island_breeze",
     trophyName: "Ancient Pandyan Pearl Oyster",
     trophySprite: "trophy_oyster",
-    goal: "Cross the tide-pools and climb the lighthouse",
+    goal: "Climb to the lighthouse, then stop the Nature Vandal",
     tip: "Tap jump to swim. Mind the sea urchins!",
     map: [
       '#..............................................................................................#',
@@ -144,13 +147,14 @@ export const CAMPAIGN = [
   },
   {
     id: "roche",
+    boss: "water",
     name: "Roche Park & முத்து நகர் Beach",
     subtitle: "Sunset Boardwalk",
     biome: "roche",
     bgm: "island_breeze",
     trophyName: "Harbour Master's Compass",
     trophySprite: "trophy_compass",
-    goal: "Get the Harbour Master's Compass to unlock the pier gate",
+    goal: "Get the Compass, then stop the Water Waster",
     tip: "Seagulls dive when you walk under them.",
     map: [
       '#..............................................................................................#',
@@ -169,13 +173,14 @@ export const CAMPAIGN = [
   },
   {
     id: "harbour",
+    boss: "horn",
     name: "Our Lady of Snows & VOC Harbour",
     subtitle: "பனிமய மாதா",
     biome: "harbour",
     bgm: "harbour_mass",
     trophyName: "Swadeshi Ship Wheel",
     trophySprite: "trophy_wheel",
-    goal: "Fly the TVS 50 Jetpack up the containers for the Swadeshi Ship Wheel",
+    goal: "Fly up for the Ship Wheel, then silence the Horn & Loudspeaker Boss",
     tip: "Jetpack ahead. Watch the fuel bar!",
     map: [
       '#......................................................................................#',
@@ -204,6 +209,7 @@ export const CAMPAIGN = [
   },
   {
     id: "fortress",
+    boss: "rumour",
     name: "கூமாப்பட்டி & The Salt Baron's Fortress",
     subtitle: "Final Showdown",
     biome: "koomapatti",
@@ -212,7 +218,7 @@ export const CAMPAIGN = [
     bgm: "harbour_mass",
     trophyName: "Golden Gate Key",
     trophySprite: "trophy_gate",
-    goal: "Smash the Salt Baron's elite drones and escape through the golden gate",
+    goal: "Beat the drones, then the Rumour Forwarder at the golden gate",
     tip: "Elite drones need 4 soda hits. One ஒன்ற டன் Punch does it.",
     map: [
       '#.....................................................##.......................................................#',
