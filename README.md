@@ -5,8 +5,6 @@ Works in any modern browser on PC, Mac and phones (turn your phone sideways; tou
 
 **1 player or 2 players on your Wi-Fi.** In **2 PLAYERS · LAN**, Deva's device hosts and his friend **Sawyerpuram Samuel (சாயர்புரம் சாமுவேல்)** joins from another phone or computer on the same Wi-Fi. See [LAN 2-player](#lan-2-player).
 
-Read the story behind it: [The computer in your pocket: do you still need the server?](https://robinsons.page/blog/no-server-webrtc/)
-
 ![The same 2-player game on two screens: Deva's laptop hosting, and Samuel's phone with touch controls](docs/screenshots/laptop-and-phone.png)
 
 This is a proof of concept by [Robin](https://robinsons.page): how far a plain web page and WebRTC go without a game server, and how fast a game comes together with AI-assisted coding.
@@ -470,7 +468,7 @@ Convention used in the game: Tamil words and phrases are written in Tamil script
 
 ## 10. Author
 
-Built by **Robin** · [robinsons.page](https://robinsons.page) · [Blog post](https://robinsons.page/blog/no-server-webrtc/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722)
+Built by **Robin** · [robinsons.page](https://robinsons.page) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722)
 
 ## 11. Licence, credits and disclaimer
 
