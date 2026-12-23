@@ -1,9 +1,13 @@
 # Thoothukudi Deva · தூத்துக்குடி தேவா 🧂🥙🏝️
 
 ### ▶ [Play now: mcmrobin.github.io/thoothukudi_deva](https://mcmrobin.github.io/thoothukudi_deva/)
-By **Robin** ([robinsons.page](https://robinsons.page/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)). Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen). Tap **INSTALL APP** on the title screen (or "Add to Home Screen" on iPhone) to install it as an app that opens fullscreen in landscape.
+Works in any modern browser on PC, Mac and phones (turn your phone sideways; touch buttons appear on screen). Tap **INSTALL APP** on the title screen (or "Add to Home Screen" on iPhone) to install it as an app that opens fullscreen in landscape.
 
 **1 player or 2 players on your Wi-Fi.** In **2 PLAYERS · LAN**, Deva's device hosts and his friend **Sawyerpuram Samuel (சாயர்புரம் சாமுவேல்)** joins from another phone or computer on the same Wi-Fi. See [LAN 2-player](#lan-2-player).
+
+![The same 2-player game on two screens: Deva's laptop hosting, and Samuel's phone with touch controls](docs/screenshots/laptop-and-phone.png)
+
+This is a proof of concept by [Robin](https://robinsons.page): how far a plain web page and WebRTC go without a game server, and how fast a game comes together with AI-assisted coding.
 
 A retro 16-bit / DOS-style 2D arcade platformer inspired by the classic *Dangerous Dave* loop
 (**grab the trophy → the door opens → go through the door**), rooted in **Thoothukudi (Tuticorin), Tamil Nadu**:
@@ -17,6 +21,33 @@ mustache and a thundu on the shoulder.
 * Every sprite, tile, background and the music are **procedurally generated**. Sound effects (Kenney, CC0) and Tamil voice lines (espeak-ng) ship in `assets/audio/`.
 * All Tamil words and phrases are shown in **Tamil script** (bundled Noto Sans Tamil, rendered as crisp pixels).
 * A **meme audio engine** lets you drop in dozens of your own `.mp3`/`.wav` clips later without touching code.
+
+## Contents
+
+- [Screenshots](#screenshots)
+- [1. Run it locally](#1-run-it-locally)
+- [2. Folder structure](#2-folder-structure)
+- [3. Architecture in one minute](#3-architecture-in-one-minute)
+- [4. Adding meme clips (audio)](#4-adding-meme-clips-audio)
+- [5. Creating levels](#5-creating-levels)
+- [6. Extending the game](#6-extending-the-game)
+- [7. Gameplay notes](#7-gameplay-notes)
+- [8. Tamil text](#8-tamil-text)
+- [9. Troubleshooting](#9-troubleshooting)
+- [10. Author](#10-author)
+- [11. Licence, credits and disclaimer](#11-licence-credits-and-disclaimer)
+
+## Screenshots
+
+| Title screen | Stage 6: Muthu Nagar beach |
+| --- | --- |
+| ![The title screen: Thoothukudi Deva in Tamil script, with 1 player and 2 players LAN](docs/screenshots/title.png) | ![Muthu Nagar beach at sunset, with palm trees and a sundal stall](docs/screenshots/beach.png) |
+| **Stage 7: church and harbour** | **Stage 1 boss** |
+| ![Panimaya Matha church and the VOC Harbour container yard](docs/screenshots/harbour.png) | ![The Flex Banner Boss fight in the salt pans](docs/screenshots/boss.png) |
+
+Inviting a second player: scan the code, then scan the reply.
+
+![The host's invite window with a QR code and a box for the reply code](docs/screenshots/invite.png)
 
 ---
 
@@ -71,6 +102,7 @@ thoothukudi_deva/
 │   ├── validate-levels.mjs     # node tools/validate-levels.mjs [--map] [my-level.txt]
 │   ├── generate-manifest.mjs   # rebuild manifest.json from memeCatalog.js
 │   └── build_audio_pack.py     # rebuild the bundled mp3s (Kenney CC0 SFX + Tamil TTS)
+├── docs/screenshots/           # the screenshots in this README
 └── src/
     ├── main.js                 # bootloader, fixed 60 Hz timestep loop, state machine
     ├── eventBus.js             # typed Pub/Sub bus (Events.*)
@@ -436,11 +468,11 @@ Convention used in the game: Tamil words and phrases are written in Tamil script
 
 ## 10. Author
 
-Made by **Robin**: [robinsons.page](https://robinsons.page/) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722/)
+Built by **Robin** · [robinsons.page](https://robinsons.page) · [LinkedIn](https://www.linkedin.com/in/chellakumar-mark-robinson-manonmani-09762722)
 
 ## 11. Licence, credits and disclaimer
 
-* **Code** (everything outside `assets/`): MIT, see [`LICENSE`](LICENSE).
+* **Code** (everything outside `assets/` and `vendor/`): MIT, see [`LICENSE`](LICENSE). © 2026 Robin.
 * **Sound effects:** Kenney (kenney.nl), CC0 1.0 public domain. **Voice lines:** generated with espeak-ng (the program is GPL-3.0 and is not included; its speech output is not covered by that licence). See [`assets/audio/CREDITS.md`](assets/audio/CREDITS.md).
 * **Font:** Noto Sans Tamil, SIL Open Font License 1.1, see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
 * **Art and music:** drawn and composed in code in this repo (MIT).

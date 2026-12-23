@@ -1,12 +1,32 @@
 {
   "name": "thoothukudi-deva",
   "version": "1.0.0",
-  "description": "Retro DOS-style 2D arcade platformer set in Thoothukudi, Tamil Nadu. Vanilla HTML5 Canvas + ES modules, no build step.",
+  "description": "Retro 2D platformer set in Thoothukudi, Tamil Nadu, for one player or two on the same Wi-Fi over WebRTC. Vanilla HTML5 Canvas + ES modules, no build step, no game server.",
   "type": "module",
   "private": true,
   "scripts": {
     "start": "npx serve -l 8000 .",
     "validate": "node tools/validate-levels.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "Robin",
+    "url": "https://robinsons.page"
+  },
+  "homepage": "https://mcmrobin.github.io/thoothukudi_deva/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mcmrobin/thoothukudi_deva.git"
+  },
+  "bugs": "https://github.com/mcmrobin/thoothukudi_deva/issues",
+  "keywords": [
+    "platformer",
+    "webrtc",
+    "multiplayer",
+    "lan",
+    "canvas",
+    "pixel-art",
+    "tamil",
+    "game"
+  ]
 }
